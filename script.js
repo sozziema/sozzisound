@@ -110,8 +110,22 @@
 
   if (modulo) {
     var esito = modulo.querySelector('.modulo-esito');
-    var parametri = new URLSearchParams(location.search);
-    precompila(parametri.get('tipo'), parametri.get('rif'));
+
+    /* I dati per precompilare arrivano dopo il cancelletto (contatti.html#richiesta?tipo=...),
+       così i motori di ricerca vedono sempre la stessa pagina. Restano validi i vecchi
+       collegamenti con i parametri prima del cancelletto. */
+    var daIndirizzo = function () {
+      var prima = new URLSearchParams(location.search);
+      var taglio = location.hash.indexOf('?');
+      var dopo = new URLSearchParams(taglio > -1 ? location.hash.slice(taglio + 1) : '');
+      precompila(dopo.get('tipo') || prima.get('tipo'), dopo.get('rif') || prima.get('rif'));
+      if (location.hash.indexOf('#richiesta?') === 0) {
+        var arrivo = document.getElementById('richiesta');
+        if (arrivo) arrivo.scrollIntoView();
+      }
+    };
+    daIndirizzo();
+    window.addEventListener('hashchange', daIndirizzo);
 
     var leggi = function () {
       var d = {};
@@ -327,7 +341,7 @@
         }
         html += '<div class="percorso-azioni">'
           + '<a class="button button-primary" data-preventivo data-area="' + e.a + '" data-rif="' + protetto(rif) + '" href="'
-          + radice + 'contatti.html?tipo=' + encodeURIComponent(e.a) + '&rif=' + encodeURIComponent(rif) + '#richiesta">'
+          + radice + 'contatti.html#richiesta?tipo=' + encodeURIComponent(e.a) + '&rif=' + encodeURIComponent(rif) + '">'
           + e.c + ' <span aria-hidden="true">→</span></a>'
           + '<a class="button button-line" href="' + radice + e.u + '">' + e.e + '</a></div>'
           + '<p class="percorso-altro"><a href="' + linkWhatsapp('Buongiorno, dal percorso guidato del sito: ' + cammino + '. Vorrei un preventivo per: ' + e.r + '.')

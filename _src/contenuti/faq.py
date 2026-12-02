@@ -47,7 +47,7 @@ FAQ = [
     {
         "id": "fuori-puglia", "gruppo": "generali",
         "q": "Lavorate anche fuori dalla Puglia?",
-        "a": "<p>Sì. La sede è a Ostuni e lavoriamo in tutte e sei le province pugliesi; su incarico seguiamo pratiche nel resto d'Italia. L'iscrizione all'elenco dei tecnici competenti in acustica è nazionale.</p>",
+        "a": "<p>Sì. La sede è a Ostuni e lavoriamo in tutte e sei le province pugliesi. Per gli incarichi di maggiore dimensione, come impianti energetici, nuovi stabilimenti, studi previsionali e piani di bonifica, lavoriamo in tutta Italia, misure sul posto comprese.</p><p>L'iscrizione all'elenco dei tecnici competenti in acustica è nazionale.</p>",
         "k": "fuori puglia italia regione basilicata zona zone dove operate trasferta lontano citta provincia",
         "u": "citta/", "e": "Dove operiamo",
         "c": "Dove lavorate?",

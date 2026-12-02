@@ -42,7 +42,10 @@ GA4 = "G-8PBHZKBKSM"
 ADS = "AW-18331963974"
 
 # Data mostrata come "ultimo aggiornamento" nelle pagine che non ne hanno una propria (AAAA-MM-GG)
-AGGIORNATO = "2026-11-10"
+AGGIORNATO = "2026-12-02"
+
+# Data mostrata in fondo a privacy e cookie policy: cambiarla solo quando cambia il loro testo
+INFORMATIVE_AGGIORNATE = "2026-11-10"
 
 PROFESSIONISTI = [
     {

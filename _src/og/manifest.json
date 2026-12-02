@@ -26,13 +26,13 @@
  {
   "chiave": "servizi--bonifica-acustica-puglia",
   "occhiello": "Servizio 03 · Rumore, disturbo e controversie",
-  "titolo": "<em>Bonifica acustica</em> in Puglia e in Italia.",
+  "titolo": "<em>Bonifica acustica</em> di attività e impianti.",
   "seme": "servizi/bonifica-acustica-puglia.html"
  },
  {
   "chiave": "servizi--acustica-previsionale-puglia",
   "occhiello": "Servizio 04 · Autorizzazioni e pratiche",
-  "titolo": "<em>Acustica previsionale</em> in Puglia e in Italia.",
+  "titolo": "<em>Acustica previsionale</em> e modelli di calcolo.",
   "seme": "servizi/acustica-previsionale-puglia.html"
  },
  {
@@ -98,7 +98,7 @@
  {
   "chiave": "servizi--relazione-acustica-attivita-produttive-puglia",
   "occhiello": "Servizio 15 · Autorizzazioni e pratiche",
-  "titolo": "Relazione acustica <em>per attività produttive</em> in Puglia e in Italia.",
+  "titolo": "Relazione acustica <em>per attività produttive</em> e nuovi stabilimenti.",
   "seme": "servizi/relazione-acustica-attivita-produttive-puglia.html"
  },
  {
@@ -122,13 +122,13 @@
  {
   "chiave": "servizi--impatto-acustico-impianti-energetici-puglia",
   "occhiello": "Servizio 19 · Autorizzazioni e pratiche",
-  "titolo": "Impatto acustico <em>di impianti energetici e ambientali</em> in Puglia e in Italia.",
+  "titolo": "Impatto acustico <em>di impianti energetici e ambientali</em> in tutta Italia.",
   "seme": "servizi/impatto-acustico-impianti-energetici-puglia.html"
  },
  {
   "chiave": "servizi--acustica-enti-pubblici-puglia",
   "occhiello": "Servizio 20 · Enti pubblici",
-  "titolo": "Acustica <em>per gli enti pubblici</em> in Puglia e in Italia.",
+  "titolo": "Acustica <em>per gli enti pubblici</em> classificazione, piani, regolamenti.",
   "seme": "servizi/acustica-enti-pubblici-puglia.html"
  },
  {

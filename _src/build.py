@@ -388,7 +388,7 @@ def pagina_home():
 <div>
 <p class="eyebrow">Dove operiamo</p>
 <h2>Consulenza acustica<br><em>in Puglia e nel resto d'Italia.</em></h2>
-<p>SozziSound ha sede a Ostuni e lavora in tutte e sei le province pugliesi. Su incarico affianchiamo aziende, professionisti e privati nel resto d'Italia.</p>
+<p>SozziSound ha sede a Ostuni e lavora in tutte e sei le province pugliesi. Per gli incarichi di maggiore dimensione, come impianti energetici, nuovi stabilimenti, studi previsionali e piani di bonifica, lavoriamo in tutta Italia.</p>
 <p>Per valutazioni di impatto e clima acustico, bonifiche, requisiti acustici passivi, perizie e rumore nei luoghi di lavoro definiamo un percorso tecnico coerente con il contesto e con la normativa applicabile.</p>
 <p class="city-links">{province}</p>
 <a class="text-link" href="citta/">Tutte le zone e i comuni</a>
@@ -491,6 +491,7 @@ def pagina_servizio(s):
     )
     azioni = (bottone(p, "Richiedi un preventivo", M.contatti_url(s["area"], s["nome"]))
               + '<a class="text-link" href="#come-si-svolge">Come si svolge</a>')
+    nazionale = s.get("ambito") == "italia"
     consegne = "".join(f"<li>{x}</li>" for x in s["consegniamo"])
     passi = "".join(f"<li><strong>{t}</strong><span>{d}</span></li>" for t, d in s["passi"])
     norme = "".join(f'<li class="rif">{n}</li>' for n in s["norme"])
@@ -499,7 +500,7 @@ def pagina_servizio(s):
         ("Area", f'<a href="{p.a("servizi/")}#{s["area"]}">{area[1]}</a>'),
         ("Norme", f"<ul>{norme}</ul>"),
         ("Consegna", s["consegna"]),
-        ("Dove", "Puglia e, su incarico, resto d'Italia"),
+        ("Dove", "Tutta Italia" if nazionale else "Puglia e, su incarico, resto d'Italia"),
         ("Preventivo", "Gratuito"),
     ])
 
@@ -535,7 +536,8 @@ def pagina_servizio(s):
     p.schema = [
         {"@type": "Service", "@id": p.canonico + "#servizio", "name": M.schema_testo(s["h1"]).rstrip("."),
          "serviceType": s["nome"], "description": q(s["descrizione"]), "url": p.canonico, "provider": STUDIO,
-         "areaServed": [{"@type": "AdministrativeArea", "name": "Puglia"}, {"@type": "Country", "name": "Italia"}]},
+         "areaServed": ([{"@type": "Country", "name": "Italia"}] if nazionale else
+                        [{"@type": "AdministrativeArea", "name": "Puglia"}, {"@type": "Country", "name": "Italia"}])},
         M.domande_schema(s["faq"]),
     ]
     return aggiungi(p)
@@ -558,7 +560,8 @@ def pagina_indice_servizi():
     )
     gruppi = []
     for chiave, nome, _voce, descrizione in CS.AREE:
-        voci = "".join(voce_indice(p, f"{s['n']:02d}", s["nome"], s["url"], s["norme"][0], s["breve"])
+        voci = "".join(voce_indice(p, f"{s['n']:02d}", s["nome"], s["url"],
+                                   ("Tutta Italia · " if s.get("ambito") == "italia" else "") + s["norme"][0], s["breve"])
                        for s in CS.SERVIZI if s["area"] == chiave)
         gruppi.append(f'<div class="gruppo-indice" id="{chiave}"><h2>{nome}</h2><p>{descrizione}</p>'
                       f'<ul class="indice">{voci}</ul></div>')
@@ -875,7 +878,7 @@ def pagina_indice_citta():
                        for i, x in enumerate(CC.PROVINCE, start=1))
     per_distanza = sorted(CC.COMUNI, key=km)
     p.corpo = f"""{M.testata(p, "Dove operiamo", "Da Ostuni,<br><em>in tutta la Puglia.</em>",
-        "La sede è a Ostuni, in provincia di Brindisi. Lavoriamo in tutte e sei le province pugliesi e, su incarico, nel resto d'Italia: l'iscrizione all'elenco dei tecnici competenti in acustica è nazionale.")}
+        "La sede è a Ostuni, in provincia di Brindisi. Lavoriamo in tutte e sei le province pugliesi e, per gli incarichi di maggiore dimensione, in tutta Italia: l'iscrizione all'elenco dei tecnici competenti in acustica è nazionale.")}
 <section class="corpo">
 <div class="container citta-indice">
 <div>
@@ -1124,7 +1127,7 @@ def pagina_privacy():
 <p>Conserviamo i dati delle richieste per il tempo necessario a gestirle e ad adempiere agli obblighi contrattuali o di legge che ne derivano. I dati di analisi e pubblicità sono conservati secondo i periodi previsti dagli strumenti di Google; il consenso si può revocare in ogni momento.</p>
 <h2>I tuoi diritti</h2>
 <p>Puoi chiedere in qualsiasi momento l'accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento, oppure opporti, scrivendo a <a href="mailto:{S.EMAIL}">{S.EMAIL}</a>. Puoi inoltre proporre reclamo al Garante per la protezione dei dati personali.</p>
-<p class="nota-guida">Ultimo aggiornamento: {data_it(S.AGGIORNATO)}.</p>
+<p class="nota-guida">Ultimo aggiornamento: {data_it(S.INFORMATIVE_AGGIORNATE)}.</p>
 </article>
 </div>
 </section>"""
@@ -1156,7 +1159,7 @@ def pagina_cookie():
 <h2>Come cambiare le preferenze</h2>
 <p>Puoi modificare la tua scelta in qualsiasi momento con il collegamento «Gestisci cookie» in fondo a ogni pagina, oppure dalle impostazioni del browser, dove puoi bloccare o eliminare i cookie già salvati.</p>
 <p>Per tutto il resto vale l'<a href="{p.a("privacy.html")}">informativa sulla privacy</a>.</p>
-<p class="nota-guida">Ultimo aggiornamento: {data_it(S.AGGIORNATO)}.</p>
+<p class="nota-guida">Ultimo aggiornamento: {data_it(S.INFORMATIVE_AGGIORNATE)}.</p>
 </article>
 </div>
 </section>"""
@@ -1262,13 +1265,16 @@ def controlla_collegamenti():
             percorso = url.split("#")[0].split("?")[0]
             if percorso in ("", "./"):
                 continue
+            if "?" in url.split("#")[0] and not percorso.endswith((".css", ".js")):
+                AVVISI.append(f"collegamento interno con parametri in {p.file}: {url} "
+                              "(per i motori di ricerca diventa un doppione: usare contatti_url)")
             destinazione = (RADICE / percorso.lstrip("/")) if percorso.startswith("/") else (base / percorso)
             if percorso.endswith("/"):
                 destinazione = destinazione / "index.html"
             if not destinazione.resolve().exists():
                 rotti += 1
                 AVVISI.append(f"collegamento rotto in {p.file}: {url}")
-            ancora = url.split("#")[1] if "#" in url else ""
+            ancora = url.split("#")[1].split("?")[0] if "#" in url else ""
             if ancora and destinazione.resolve().exists() and destinazione.suffix == ".html":
                 if f'id="{ancora}"' not in destinazione.read_text(encoding="utf-8"):
                     AVVISI.append(f"ancora inesistente in {p.file}: {url}")

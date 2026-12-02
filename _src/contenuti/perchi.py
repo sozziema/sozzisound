@@ -96,8 +96,8 @@ PERCHI = [
         "breve": "Rumore verso l'esterno ed esposizione dei lavoratori, in due documenti distinti.",
         "area": "pratiche",
         "h1": "Per <em>aziende e stabilimenti</em>",
-        "title": "Acustica per aziende e stabilimenti in Puglia | SozziSound",
-        "descrizione": "Per le aziende pugliesi: impatto acustico di nuovi insediamenti, misure del rumore per i lavoratori secondo il D.Lgs 81/2008, bonifica di impianti rumorosi.",
+        "title": "Acustica per aziende e stabilimenti | SozziSound",
+        "descrizione": "Per aziende e stabilimenti: impatto acustico di nuovi insediamenti, misure del rumore per i lavoratori secondo il D.Lgs 81/2008, bonifica di impianti rumorosi.",
         "sommario": "Il rumore di un'azienda ha due fronti, con regole diverse: quello che esce dal perimetro e quello a cui sono esposti i lavoratori. Li seguiamo entrambi, con documenti distinti.",
         "chiavi": "azienda impresa stabilimento fabbrica industria datore di lavoro produzione reparto",
         "situazioni": [
@@ -314,8 +314,8 @@ PERCHI = [
         "breve": "Classificazione acustica, regolamenti, deroghe, misure a supporto degli uffici.",
         "area": "enti",
         "h1": "Per <em>Comuni ed enti pubblici</em>",
-        "title": "Acustica per Comuni ed enti pubblici in Puglia | SozziSound",
-        "descrizione": "Supporto tecnico agli uffici comunali pugliesi: classificazione acustica, regolamenti per attività temporanee, esame delle pratiche, misure, edifici pubblici.",
+        "title": "Acustica per Comuni ed enti pubblici | SozziSound",
+        "descrizione": "Supporto tecnico agli uffici comunali: classificazione acustica, regolamenti per attività temporanee, esame delle pratiche, misure, edifici pubblici.",
         "sommario": "Agli uffici tecnici e ambiente servono risposte solide su classificazione acustica, regolamenti, deroghe e pratiche dei privati. Ci presentiamo: siamo due tecnici competenti in acustica con sede a Ostuni.",
         "chiavi": "comune sindaco assessore ufficio tecnico ufficio ambiente suap polizia locale ente pubblico amministrazione",
         "situazioni": [

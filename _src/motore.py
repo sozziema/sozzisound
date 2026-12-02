@@ -133,12 +133,17 @@ class Pagina:
 
 
 def contatti_url(area="", rif=""):
+    """Indirizzo del modulo contatti, con i dati per precompilarlo.
+
+    I dati stanno dopo il cancelletto (contatti.html#richiesta?tipo=...): i motori di ricerca
+    ignorano quella parte, quindi tutti i collegamenti portano alla stessa pagina e non nascono
+    doppioni di contatti.html. Li legge script.js."""
     parti = []
     if area:
         parti.append("tipo=" + quote(area))
     if rif:
         parti.append("rif=" + quote(piano(rif)))
-    return "contatti.html" + ("?" + "&".join(parti) if parti else "") + "#richiesta"
+    return "contatti.html#richiesta" + ("?" + "&".join(parti) if parti else "")
 
 
 # ---------------------------------------------------------------- icone

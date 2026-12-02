@@ -200,12 +200,13 @@ SERVIZI_B = [
     {
         "n": 15,
         "slug": "relazione-acustica-attivita-produttive-puglia",
+        "ambito": "italia",
         "area": "pratiche",
         "nome": "Nuove attività produttive",
-        "h1": "Relazione acustica <em>per attività produttive</em><br>in Puglia e in Italia.",
+        "h1": "Relazione acustica <em>per attività produttive</em><br>e nuovi stabilimenti.",
         "title": "Relazione acustica per nuove attività produttive | SozziSound",
-        "descrizione": "Documentazione di previsione di impatto acustico per capannoni, laboratori e impianti produttivi in Puglia: L. 447/1995 art. 8 e L.R. 3/2002 art. 12.",
-        "sommario": "Un capannone, un laboratorio, un impianto: prima di ottenere il titolo edilizio o l'autorizzazione all'esercizio bisogna dimostrare che il rumore prodotto resterà entro i limiti.",
+        "descrizione": "Documentazione di previsione di impatto acustico per stabilimenti, capannoni e impianti produttivi (L. 447/1995, art. 8). Incarichi in tutta Italia.",
+        "sommario": "Un capannone, un laboratorio, un impianto: prima di ottenere il titolo edilizio o l'autorizzazione all'esercizio bisogna dimostrare che il rumore prodotto resterà entro i limiti. Per i nuovi stabilimenti e gli impianti di maggiore dimensione lavoriamo in tutta Italia.",
         "breve": "Capannoni, laboratori, impianti: la documentazione acustica per titolo edilizio e avvio dell'esercizio.",
         "chiavi": "attivita produttiva capannone laboratorio stabilimento impianto industriale zona industriale insediamento ampliamento autorizzazione esercizio provincia",
         "norme": ["L. 447/1995, art. 8, c. 4 e 6", "L.R. Puglia 3/2002, art. 12", "DPR 227/2011, art. 4"],
@@ -217,11 +218,11 @@ SERVIZI_B = [
 <li>Impianti con macchine, compressori, aspirazioni, movimentazione di merci.</li>
 </ul>""",
         "quando": """<p>La L. 447/1995 (art. 8, c. 4) chiede una documentazione di previsione di impatto acustico nelle domande di titolo edilizio per nuovi impianti e infrastrutture adibiti ad attività produttive, nei provvedimenti che ne abilitano l'utilizzo e nelle domande di licenza o autorizzazione all'esercizio. Se si prevede che le emissioni superino i limiti, la domanda deve indicare le misure per ridurle o eliminarle, ai fini del nulla osta del Comune (c. 6).</p>
-<p>La L.R. Puglia 3/2002 (art. 12) aggiunge che, per le nuove attività e per gli ampliamenti o le modifiche che superano le soglie di rumore indicate dalla legge, l'impresa presenti alla Provincia una relazione tecnica asseverata da un tecnico competente.</p>
+<p>Le leggi regionali aggiungono regole proprie, che verifichiamo all'inizio di ogni incarico. In Puglia, per esempio, la L.R. 3/2002 (art. 12) chiede che, per le nuove attività e per gli ampliamenti o le modifiche che superano le soglie di rumore indicate dalla legge, l'impresa presenti alla Provincia una relazione tecnica asseverata da un tecnico competente.</p>
 <p>Per le piccole e medie imprese valgono le semplificazioni del DPR 227/2011: quando le emissioni restano entro i limiti la documentazione può essere resa con dichiarazione sostitutiva; quando li superano serve la documentazione predisposta da un tecnico competente.</p>""",
         "consegniamo": [
             "Documentazione di previsione di impatto acustico per il titolo edilizio e per l'esercizio.",
-            "Relazione tecnica asseverata ai sensi della L.R. Puglia 3/2002.",
+            "In Puglia, relazione tecnica asseverata ai sensi della L.R. 3/2002; altrove, gli elaborati chiesti dalla norma regionale.",
             "Misure del rumore esistente al confine e presso i ricettori.",
             "Calcolo dei livelli prodotti da impianti, lavorazioni, movimentazione e traffico indotto.",
             "Misure di contenimento, se necessarie, con le prestazioni da richiedere ai fornitori.",
@@ -393,12 +394,13 @@ SERVIZI_B = [
     {
         "n": 19,
         "slug": "impatto-acustico-impianti-energetici-puglia",
+        "ambito": "italia",
         "area": "pratiche",
         "nome": "Impianti energetici e ambientali",
-        "h1": "Impatto acustico <em>di impianti energetici e ambientali</em><br>in Puglia e in Italia.",
+        "h1": "Impatto acustico <em>di impianti energetici e ambientali</em><br>in tutta Italia.",
         "title": "Impatto acustico di impianti eolici e fotovoltaici | SozziSound",
-        "descrizione": "Valutazioni previsionali e monitoraggi acustici per impianti eolici, fotovoltaici, biogas e impianti di trattamento in Puglia, nei procedimenti autorizzativi.",
-        "sommario": "Parchi eolici, impianti fotovoltaici con cabine e inverter, biogas e biometano, impianti di trattamento: opere in aree spesso silenziose, dove anche un rumore modesto si nota. La valutazione acustica entra nel procedimento autorizzativo.",
+        "descrizione": "Valutazioni previsionali e monitoraggi acustici per impianti eolici, fotovoltaici, biogas e di trattamento, nei procedimenti autorizzativi. In tutta Italia.",
+        "sommario": "Parchi eolici, impianti fotovoltaici con cabine e inverter, biogas e biometano, impianti di trattamento: opere in aree spesso silenziose, dove anche un rumore modesto si nota. La valutazione acustica entra nel procedimento autorizzativo. Per questi incarichi lavoriamo in tutta Italia, misure sul posto comprese.",
         "breve": "Eolico, fotovoltaico, biogas, impianti di trattamento: studi previsionali e monitoraggi.",
         "chiavi": "eolico fotovoltaico biogas biometano impianto trattamento rifiuti depuratore rinnovabili aerogeneratore inverter cabina via monitoraggio",
         "norme": ["L. 447/1995, art. 8", "DPCM 14/11/1997", "DM 16/03/1998"],
@@ -410,7 +412,7 @@ SERVIZI_B = [
 <li>Studi che coordinano la documentazione ambientale.</li>
 </ul>""",
         "quando": """<p>Per i progetti sottoposti a valutazione di impatto ambientale la L. 447/1995 (art. 8, c. 1) chiede che siano redatti tenendo conto della tutela delle popolazioni dall'inquinamento acustico; per gli impianti produttivi vale comunque la documentazione di previsione di impatto acustico (c. 4). Gli enti chiedono di norma uno studio previsionale e, a impianto avviato, un monitoraggio di verifica.</p>
-<p>La difficoltà tecnica è il contesto. In campagna il rumore di fondo notturno è basso e anche un contributo modesto modifica il clima acustico: la verifica presso i ricettori isolati, come masserie, case sparse e strutture ricettive, è spesso il punto più delicato dello studio.</p>""",
+<p>La difficoltà tecnica è il contesto. In campagna il rumore di fondo notturno è basso e anche un contributo modesto modifica il clima acustico: la verifica presso i ricettori isolati, come cascine, masserie, case sparse e strutture ricettive, è spesso il punto più delicato dello studio.</p>""",
         "consegniamo": [
             "Misure del clima acustico esistente presso i ricettori, di giorno e di notte.",
             "Modello previsionale della propagazione, con i dati di emissione di aerogeneratori, inverter, trasformatori, motori, ventilatori.",
@@ -441,12 +443,13 @@ SERVIZI_B = [
     {
         "n": 20,
         "slug": "acustica-enti-pubblici-puglia",
+        "ambito": "italia",
         "area": "enti",
         "nome": "Supporto agli enti pubblici",
-        "h1": "Acustica <em>per gli enti pubblici</em><br>in Puglia e in Italia.",
+        "h1": "Acustica <em>per gli enti pubblici</em><br>classificazione, piani, regolamenti.",
         "title": "Classificazione acustica e supporto ai Comuni | SozziSound",
-        "descrizione": "Supporto tecnico ai Comuni pugliesi: classificazione acustica del territorio, piani di risanamento, regolamenti per le attività temporanee, misure e pareri.",
-        "sommario": "La legge affida ai Comuni compiti precisi in materia di rumore: classificare il territorio, pianificare il risanamento, regolare le attività temporanee, controllare. Mettiamo a disposizione degli uffici la competenza tecnica per svolgerli.",
+        "descrizione": "Supporto tecnico ai Comuni: classificazione acustica del territorio, piani di risanamento, regolamenti per le attività temporanee, misure e pareri.",
+        "sommario": "La legge affida ai Comuni compiti precisi in materia di rumore: classificare il territorio, pianificare il risanamento, regolare le attività temporanee, controllare. Mettiamo a disposizione degli uffici la competenza tecnica per svolgerli, con incarichi in tutta Italia.",
         "breve": "Classificazione acustica comunale, piani di risanamento, regolamenti per le attività temporanee.",
         "chiavi": "comune ente pubblico classificazione acustica zonizzazione piano risanamento regolamento ufficio tecnico amministrazione provincia gara affidamento",
         "norme": ["L. 447/1995, artt. 6 e 7", "L.R. Puglia 3/2002, artt. 2, 9, 10, 16, 17", "DPCM 14/11/1997"],
@@ -458,7 +461,7 @@ SERVIZI_B = [
 <li>Province ed enti gestori di aree e servizi.</li>
 </ul>""",
         "quando": """<p>Tra le competenze dei Comuni la L. 447/1995 (art. 6) elenca la classificazione acustica del territorio, il coordinamento degli strumenti urbanistici, l'adozione dei piani di risanamento, i regolamenti di attuazione e l'autorizzazione delle attività temporanee, anche in deroga ai limiti. L'art. 7 disciplina i piani di risanamento acustico.</p>
-<p>La L.R. Puglia 3/2002 riprende questi compiti: la zonizzazione acustica (artt. 2 e 9), i piani di risanamento comunali (art. 10), le regole per le attività all'aperto e temporanee (artt. 16 e 17). Dove la classificazione manca si applicano i limiti transitori previsti dalla normativa nazionale, con margini di incertezza per uffici, imprese e cittadini.</p>""",
+<p>Le leggi regionali precisano tempi e criteri. In Puglia la L.R. 3/2002 riprende questi compiti: la zonizzazione acustica (artt. 2 e 9), i piani di risanamento comunali (art. 10), le regole per le attività all'aperto e temporanee (artt. 16 e 17). Dove la classificazione manca si applicano i limiti transitori previsti dalla normativa nazionale, con margini di incertezza per uffici, imprese e cittadini.</p>""",
         "consegniamo": [
             "Supporto tecnico alla redazione o all'aggiornamento della classificazione acustica.",
             "Campagne di misura per descrivere il clima acustico del territorio.",
