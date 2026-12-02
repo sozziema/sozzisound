@@ -25,6 +25,7 @@ from contenuti import guide as CG                   # noqa: E402
 from contenuti import citta as CC                   # noqa: E402
 from contenuti import faq as CF                     # noqa: E402
 from contenuti import percorso as CX                # noqa: E402
+from contenuti import foto as CFO                   # noqa: E402
 
 RADICE = M.RADICE
 FRECCIA = '<span aria-hidden="true">→</span>'
@@ -219,6 +220,30 @@ def dati_percorso():
     return {"inizio": CX.INIZIO, "domande": domande, "esiti": esiti}
 
 
+def figura(p, chiave, classe="foto"):
+    """Una fotografia con la sua didascalia."""
+    f = CFO.FOTO[chiave]
+    return (f'<figure class="{classe}"><img src="{p.a(f["file"])}" width="{f["w"]}" height="{f["h"]}" loading="lazy" '
+            f'alt="{esc(q(f["alt"]))}"><figcaption>{f["didascalia"]}</figcaption></figure>')
+
+
+def figura_della_pagina(p):
+    chiave = CFO.NELLE_PAGINE.get(p.url)
+    return figura(p, chiave) if chiave else ""
+
+
+def controlla_foto():
+    indirizzi = {p.url for p in PAGINE}
+    for url, chiave in CFO.NELLE_PAGINE.items():
+        if url not in indirizzi:
+            AVVISI.append(f"foto: la pagina «{url}» non esiste")
+        if chiave not in CFO.FOTO:
+            AVVISI.append(f"foto: «{chiave}» non è tra le fotografie disponibili")
+    for chiave, f in CFO.FOTO.items():
+        if not (RADICE / f["file"]).exists():
+            AVVISI.append(f"foto: manca il file {f['file']}")
+
+
 def controlla_percorso():
     raggiunti = set()
 
@@ -284,16 +309,17 @@ def pagina_percorso():
 
 def professionisti_home():
     pezzi = []
-    for x in S.PROFESSIONISTI:
+    for x, telefono in zip(S.PROFESSIONISTI, S.TELEFONI):
         if x["foto"]:
-            volto = (f'<img class="profile-photo" src="{x["foto"]}" width="128" height="128" loading="lazy" '
+            volto = (f'<img class="profile-photo" src="{x["foto"]}" width="208" height="208" loading="lazy" '
                      f'alt="{esc(x["nome"])}">')
         else:
             volto = f'<div class="initials" aria-hidden="true">{x["iniziali"]}</div>'
         linkedin = (f'<a class="linkedin-link" href="{x["linkedin"]}" target="_blank" rel="noopener">Profilo LinkedIn ↗</a>'
                     if x["linkedin"] else "")
         pezzi.append(f"""<article class="professional">{volto}<div><h3>{x["nome"]}</h3><p>{x["breve"]}</p>
-<p class="registration-note">Tecnico competente in acustica · ENTECA n. {x["enteca"]}</p>{linkedin}</div></article>""")
+<p class="registration-note">Tecnico competente in acustica · ENTECA n. {x["enteca"]}</p>
+<p class="professional-link"><a href="tel:{telefono["numero"]}">{telefono["mostra"]}</a>{linkedin}</p></div></article>""")
     return '<div class="professionals">' + "".join(pezzi) + "</div>"
 
 
@@ -310,6 +336,14 @@ def dettagli_contatto(p):
 <div class="seguici"><span>Seguici</span>{M.social_html()}</div>"""
 
 
+def immagine(chiave, prima=False):
+    """Una fotografia senza didascalia (nella home le immagini non ne hanno)."""
+    f = CFO.FOTO[chiave]
+    carica = 'fetchpriority="high"' if prima else 'loading="lazy"'
+    return (f'<img class="foto-sola" src="{f["file"]}" width="{f["w"]}" height="{f["h"]}" {carica} '
+            f'alt="{esc(q(f["alt"]))}">')
+
+
 def pagina_home():
     p = Pagina(
         url="",
@@ -320,154 +354,125 @@ def pagina_home():
         og_occhiello="Tecnici competenti in acustica",
         og_titolo="Misurazioni e valutazioni <em>per la conformità acustica.</em>",
     )
-    comuni_mappa = [c for c in CC.COMUNI if c["nome"] != "Ostuni"]
     province = "".join(f'<a href="{x["url"]}">{x["nome"]}</a>' for x in CC.PROVINCE)
 
-    schede = "".join(
-        f'<article class="service-card"><span class="number">{s["n"]:02d}</span><h3>{s["nome"]}</h3><p>{s["breve"]}</p>'
-        f'<a class="service-link" href="{s["url"]}">Approfondisci {FRECCIA}</a></article>'
-        for s in (CS.SERVIZI[n - 1] for n in CS.IN_HOME))
+    aree = []
+    for chiave, nome, _voce, _descrizione in CS.AREE:
+        dell_area = [s for s in CS.SERVIZI if s["area"] == chiave]
+        if len(dell_area) == 1:      # un solo servizio: il nome porta lì, sotto si dice che cos'è
+            unico = dell_area[0]
+            aree.append(f'<li class="riga-area"><a class="riga-nome" href="{unico["url"]}">{nome}</a>'
+                        f'<p class="riga-voci"><a href="{unico["url"]}">{unico["breve"]}</a></p></li>')
+            continue
+        voci = " · ".join(f'<a href="{s["url"]}">{s["nome"]}</a>' for s in dell_area)
+        aree.append(f'<li class="riga-area"><a class="riga-nome" href="servizi/#{chiave}">{nome}</a>'
+                    f'<p class="riga-voci">{voci}</p></li>')
 
     interlocutori = "".join(
-        f'<li><a href="{x["url"]}"><strong>{x["nome"]}</strong><small>{x["breve"]}</small><i aria-hidden="true">→</i></a></li>'
+        f'<li><a class="riga-doppia" href="{x["url"]}"><strong>{x["nome"]}</strong><span>{x["breve"]}</span></a></li>'
         for x in CP.PERCHI)
 
     guide_home = "".join(
-        f'<article class="guide-card"><small>Guida · {g["minuti"]} min</small><h3>{g["titolo"]}</h3>'
-        f'<p>{prima_frase(g["sommario"])}</p><a href="{g["url"]}">Leggi la guida {FRECCIA}</a></article>'
+        f'<li><a class="riga-doppia" href="{g["url"]}"><strong>{g["titolo"]}</strong>'
+        f'<span>{prima_frase(g["sommario"])}</span><i>{g["minuti"]} min</i></a></li>'
         for g in (CG.PER_SLUG[s] for s in CG.IN_HOME))
 
     domande = [CF.PER_ID[i] for i in CF.IN_HOME]
 
-    p.corpo = f"""<section class="hero">
-<div class="container hero-grid">
-<div class="hero-copy">
-<p class="eyebrow">Tecnici competenti in acustica</p>
-<h1>Misurazioni e valutazioni<br><em>per la conformità acustica.</em></h1>
-<p class="hero-text">Consulenze, valutazioni e relazioni tecniche per imprese, professionisti e privati. Rilievi affidabili e soluzioni documentate in base alla normativa applicabile.</p>
-<p class="location-note">Ostuni · Puglia · Incarichi in tutta Italia</p>
-<div class="hero-actions">
+    p.corpo = f"""<section class="apertura">
+<div class="container apertura-griglia">
+<div>
+<h1>Tecnici competenti in acustica: <em>misure, valutazioni e relazioni per la conformità acustica.</em></h1>
+<div class="apertura-azioni">
 <a class="button button-primary" href="#contatti">Richiedi un preventivo gratuito {FRECCIA}</a>
 <a class="text-link" href="#orientati">Che pratica mi serve?</a>
 </div>
-<div class="hero-numbers">
-<div><strong>ENTECA {ENTECA}</strong><span>iscritti all'elenco nazionale</span></div>
-<div><strong>Fonometro di classe 1</strong><span>tarato e certificato</span></div>
-<div><strong>Relazioni</strong><span>tecniche e documentate</span></div>
+<p class="apertura-dati">Ostuni, Puglia · Incarichi in tutta Italia · ENTECA {ENTECA}</p>
 </div>
-</div>
-<div class="hero-image">
-<img src="assets/hero-fonometro.jpg" width="1200" height="800" alt="Fonometro di classe 1 durante una rilevazione acustica in ambiente urbano" fetchpriority="high">
-<p class="image-caption"><span></span> Rilevazione strumentale del rumore</p>
-</div>
+{immagine("esterno", prima=True)}
 </div>
 </section>
 
-<section class="intro section">
-<div class="container intro-grid">
-<p class="eyebrow">Ascoltare, analizzare, intervenire</p>
-<h2>Conformità normativa,<br><em>rigore strumentale.</em></h2>
-<p>Ogni incarico viene inquadrato rispetto alle norme applicabili e supportato da dati misurati. L'obiettivo è fornire una base tecnica solida per autorizzazioni, progettazione e gestione delle criticità acustiche.</p>
+<section class="blocco" id="servizi">
+<div class="container griglia">
+<div class="nome-sezione"><h2>Servizi</h2><a href="servizi/">Tutti i {len(CS.SERVIZI)} servizi</a></div>
+<ul class="righe">{"".join(aree)}</ul>
 </div>
 </section>
 
-<section class="orienta section" id="orientati">
-<div class="container orienta-grid">
+<section class="blocco" id="orientati">
+<div class="container griglia">
+<div class="nome-sezione"><h2>Che pratica ti serve?</h2><p>Due o tre domande a scelta multipla, poi la pratica che riguarda il tuo caso.</p></div>
 <div>
-<p class="eyebrow">Orientati</p>
-<h2>Che pratica<br><em>ti serve?</em></h2>
-<p>Rispondi a due o tre domande a scelta multipla. Ti diciamo quale documentazione riguarda il tuo caso e che cosa dice la norma, in breve. Poi, se vuoi, chiedi il preventivo.</p>
-<p class="orienta-nota">Sono indicazioni generali: il caso concreto lo verifichiamo insieme.</p>
-</div>
 {percorso_html(p)}
+<p class="nota-guida">Sono indicazioni generali: il caso concreto lo verifichiamo insieme.</p>
+</div>
 </div>
 </section>
 
-<section class="local-area section" id="dove-operiamo">
-<div class="container local-grid">
+<section class="blocco" id="chi-siamo">
+<div class="container griglia">
+<div class="nome-sezione"><h2>Chi siamo</h2><a href="chi-siamo.html">Lo studio</a></div>
 <div>
-<p class="eyebrow">Dove operiamo</p>
-<h2>Consulenza acustica<br><em>in Puglia e nel resto d'Italia.</em></h2>
-<p>SozziSound ha sede a Ostuni e lavora in tutte e sei le province pugliesi. Per gli incarichi di maggiore dimensione, come impianti energetici, nuovi stabilimenti, studi previsionali e piani di bonifica, lavoriamo in tutta Italia.</p>
-<p>Per valutazioni di impatto e clima acustico, bonifiche, requisiti acustici passivi, perizie e rumore nei luoghi di lavoro definiamo un percorso tecnico coerente con il contesto e con la normativa applicabile.</p>
-<p class="city-links">{province}</p>
-<a class="text-link" href="citta/">Tutte le zone e i comuni</a>
-</div>
-<div>
-{M.mappa(p, CC.PROVINCE, comuni_mappa)}
-</div>
-</div>
-</section>
-
-<section class="services section" id="servizi">
-<div class="container">
-<div class="section-heading"><div><p class="eyebrow">Competenze</p><h2>Servizi di acustica<br><em>specialistica.</em></h2></div><p>Supporto tecnico dalla valutazione iniziale alla definizione dell'intervento, con un approccio chiaro e documentato.</p></div>
-<div class="service-grid">{schede}</div>
-<div class="services-more"><p>E poi locali con musica, deroghe per eventi, impianti sportivi, pratiche edilizie, impianti tecnici, energie rinnovabili, supporto agli enti pubblici.</p><a class="text-link" href="servizi/">Tutti i {len(CS.SERVIZI)} servizi</a></div>
-</div>
-</section>
-
-<section class="perchi section" id="per-chi">
-<div class="container perchi-grid">
-<div>
-<p class="eyebrow">Per chi lavoriamo</p>
-<h2>Ogni interlocutore<br><em>ha la sua domanda.</em></h2>
-<p>Un progettista, un gestore di locale e un condomino non chiedono la stessa cosa, anche quando il rumore è lo stesso. Per ciascuno abbiamo raccolto le situazioni più frequenti e i servizi che le risolvono.</p>
-</div>
-<ul class="perchi-lista">{interlocutori}</ul>
-</div>
-</section>
-
-<section class="method section" id="metodo">
-<div class="container method-grid">
-<div><p class="eyebrow">Il metodo SozziSound</p><h2>Analisi del problema,<br><em>rilevazione fonometrica e relazione tecnica.</em></h2></div>
-<ol class="steps">
-<li><span>01</span><div><h3>Inquadramento dell'incarico</h3><p>Definiamo obiettivi, contesto e riferimenti normativi applicabili al servizio richiesto.</p></div></li>
-<li><span>02</span><div><h3>Rilievi strumentali</h3><p>Effettuiamo le rilevazioni con fonometro di classe 1, tarato e certificato, secondo le procedure tecniche pertinenti.</p></div></li>
-<li><span>03</span><div><h3>Relazione tecnica</h3><p>Elaboriamo i risultati e predisponiamo la relazione tecnica, con le eventuali indicazioni di intervento.</p></div></li>
-<li><span>04</span><div><h3>Dopo la consegna</h3><p>Se l'ente chiede chiarimenti sui contenuti tecnici della relazione, rispondiamo noi.</p></div></li>
-</ol>
-</div>
-</section>
-
-<section class="about section" id="chi-siamo">
-<div class="container about-grid">
-<div class="about-panel" aria-hidden="true"><p>COMPETENZA<br>TECNICA</p><div class="panel-line"></div><span>SOZZISOUND<br>ACUSTICA</span></div>
-<div>
-<p class="eyebrow">I professionisti</p>
-<h2>Competenze complementari<br>per una consulenza <em>completa.</em></h2>
-<p>SozziSound riunisce esperienza scientifica, tecnica e progettuale per affrontare con precisione le esigenze di valutazione e controllo del rumore.</p>
+<p class="frase">Siamo due tecnici competenti in acustica con sede a Ostuni, un ingegnere e un fisico. Misuriamo il rumore con strumenti tarati, lo confrontiamo con i limiti di legge e scriviamo la relazione che serve al Comune, al progettista o al giudice.</p>
 {professionisti_home()}
-<div class="about-actions"><a class="button button-dark" href="chi-siamo.html">Chi siamo {FRECCIA}</a><a class="text-link" href="#contatti">Contattaci</a></div>
 </div>
 </div>
 </section>
 
-<section class="guide-home section" id="guide">
-<div class="container">
-<div class="section-heading"><div><p class="eyebrow">Guide</p><h2>Le norme,<br><em>spiegate con calma.</em></h2></div><p>Articoli brevi su obblighi, limiti e procedure, con i riferimenti di legge citati per esteso.</p></div>
-<div class="guide-cards">{guide_home}</div>
-<p class="guide-home-more"><a class="text-link" href="guide/">Tutte le guide</a></p>
+<section class="blocco" id="metodo">
+<div class="container griglia">
+<div class="nome-sezione"><h2>Come lavoriamo</h2></div>
+<div class="fianco">
+<ol class="righe passi-home">
+<li><span>01</span><strong>Inquadramento dell'incarico</strong><p>Definiamo obiettivi, contesto e riferimenti normativi applicabili al servizio richiesto.</p></li>
+<li><span>02</span><strong>Rilievi strumentali</strong><p>Effettuiamo le rilevazioni con fonometro di classe 1, tarato e certificato, secondo le procedure tecniche pertinenti.</p></li>
+<li><span>03</span><strong>Relazione tecnica</strong><p>Elaboriamo i risultati e predisponiamo la relazione tecnica, con le eventuali indicazioni di intervento.</p></li>
+<li><span>04</span><strong>Dopo la consegna</strong><p>Se l'ente chiede chiarimenti sui contenuti tecnici della relazione, rispondiamo noi.</p></li>
+</ol>
+{immagine("abitazione")}
+</div>
 </div>
 </section>
 
-<section class="faq section" id="faq">
-<div class="container">
-<div class="faq-head"><div><p class="eyebrow">Domande frequenti</p><h2>Acustica: alcuni chiarimenti<br><em>prima di iniziare.</em></h2></div><p>Risposte generali alle domande che arrivano più spesso. Per il tuo caso specifico ci sentiamo: il primo confronto serve a questo.</p></div>
-{M.domande_html(faq_pagina(p, domande), due_colonne=True)}
-<p class="faq-more"><a class="text-link" href="faq.html">Tutte le domande frequenti</a></p>
+<section class="blocco" id="per-chi">
+<div class="container griglia">
+<div class="nome-sezione"><h2>Per chi lavoriamo</h2><a href="per/">Tutti gli interlocutori</a></div>
+<ul class="righe">{interlocutori}</ul>
 </div>
 </section>
 
-<section class="contact section" id="contatti">
-<div class="container contact-grid">
+<section class="blocco" id="guide">
+<div class="container griglia">
+<div class="nome-sezione"><h2>Guide</h2><a href="guide/">Tutte le guide</a></div>
+<ul class="righe">{guide_home}</ul>
+</div>
+</section>
+
+<section class="blocco" id="dove-operiamo">
+<div class="container griglia">
+<div class="nome-sezione"><h2>Dove operiamo</h2><a href="citta/">In Puglia e fuori regione</a></div>
 <div>
-<p class="eyebrow">Contatti</p>
-<h2>Parliamo del tuo <em>progetto.</em></h2>
-<p>Descrivi in breve la tua necessità. Ti diciamo quale documentazione serve davvero e prepariamo un preventivo gratuito.</p>
-{dettagli_contatto(p)}
+<p class="testo">SozziSound ha sede a Ostuni e lavora in tutte e sei le province pugliesi. Per gli incarichi di maggiore dimensione, come impianti energetici, nuovi stabilimenti, studi previsionali e piani di bonifica, lavoriamo in tutta Italia.</p>
+<p class="city-links">{province}</p>
 </div>
+</div>
+</section>
+
+<section class="blocco" id="faq">
+<div class="container griglia">
+<div class="nome-sezione"><h2>Domande frequenti</h2><a href="faq.html">Tutte le domande</a></div>
+{M.domande_html(faq_pagina(p, domande))}
+</div>
+</section>
+
+<section class="blocco" id="contatti">
+<div class="container griglia">
+<div class="nome-sezione"><h2>Contatti</h2><p>Descrivi in breve la tua necessità: ti diciamo quale documentazione serve davvero e prepariamo un preventivo gratuito.</p></div>
+<div class="contatti-home">
+<div>{dettagli_contatto(p)}</div>
 {M.modulo_html(p)}
+</div>
 </div>
 </section>"""
 
@@ -521,6 +526,7 @@ def pagina_servizio(s):
 <ul class="consegne">{consegne}</ul>
 <h2 id="come-si-svolge">Come si svolge</h2>
 <ol class="passi">{passi}</ol>
+{figura_della_pagina(p)}
 </article>
 <aside>
 {scheda}
@@ -682,6 +688,7 @@ def pagina_guida(g):
 <div class="container colonne guida">
 <article class="prosa">
 <div class="sintesi"><p class="etichetta">In sintesi</p><ul>{sintesi}</ul></div>
+{figura_della_pagina(p)}
 {corpo}
 <div class="riferimenti"><h2>Riferimenti normativi</h2><ul>{norme}</ul></div>
 <p class="nota-guida">Contenuto informativo: non sostituisce una valutazione del caso specifico. Le norme vanno sempre lette nel testo vigente e insieme ai regolamenti del Comune interessato. Ultimo aggiornamento: {data_it(g["data"])}.</p>
@@ -799,7 +806,7 @@ def pagina_comune(c):
 </aside>
 </div>
 </section>
-{fascia("Comuni vicini", elenco_comuni(p, vicini), sotto=f'<a class="text-link" href="{p.a("citta/")}">Tutte le zone</a>', pale=True)}
+{fascia("Comuni vicini", elenco_comuni(p, vicini), sotto=f'<a class="text-link" href="{p.a("citta/")}">Dove operiamo</a>', pale=True)}
 {fascia("Tutti i servizi", elenco_servizi(p), sotto=f"Disponibili {c['dove']} e in tutta la provincia.")}
 {M.cta_band(p, "", f"Intervento {c['dove']}")}"""
     p.schema = [{
@@ -854,7 +861,7 @@ def pagina_provincia(x):
 </section>
 {blocco_comuni}
 {fascia("Tutti i servizi", elenco_servizi(p), sotto=f"Disponibili {x['dove']} e in tutta la provincia.", pale=not comuni)}
-<section class="fascia{' fascia-pale' if comuni else ''}"><div class="container"><div class="fascia-titolo"><h2>Le altre province</h2><a class="text-link" href="{p.a("citta/")}">Tutte le zone</a></div><p class="city-links">{altre}</p></div></section>
+<section class="fascia{' fascia-pale' if comuni else ''}"><div class="container"><div class="fascia-titolo"><h2>Le altre province</h2><a class="text-link" href="{p.a("citta/")}">Dove operiamo</a></div><p class="city-links">{altre}</p></div></section>
 {M.cta_band(p, "", f"Intervento {x['dove']}")}"""
     p.schema = [{
         "@type": "Service", "@id": p.canonico + "#servizio", "name": f"Consulenza acustica {x['dove']}",
@@ -868,32 +875,34 @@ def pagina_indice_citta():
     p = Pagina(
         url="citta/",
         title="Dove operiamo: tecnici in acustica in Puglia | SozziSound",
-        descrizione="Sede a Ostuni, incarichi in tutta la Puglia e in Italia. Le pagine delle sei province e dei "
-                    "comuni più vicini: Fasano, Monopoli, Martina Franca, Gallipoli e altri.",
+        descrizione="Sede a Ostuni, incarichi in tutte le province pugliesi. Per impianti energetici, nuovi "
+                    "stabilimenti, studi previsionali e bonifiche lavoriamo in tutta Italia.",
         briciole=[("Dove operiamo", "citta/")],
         og_occhiello="Dove operiamo", og_titolo="Da Ostuni, <em>in tutta la Puglia.</em>",
     )
-    comuni_mappa = [c for c in CC.COMUNI if c["nome"] != "Ostuni"]
-    province = "".join(voce_indice(p, f"{i:02d}", x["nome"], x["url"], f"{km(x)} km")
-                       for i, x in enumerate(CC.PROVINCE, start=1))
-    per_distanza = sorted(CC.COMUNI, key=km)
+    nazionali = "".join(f'<li><a href="{p.a(s["url"])}">{s["nome"]}</a></li>'
+                        for s in CS.SERVIZI if s.get("ambito") == "italia")
     p.corpo = f"""{M.testata(p, "Dove operiamo", "Da Ostuni,<br><em>in tutta la Puglia.</em>",
         "La sede è a Ostuni, in provincia di Brindisi. Lavoriamo in tutte e sei le province pugliesi e, per gli incarichi di maggiore dimensione, in tutta Italia: l'iscrizione all'elenco dei tecnici competenti in acustica è nazionale.")}
 <section class="corpo">
-<div class="container citta-indice">
-<div>
-{M.mappa(p, CC.PROVINCE, comuni_mappa, "Schema delle distanze in linea d'aria dalla sede di Ostuni. I punti piccoli sono i comuni con una pagina dedicata.")}
-</div>
-<div>
-<div class="gruppo-indice"><h2>Le sei province</h2><p>Distanza del capoluogo dalla sede, in linea d'aria.</p><ul class="indice">{province}</ul></div>
-<div class="gruppo-indice"><h2>I comuni più vicini</h2><p>Per ciascuno, il contesto e le richieste più tipiche.</p>{elenco_comuni(p, per_distanza, "elenco-comuni due")}</div>
-</div>
+<div class="container colonne">
+<article class="prosa">
+<h2 id="puglia">In Puglia</h2>
+<p>In regione seguiamo tutti i <a href="{p.a("servizi/")}">servizi</a>: dalla valutazione di impatto acustico per un locale al collaudo di un edificio, fino alle misure per una controversia tra vicini.</p>
+<p>Le misure si fanno sul posto e quando il rumore c'è: di giorno, di sera o di notte, nei feriali e nei festivi.</p>
+<h2 id="italia">Nel resto d'Italia</h2>
+<p>Fuori regione ci spostiamo, anche per le misure, quando l'incarico è di maggiore dimensione. Sono questi i servizi che seguiamo su tutto il territorio nazionale:</p>
+<ul>{nazionali}</ul>
+<p>Il preventivo è gratuito. Per prepararlo bastano l'indirizzo, due righe sull'attività o sull'immobile e, se c'è, la richiesta dell'ente.</p>
+</article>
+<aside>
+{M.scheda_cta(p, "Dove si trova l'intervento?", "Scrivici il comune e due righe su quello che serve.")}
+</aside>
 </div>
 </section>
-{M.cta_band(p, titolo="Il tuo comune <em>non è in elenco?</em>", testo="Non cambia nulla: lavoriamo in tutta la regione e, su incarico, nel resto d'Italia. Scrivici dove si trova l'intervento.")}"""
-    p.schema = [{"@type": "ItemList", "name": "Zone in cui operiamo", "itemListElement": [
-        {"@type": "ListItem", "position": i, "name": x["nome"], "url": S.DOMINIO + "/" + x["url"]}
-        for i, x in enumerate(CC.PROVINCE + CC.COMUNI, start=1)]}]
+{M.cta_band(p)}"""
+    p.schema = [{"@type": "WebPage", "@id": p.canonico + "#pagina", "url": p.canonico, "name": q(p.title),
+                 "description": q(p.descrizione), "about": STUDIO, "inLanguage": "it-IT"}]
     return aggiungi(p)
 
 
@@ -1321,6 +1330,7 @@ def main():
 
     controlla_testi()
     controlla_percorso()
+    controlla_foto()
     controlla_collegamenti()
     senza_anteprima = [p.chiave_og for p in PAGINE if p.og_titolo and not (RADICE / f"assets/og/{p.chiave_og}.png").exists()]
 

@@ -221,36 +221,6 @@ def bande_svg():
             '<g fill="#70b7ff" opacity=".32">' + "".join(barre) + "</g></svg>\n")
 
 
-# Contorno schematico della Puglia (lat, lon), tracciato a mano per punti: serve da sfondo, non da carta.
-_CONTORNO = [
-    (41.925, 15.135), (41.917, 15.250), (41.908, 15.450), (41.928, 15.620), (41.920, 15.760), (41.932, 15.885),
-    (41.940, 15.960), (41.950, 16.015), (41.935, 16.100), (41.890, 16.180), (41.800, 16.195), (41.740, 16.120),
-    (41.705, 16.060), (41.640, 15.935), (41.600, 15.895), (41.520, 15.905), (41.455, 15.965), (41.405, 16.060),
-    (41.375, 16.150), (41.325, 16.285), (41.282, 16.418), (41.243, 16.505), (41.207, 16.598), (41.190, 16.672),
-    (41.140, 16.850), (41.085, 17.000), (41.062, 17.090), (40.997, 17.222), (40.953, 17.303), (40.872, 17.410),
-    (40.838, 17.470), (40.790, 17.585), (40.765, 17.700), (40.717, 17.800), (40.690, 17.935), (40.650, 18.015),
-    (40.565, 18.035), (40.497, 18.120), (40.450, 18.210), (40.385, 18.300), (40.300, 18.400), (40.272, 18.432),
-    (40.147, 18.492), (40.107, 18.520), (40.080, 18.485), (40.035, 18.460), (40.000, 18.425), (39.930, 18.390),
-    (39.870, 18.390), (39.795, 18.365), (39.790, 18.345), (39.830, 18.275), (39.840, 18.210), (39.887, 18.110),
-    (39.970, 18.020), (40.055, 17.975), (40.127, 17.995), (40.215, 17.925), (40.260, 17.895), (40.288, 17.845),
-    (40.297, 17.760), (40.307, 17.680), (40.300, 17.570), (40.300, 17.500), (40.330, 17.440), (40.345, 17.360),
-    (40.400, 17.215), (40.445, 17.190), (40.480, 17.190), (40.505, 17.120), (40.512, 17.040), (40.490, 16.970),
-    (40.468, 16.935), (40.425, 16.885), (40.400, 16.862),
-    (40.470, 16.835), (40.560, 16.700), (40.650, 16.715), (40.700, 16.720), (40.745, 16.660), (40.740, 16.550),
-    (40.750, 16.400), (40.790, 16.270), (40.870, 16.190), (40.920, 16.120), (40.955, 16.030), (41.030, 16.020),
-    (41.100, 15.990), (41.130, 15.930), (41.110, 15.800), (41.080, 15.650), (41.055, 15.560), (41.040, 15.500),
-    (41.075, 15.420), (41.100, 15.330), (41.115, 15.240), (41.190, 15.210), (41.250, 15.210), (41.310, 15.120),
-    (41.370, 15.040), (41.450, 15.000), (41.530, 14.960), (41.600, 14.940), (41.660, 15.000), (41.710, 15.040),
-    (41.760, 15.080), (41.840, 15.120),
-]
-
-_LON0, _LAT0, _KX, _KY = 14.85, 42.02, 168.6, 222.4
-
-
-def _xy(lat, lon):
-    return round((lon - _LON0) * _KX, 1), round((_LAT0 - lat) * _KY, 1)
-
-
 def distanza_km(lat, lon):
     """Distanza in linea d'aria dalla sede, in chilometri."""
     r = 6371.0
@@ -258,36 +228,6 @@ def distanza_km(lat, lon):
     df, dl = f2 - f1, math.radians(lon - S.SEDE_LON)
     a = math.sin(df / 2) ** 2 + math.cos(f1) * math.cos(f2) * math.sin(dl / 2) ** 2
     return 2 * r * math.asin(math.sqrt(a))
-
-
-def mappa(p, province, comuni, didascalia="Schema delle distanze in linea d'aria dalla sede di Ostuni."):
-    """Schema della Puglia con anelli di distanza dalla sede e punti cliccabili."""
-    contorno = "M" + " L".join(f"{x},{y}" for x, y in (_xy(a, b) for a, b in _CONTORNO)) + " Z"
-    cx, cy = _xy(S.SEDE_LAT, S.SEDE_LON)
-    parti = [f'<path class="mappa-terra" d="{contorno}"/>']
-    for km in (25, 50, 100, 150, 200):
-        parti.append(f'<circle class="mappa-anello" cx="{cx}" cy="{cy}" r="{km * 2}"/>')
-    for km in (25, 50, 100):
-        r = km * 2
-        x, y = round(cx + r * math.cos(math.radians(100)), 1), round(cy - r * math.sin(math.radians(100)) + 3, 1)
-        parti.append(f'<text class="mappa-km" x="{x}" y="{y}" text-anchor="middle">{km} km</text>')
-    for km in (150, 200):
-        parti.append(f'<text class="mappa-km" x="{round(cx - km * 2 + 6, 1)}" y="{round(cy - 5, 1)}">{km} km</text>')
-    for c in comuni:
-        x, y = _xy(c["lat"], c["lon"])
-        parti.append(f'<a href="{p.a(c["url"])}"><title>{esc(c["nome"])}</title>'
-                     f'<circle class="mappa-comune" cx="{x}" cy="{y}" r="3.2"/></a>')
-    for c in province:
-        x, y = _xy(c["lat"], c["lon"])
-        dx, dy, ancora = c.get("etichetta", (9, 4, "start"))
-        parti.append(f'<a href="{p.a(c["url"])}"><circle class="mappa-punto" cx="{x}" cy="{y}" r="5"/>'
-                     f'<text class="mappa-nome" x="{x + dx}" y="{y + dy}" text-anchor="{ancora}">{esc(c["nome_mappa"])}</text></a>')
-    parti.append(f'<circle class="mappa-sede-onda" cx="{cx}" cy="{cy}" r="7"/>'
-                 f'<circle class="mappa-sede" cx="{cx}" cy="{cy}" r="5.5"/>'
-                 f'<text class="mappa-sede-nome" x="{cx + 10}" y="{cy - 9}">Ostuni · sede</text>')
-    return ('<figure class="mappa"><svg viewBox="0 0 640 512" role="img" '
-            'aria-label="Schema della Puglia con le distanze dalla sede di Ostuni e i collegamenti alle pagine delle province">'
-            + "".join(parti) + f"</svg><figcaption>{didascalia}</figcaption></figure>")
 
 
 # ---------------------------------------------------------------- componenti
