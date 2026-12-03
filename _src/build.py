@@ -322,11 +322,21 @@ def pagina_percorso():
 
 # ---------------------------------------------------------------- home
 
+def ritratto(src):
+    """srcset del ritratto: la versione da 192 px (creata da _src/foto_ridotte.py) basta fino agli schermi 2x."""
+    originale = RADICE / src
+    ridotta = originale.with_name(f"{originale.stem}-192{originale.suffix}")
+    if not ridotta.exists():
+        return f'src="{src}"'
+    piccola = ridotta.relative_to(RADICE).as_posix()
+    return f'src="{piccola}" srcset="{piccola} 2x, {src} 3x"'
+
+
 def professionisti_home():
     pezzi = []
     for x, telefono in zip(S.PROFESSIONISTI, S.TELEFONI):
         if x["foto"]:
-            volto = (f'<img class="profile-photo" src="{x["foto"]}" width="208" height="208" loading="lazy" '
+            volto = (f'<img class="profile-photo" {ritratto(x["foto"])} width="208" height="208" loading="lazy" '
                      f'alt="{esc(x["nome"])}">')
         else:
             volto = f'<div class="initials" aria-hidden="true">{x["iniziali"]}</div>'
@@ -971,7 +981,7 @@ def pagina_chi_siamo():
 
     def volto(x):
         if x["foto"]:
-            return f'<img src="{x["foto"]}" width="184" height="184" loading="lazy" alt="{esc(x["nome"])}">'
+            return f'<img {ritratto(x["foto"])} width="184" height="184" loading="lazy" alt="{esc(x["nome"])}">'
         return f'<div class="initials" aria-hidden="true">{x["iniziali"]}</div>'
 
     p.corpo = f"""{M.testata(p, "Lo studio", "Un fisico e un ingegnere,<br><em>lo stesso metodo.</em>",

@@ -471,7 +471,7 @@ def _testa(p):
     dati = json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False, separators=(",", ":"))
     dati = dati.replace("</", "<\\/")
     return f"""<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{titolo}</title>
 <meta name="description" content="{descr}">
 <meta name="robots" content="{'index, follow' if p.indicizza else 'noindex, follow'}">
@@ -550,7 +550,7 @@ def _pie(p):
 </div>
 <div class="container footer-bottom">
 <p>© <span id="year">{S.AGGIORNATO[:4]}</span> {S.NOME}{piva} · Tecnici competenti in acustica</p>
-<div><a href="{p.a('privacy.html')}">Privacy</a><a href="{p.a('cookie-policy.html')}">Cookie policy</a><a href="#" id="cookie-manage">Gestisci cookie</a></div>
+<div><a href="{p.a('privacy.html')}">Privacy</a><a href="{p.a('cookie-policy.html')}">Cookie policy</a><button type="button" class="link-pulsante" id="cookie-manage">Gestisci cookie</button></div>
 </div>
 </footer>"""
 

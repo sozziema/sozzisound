@@ -260,6 +260,18 @@
     if (avviso) avviso.hidden = true;
   }
 
+  /* Con la tastiera: se il punto in cui ci si trova finisce sotto l'avviso, la pagina scorre quel tanto che basta */
+  document.addEventListener('focusin', function (e) {
+    if (!avviso || avviso.hidden || avviso.contains(e.target)) return;
+    var el = e.target;
+    /* si misura dopo lo scorrimento che il browser fa da sé per mostrare l'elemento */
+    requestAnimationFrame(function () {
+      var r = el.getBoundingClientRect();
+      var a = avviso.getBoundingClientRect();
+      if (r.bottom > a.top - 8 && r.top < a.bottom) window.scrollBy({ top: r.bottom - a.top + 24, behavior: 'instant' });
+    });
+  });
+
   var accetta = document.querySelector('#cookie-accept');
   var rifiuta = document.querySelector('#cookie-reject');
   var gestisci = document.querySelector('#cookie-manage');
