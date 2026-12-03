@@ -208,17 +208,24 @@ def spettro(seme):
             + "".join(barre) + "".join(etichette) + "</svg></div>")
 
 
+BANDE_HTML = '<div class="bande{classe}" aria-hidden="true"><span><i></i></span></div>'
+
+
 def bande_svg():
-    """Fascia decorativa del piè di pagina (file assets/bande.svg)."""
-    n = 120
-    valori = _valori_spettro("sozzisound", 32)
-    barre = []
-    for i in range(n):
-        v = valori[i % 32] * (0.55 + 0.45 * math.sin(math.pi * (i % 40) / 40))
-        h = round(4 + 28 * v, 1)
-        barre.append(f'<rect x="{i * 8}" y="{round(34 - h, 1)}" width="4" height="{h}"/>')
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="34" viewBox="0 0 960 34">'
-            '<g fill="#70b7ff" opacity=".32">' + "".join(barre) + "</g></svg>\n")
+    """Onda delle fasce animate in cima e in fondo alle pagine (file assets/bande.svg).
+    Le barre le ritaglia il CSS (mask); l'onda scorre sotto e ogni barra sale e scende.
+    Il disegno si ripete ogni 960 px, così lo scorrimento continuo non ha salti."""
+    lungo, alto = 960, 34
+    # (giri in 960 px, ampiezza, fase): più giri = barre che salgono e scendono più spesso
+    componenti = [(1, .30, .4), (3, .22, 1.9), (5, .16, .7), (8, .12, 2.8), (13, .07, 4.1)]
+    xs = range(0, lungo + 1, 4)
+    grezzi = [sum(a * math.sin(2 * math.pi * k * x / lungo + f) for k, a, f in componenti) for x in xs]
+    basso, cima = min(grezzi), max(grezzi)
+    punti = " ".join(
+        f"{x} {round(alto - (4 + 28 * (0.08 + 0.92 * (g - basso) / (cima - basso))), 1)}"
+        for x, g in zip(xs, grezzi))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{lungo}" height="{alto}" viewBox="0 0 {lungo} {alto}">'
+            f'<path fill="#70b7ff" opacity=".32" d="M0 {alto} L{punti} L{lungo} {alto}Z"/></svg>' + "\n")
 
 
 def distanza_km(lat, lon):
@@ -516,7 +523,8 @@ def _intestazione(p):
 </nav>
 </div>
 {barra}
-</header>"""
+</header>
+{BANDE_HTML.format(classe=" bande-alto")}"""
 
 
 def _pie(p):
@@ -526,7 +534,7 @@ def _pie(p):
     telefoni = "".join(f'<li><a href="tel:{t["numero"]}">{t["mostra"]}</a><small>{t["nome"]}</small></li>' for t in S.TELEFONI)
     piva = f" · P. IVA {S.PARTITA_IVA}" if S.PARTITA_IVA else ""
     return f"""<footer class="site-footer">
-<div class="bande" aria-hidden="true"></div>
+{BANDE_HTML.format(classe="")}
 <div class="container footer-grid">
 <div class="footer-brand">
 <a class="logo" href="{p.a('')}" aria-label="SozziSound, pagina iniziale"><span>Sozzi</span>Sound</a>

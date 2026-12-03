@@ -41,6 +41,14 @@
     });
   }
 
+  /* Fasce con le barre: l'animazione gira solo quando si vedono */
+  if ('IntersectionObserver' in window) {
+    var vista = new IntersectionObserver(function (voci) {
+      voci.forEach(function (v) { v.target.classList.toggle('ferma', !v.isIntersecting); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.bande'), function (b) { vista.observe(b); });
+  }
+
   /* Ombra sotto l'intestazione e barra di lettura */
   var barra = document.querySelector('.lettura i');
   var articolo = document.querySelector('[data-lettura]');

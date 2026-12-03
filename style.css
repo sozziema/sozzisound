@@ -796,7 +796,18 @@ em { font-style: italic; color: var(--blue); }
 .cta-linea small { margin-left: auto; color: #9ab4d2; font-size: .76rem; font-weight: 500; }
 
 .site-footer { position: relative; background: var(--deep); color: #c9d9ee; padding: 0 0 26px; font-size: .88rem; }
-.bande { height: 34px; background: url("assets/bande.svg") left bottom / auto 34px repeat-x; border-bottom: 1px solid #ffffff1a; }
+/* Fasce con le barre dei livelli, in cima (sotto il menu) e in fondo alla pagina.
+   Le barre sono ritagliate dalla maschera e restano ferme; sotto scorre l'onda di
+   assets/bande.svg, quindi ogni barra sale e scende. Ferme con «riduci movimento»
+   e quando non sono sullo schermo (classe .ferma, da script.js). */
+.bande { position: relative; height: 34px; overflow: hidden; border-bottom: 1px solid #ffffff1a; }
+.bande > span { position: absolute; inset: 0; -webkit-mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 8px); mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 8px); }
+.bande i { position: absolute; left: 0; bottom: 0; width: calc(100% + 960px); height: 34px; background: url("assets/bande.svg") left bottom / 960px 34px repeat-x; transform-origin: bottom; animation: onda 36s linear infinite, respiro 6s ease-in-out infinite alternate; }
+.bande-alto { background: var(--navy); border-bottom: 0; }
+.bande-alto i { animation-delay: -15s, -2.5s; }
+.bande.ferma i { animation-play-state: paused; }
+@keyframes onda { to { transform: translateX(-960px); } }
+@keyframes respiro { from { scale: 1 .78; } }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.15fr .8fr 1.25fr; gap: 44px; padding: 58px 0 50px; }
 .footer-brand p { max-width: 290px; margin: 16px 0 22px; color: #9ab4d2; line-height: 1.6; }
 .footer-brand .social { color: #dbe8fb; }
@@ -1141,7 +1152,7 @@ button, .button, .nav-cta, .r-chip, .city-links a, .rapidi-domande, .rapidi-wa, 
 }
 
 @media print {
-  .site-header, .site-footer, .dock, .rapidi, .risposte, #cookie-banner, .cta-band, .testata-azioni, .spettro, .colonne > aside { display: none !important; }
+  .site-header, .bande, .site-footer, .dock, .rapidi, .risposte, #cookie-banner, .cta-band, .testata-azioni, .spettro, .colonne > aside { display: none !important; }
   body { background: #fff; padding: 0; }
   .testata { background: none; padding: 0 0 20px; }
   .corpo { padding: 0; }
