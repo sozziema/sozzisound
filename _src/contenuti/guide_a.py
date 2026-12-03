@@ -91,19 +91,19 @@ GUIDE_A = [
 <li>parchi pubblici urbani ed extraurbani;</li>
 <li>nuovi insediamenti residenziali prossimi alle opere rumorose elencate al comma 2.</li>
 </ul>
-<p>L'idea è semplice: prima di portare persone fragili, o persone che ci dormiranno, in un posto, si verifica quanto rumore c'è.</p>
+<p>Prima di portare in un luogo persone fragili, o persone che ci dormiranno, si verifica quanto rumore c'è.</p>
 
 <h2>Perché si chiamano «previsionali»</h2>
 <p>Perché si fanno prima. Si misura il rumore esistente, si raccolgono i dati del progetto e si stima che cosa accadrà a opera realizzata. A cose fatte, una misura di verifica conferma la previsione o indica che cosa correggere.</p>
 
 <h2>Quando servono entrambe</h2>
-<p>Pensa a un edificio residenziale con un supermercato al piano terra, costruito accanto a una strada trafficata. Per le abitazioni serve il clima acustico. Per il supermercato, con i suoi gruppi frigo e lo scarico delle merci, serve l'impatto acustico. E l'edificio in sé deve rispettare i requisiti acustici passivi. Sono tre valutazioni diverse, che conviene affidare alla stessa mano perché i dati dell'una servono all'altra.</p>
+<p>Pensa a un edificio residenziale con un supermercato al piano terra, costruito accanto a una strada trafficata. Per le abitazioni serve il clima acustico. Per il supermercato, con i suoi gruppi frigo e lo scarico delle merci, serve l'impatto acustico. L'edificio stesso, poi, deve rispettare i requisiti acustici passivi. Sono tre valutazioni diverse, che conviene affidare alla stessa mano perché i dati dell'una servono all'altra.</p>
 
 <h2>Le semplificazioni per le piccole e medie imprese</h2>
 <p>Il DPR 227/2011 (art. 4) alleggerisce gli adempimenti in tre casi: esclude dall'obbligo le attività a bassa rumorosità del suo Allegato B; per le altre ammette una dichiarazione sostitutiva se le emissioni restano entro i limiti; conferma la documentazione predisposta da un tecnico competente quando i limiti sono superati.</p>
 
-<h2>Che cosa chiede davvero il tuo Comune</h2>
-<p>La legge nazionale dà la cornice. La legge regionale, in Puglia la L.R. 3/2002, e soprattutto il regolamento comunale stabiliscono per quali interventi la documentazione va presentata e in che forma. Prima di iniziare lo verifichiamo, per non fare né più né meno del necessario.</p>
+<h2>Che cosa chiede il tuo Comune</h2>
+<p>La legge nazionale fissa i principi generali. La legge regionale, in Puglia la L.R. 3/2002, e soprattutto il regolamento comunale stabiliscono per quali interventi la documentazione va presentata e in che forma. Prima di iniziare lo verifichiamo, per non fare né più né meno del necessario.</p>
 
 <h2>Tre esempi per orientarsi</h2>
 <ul>
@@ -121,7 +121,7 @@ GUIDE_A = [
         "titolo": "Bar, ristoranti e alberghi: quando l'impatto acustico non serve e quando torna a servire",
         "h1": "Bar, ristoranti e alberghi: quando l'<em>impatto acustico</em> non serve e quando torna a servire",
         "title": "Bar e ristoranti: quando serve l'impatto acustico | SozziSound",
-        "descrizione": "Il DPR 227/2011 esonera bar, ristoranti e alberghi dalla documentazione di impatto acustico. Ma basta un impianto audio per rientrare nell'obbligo: ecco come.",
+        "descrizione": "Il DPR 227/2011 esonera bar, ristoranti e alberghi dalla documentazione di impatto acustico, ma non bar e ristoranti con impianti audio o eventi musicali.",
         "sommario": "Molti pubblici esercizi sono esonerati dalla documentazione di impatto acustico. L'esonero però ha un perimetro preciso, e basta un impianto audio per uscirne.",
         "data": "2026-11-10",
         "chiavi": "bar ristorante albergo pizzeria esonero esente dpr 227 2011 allegato b bassa rumorosita dichiarazione sostitutiva musica",
@@ -157,7 +157,7 @@ GUIDE_A = [
 <li>L'attività è nell'Allegato B?</li>
 <li>Usi impianti di diffusione sonora, o organizzi eventi con musica?</li>
 </ul>
-<p>Poi ce n'è una quarta: che cosa dice il regolamento del tuo Comune. Alcuni Comuni precisano che cosa intendono per impianto di diffusione sonora e quali documenti vogliono. Vale la pena leggerlo prima di decidere.</p>
+<p>Poi ce n'è una quarta: che cosa dice il regolamento del tuo Comune. Alcuni Comuni precisano che cosa intendono per impianto di diffusione sonora e quali documenti vogliono. Conviene leggerlo prima di decidere.</p>
 
 <h2>Tre casi tipici</h2>
 <ul>
@@ -216,7 +216,7 @@ GUIDE_A = [
 <p>Lo stato della classificazione cambia da Comune a Comune. Per sapere quali limiti valgono in un punto preciso bisogna consultare il piano comunale, se esiste, oppure applicare i limiti transitori della normativa nazionale.</p>
 
 <h2>Che cosa la legge non fa</h2>
-<p>Non sostituisce i limiti nazionali del DPCM 14/11/1997 né i requisiti acustici passivi del DPCM 5/12/1997, che restano in vigore. E non stabilisce moduli o procedure di dettaglio: quelli sono nei regolamenti comunali, che possono essere più precisi e, in alcuni casi, più severi.</p>
+<p>Non sostituisce i limiti nazionali del DPCM 14/11/1997 né i requisiti acustici passivi del DPCM 5/12/1997, che restano in vigore. Non stabilisce nemmeno moduli o procedure di dettaglio: quelli sono nei regolamenti comunali, che possono essere più precisi e, in alcuni casi, più severi.</p>
 
 <h2>In pratica: tre situazioni</h2>
 <ul>
@@ -319,7 +319,7 @@ GUIDE_A = [
 
 <h2>La strada amministrativa: il criterio differenziale</h2>
 <p>Per le attività il DPCM 14/11/1997 fissa, oltre ai limiti assoluti di zona, un limite differenziale da rispettare dentro le abitazioni. Si confrontano due livelli: il rumore ambientale, misurato con la sorgente in funzione, e il rumore residuo, misurato con la sorgente ferma. La differenza non deve superare 5 dB nel periodo diurno e 3 dB in quello notturno.</p>
-<p>Il criterio non si applica quando il rumore è comunque molto basso: a finestre aperte sotto i 50 dB(A) di giorno e i 40 dB(A) di notte, a finestre chiuse sotto i 35 dB(A) di giorno e i 25 dB(A) di notte. E non si applica alle aree esclusivamente industriali, alle infrastrutture di trasporto, agli impianti fissi dell'edificio a uso comune per il disturbo all'interno dello stesso edificio, e alle attività e ai comportamenti non connessi con esigenze produttive, commerciali e professionali.</p>
+<p>Il criterio non si applica quando il rumore è comunque molto basso: a finestre aperte sotto i 50 dB(A) di giorno e i 40 dB(A) di notte, a finestre chiuse sotto i 35 dB(A) di giorno e i 25 dB(A) di notte. Non si applica nemmeno alle aree esclusivamente industriali, alle infrastrutture di trasporto, agli impianti fissi dell'edificio a uso comune per il disturbo all'interno dello stesso edificio, e alle attività e ai comportamenti non connessi con esigenze produttive, commerciali e professionali.</p>
 <p>Quest'ultima esclusione è quella che lascia fuori i rumori domestici.</p>
 
 <h2>La strada civile: la normale tollerabilità</h2>

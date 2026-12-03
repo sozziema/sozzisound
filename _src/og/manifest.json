@@ -2,13 +2,13 @@
  {
   "chiave": "home",
   "occhiello": "Tecnici competenti in acustica",
-  "titolo": "Misurazioni e valutazioni <em>per la conformità acustica.</em>",
+  "titolo": "Misuriamo il rumore <em>e scriviamo le relazioni che la legge ti chiede.</em>",
   "seme": ""
  },
  {
   "chiave": "servizi",
   "occhiello": "Servizi",
-  "titolo": "Venti servizi, <em>sei aree di lavoro.</em>",
+  "titolo": "Venti servizi <em>in sei aree di lavoro.</em>",
   "seme": "servizi/"
  },
  {
@@ -134,7 +134,7 @@
  {
   "chiave": "per",
   "occhiello": "Per chi lavoriamo",
-  "titolo": "Lo stesso rumore, <em>domande diverse.</em>",
+  "titolo": "Ogni cliente arriva <em>con una domanda diversa.</em>",
   "seme": "per/"
  },
  {
@@ -188,7 +188,7 @@
  {
   "chiave": "guide",
   "occhiello": "Guide",
-  "titolo": "Le norme, <em>spiegate con calma.</em>",
+  "titolo": "Che cosa dicono <em>le norme sul rumore.</em>",
   "seme": "guide/"
  },
  {
@@ -266,13 +266,13 @@
  {
   "chiave": "guide--rumore-impianti-eolici-fotovoltaici",
   "occhiello": "Guida",
-  "titolo": "<em>Eolico e fotovoltaico</em>: il rumore, i limiti, le misure",
+  "titolo": "<em>Eolico e fotovoltaico</em>: come si valuta il rumore degli impianti",
   "seme": "guide/rumore-impianti-eolici-fotovoltaici.html"
  },
  {
   "chiave": "citta",
   "occhiello": "Dove operiamo",
-  "titolo": "Da Ostuni, <em>in tutta la Puglia.</em>",
+  "titolo": "Lavoriamo da Ostuni <em>in tutta la Puglia.</em>",
   "seme": "citta/"
  },
  {
@@ -416,7 +416,7 @@
  {
   "chiave": "chi-siamo",
   "occhiello": "Lo studio",
-  "titolo": "Un fisico e un ingegnere, <em>lo stesso metodo.</em>",
+  "titolo": "Siamo un fisico <em>e un ingegnere.</em>",
   "seme": "chi-siamo.html"
  },
  {

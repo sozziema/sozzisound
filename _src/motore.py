@@ -307,7 +307,7 @@ def scheda_cta(p, titolo, testo, area="", rif="", etichetta="Richiedi un prevent
 
 
 def cta_band(p, area="", rif="", titolo="Hai un caso <em>da valutare?</em>",
-             testo="Raccontaci in breve la situazione. Ti diciamo quale documentazione serve davvero e prepariamo un preventivo gratuito."):
+             testo="Raccontaci in breve la situazione. Ti diciamo quale documentazione serve e prepariamo un preventivo gratuito."):
     t1, t2 = S.TELEFONI
     return f"""<section class="cta-band">
 <div class="container cta-grid">

@@ -308,13 +308,18 @@ em { font-style: italic; color: var(--blue); }
 /* Apertura su fondo navy: la frase a sinistra, il fonometro a destra */
 .apertura { margin-bottom: 120px; padding: 70px 0 84px; background: var(--navy); color: #fff; }
 .apertura-griglia { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 80px; align-items: center; }
-.apertura h1 { margin: 0 0 44px; font-size: clamp(2.3rem, 4.4vw, 3.75rem); line-height: 1.1; letter-spacing: -.04em; }
+/* Il titolo sta su una riga: la dimensione segue la larghezza della colonna (cqi).
+   I browser che non conoscono cqi usano la prima dimensione e vanno a capo. */
+.apertura-testo { container-type: inline-size; }
+.apertura h1 { margin: 0 0 18px; font-size: clamp(2.3rem, 4.4vw, 3.75rem); font-size: min(3.75rem, 7.6cqi); line-height: 1.1; letter-spacing: -.04em; }
+.apertura-sotto { max-width: 24em; margin: 0 0 44px; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: clamp(1.25rem, 2.3vw, 1.9rem); font-size: clamp(1.1rem, 5cqi, 1.9rem); line-height: 1.3; letter-spacing: -.02em; color: var(--sky); text-wrap: balance; }
 .apertura-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-bottom: 44px; }
 .apertura-dati { margin: 0; color: #9ab4d2; font-size: .9rem; line-height: 1.6; }
 .foto-sola { display: block; width: 100%; height: auto; }
-.apertura h1, .apertura-azioni, .apertura-dati { animation: sale .6s var(--ease-out) both; }
-.apertura-azioni { animation-delay: .07s; }
-.apertura-dati { animation-delay: .14s; }
+.apertura h1, .apertura-sotto, .apertura-azioni, .apertura-dati { animation: sale .6s var(--ease-out) both; }
+.apertura-sotto { animation-delay: .05s; }
+.apertura-azioni { animation-delay: .1s; }
+.apertura-dati { animation-delay: .15s; }
 @keyframes sale { from { opacity: 0; transform: translateY(10px); } }
 
 .blocco { padding-bottom: 130px; scroll-margin-top: calc(var(--header-h) + 24px); }
@@ -1023,7 +1028,8 @@ button, .button, .nav-cta, .r-chip, .city-links a, .rapidi-domande, .rapidi-wa, 
   .contact-grid, .cta-grid { grid-template-columns: 1fr; gap: 45px; }
   .apertura { margin-bottom: 76px; padding: 40px 0 56px; }
   .apertura-griglia { grid-template-columns: minmax(0, 1fr); gap: 44px; }
-  .apertura h1 { margin-bottom: 32px; }
+  .apertura h1 { margin-bottom: 12px; }
+  .apertura-sotto { margin-bottom: 32px; }
   .apertura-azioni { margin-bottom: 32px; }
   .griglia { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .blocco { padding-bottom: 84px; }

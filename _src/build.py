@@ -305,7 +305,7 @@ def pagina_percorso():
 <section class="corpo">
 <div class="container stretto">
 {percorso_html(p)}
-<p class="nota-guida">Le indicazioni sono generali e non sostituiscono la valutazione del caso specifico: quali documenti servano davvero dipende dall'attività, dal procedimento e dal regolamento del Comune. Niente di ciò che scegli viene inviato.</p>
+<p class="nota-guida">Le indicazioni sono generali e non sostituiscono la valutazione del caso specifico: quali documenti servano dipende dall'attività, dal procedimento e dal regolamento del Comune. Niente di ciò che scegli viene inviato.</p>
 </div>
 </section>
 <section class="fascia fascia-pale">
@@ -377,7 +377,7 @@ def pagina_home():
                     "requisiti passivi, collaudi, perizie fonometriche. Preventivo gratuito.",
         studio_completo=True,
         og_occhiello="Tecnici competenti in acustica",
-        og_titolo="Misurazioni e valutazioni <em>per la conformità acustica.</em>",
+        og_titolo="Misuriamo il rumore <em>e scriviamo le relazioni che la legge ti chiede.</em>",
     )
     province = "".join(f'<a href="{x["url"]}">{x["nome"]}</a>' for x in CC.PROVINCE)
 
@@ -406,8 +406,9 @@ def pagina_home():
 
     p.corpo = f"""<section class="apertura">
 <div class="container apertura-griglia">
-<div>
-<h1>Tecnici competenti in acustica: <em>misure, valutazioni e relazioni per la conformità acustica.</em></h1>
+<div class="apertura-testo">
+<h1>Tecnici competenti in acustica</h1>
+<p class="apertura-sotto">Misuriamo il rumore e scriviamo le relazioni che la legge ti chiede.</p>
 <div class="apertura-azioni">
 <a class="button button-primary" href="#contatti">Richiedi un preventivo gratuito {FRECCIA}</a>
 <a class="text-link" href="#orientati">Che pratica mi serve?</a>
@@ -450,9 +451,9 @@ def pagina_home():
 <div class="nome-sezione"><h2>Come lavoriamo</h2></div>
 <div class="fianco">
 <ol class="righe passi-home">
-<li><span>01</span><strong>Inquadramento dell'incarico</strong><p>Definiamo obiettivi, contesto e riferimenti normativi applicabili al servizio richiesto.</p></li>
-<li><span>02</span><strong>Rilievi strumentali</strong><p>Effettuiamo le rilevazioni con fonometro di classe 1, tarato e certificato, secondo le procedure tecniche pertinenti.</p></li>
-<li><span>03</span><strong>Relazione tecnica</strong><p>Elaboriamo i risultati e predisponiamo la relazione tecnica, con le eventuali indicazioni di intervento.</p></li>
+<li><span>01</span><strong>Inquadramento dell'incarico</strong><p>Capiamo che cosa ti è stato chiesto, da chi, e quali norme valgono per il tuo caso.</p></li>
+<li><span>02</span><strong>Rilievi strumentali</strong><p>Misuriamo con un fonometro di classe 1, tarato e certificato, seguendo le norme tecniche di misura.</p></li>
+<li><span>03</span><strong>Relazione tecnica</strong><p>Scriviamo la relazione con i risultati e, se i limiti non sono rispettati, con gli interventi possibili.</p></li>
 <li><span>04</span><strong>Dopo la consegna</strong><p>Se l'ente chiede chiarimenti sui contenuti tecnici della relazione, rispondiamo noi.</p></li>
 </ol>
 {immagine("abitazione", larghezze="300px")}
@@ -493,7 +494,7 @@ def pagina_home():
 
 <section class="blocco" id="contatti">
 <div class="container griglia">
-<div class="nome-sezione"><h2>Contatti</h2><p>Descrivi in breve la tua necessità: ti diciamo quale documentazione serve davvero e prepariamo un preventivo gratuito.</p></div>
+<div class="nome-sezione"><h2>Contatti</h2><p>Descrivi in breve la tua necessità: ti diciamo quale documentazione serve e prepariamo un preventivo gratuito.</p></div>
 <div class="contatti-home">
 <div>{dettagli_contatto(p)}</div>
 {M.modulo_html(p)}
@@ -555,7 +556,7 @@ def pagina_servizio(s):
 </article>
 <aside>
 {scheda}
-{M.scheda_cta(p, "Parliamone prima di iniziare", "Raccontaci il caso: ti diciamo che cosa serve davvero e quanto lavoro richiede.", s["area"], s["nome"])}
+{M.scheda_cta(p, "Parliamone prima di iniziare", "Raccontaci il caso: ti diciamo che cosa serve e quanto lavoro richiede.", s["area"], s["nome"])}
 </aside>
 </div>
 </section>
@@ -587,7 +588,7 @@ def pagina_indice_servizi():
         descrizione="Tutti i servizi di SozziSound: impatto e clima acustico, locali ed eventi, edilizia, "
                     "rumore di impianti e attività, perizie, luoghi di lavoro, enti pubblici.",
         sezione="servizi", briciole=[("Servizi", "servizi/")],
-        og_occhiello="Servizi", og_titolo="Venti servizi, <em>sei aree di lavoro.</em>",
+        og_occhiello="Servizi", og_titolo="Venti servizi <em>in sei aree di lavoro.</em>",
     )
     gruppi = []
     for chiave, nome, _voce, descrizione in CS.AREE:
@@ -597,7 +598,7 @@ def pagina_indice_servizi():
         gruppi.append(f'<div class="gruppo-indice" id="{chiave}"><h2>{nome}</h2><p>{descrizione}</p>'
                       f'<ul class="indice">{voci}</ul></div>')
     salti = "".join(f'<a href="#{a[0]}">{a[1]}</a>' for a in CS.AREE)
-    p.corpo = f"""{M.testata(p, "Servizi", "Venti servizi,<br><em>sei aree di lavoro.</em>",
+    p.corpo = f"""{M.testata(p, "Servizi", "Venti servizi<br><em>in sei aree di lavoro.</em>",
         "Dalla pratica per aprire un'attività alla perizia per una causa: ogni servizio ha la sua pagina, con le norme di riferimento, che cosa consegniamo e come si svolge.",
         extra=f'<p class="city-links">{salti}</p>')}
 <section class="corpo">
@@ -642,7 +643,7 @@ def pagina_perchi(x):
 {x["metodo"]}
 </article>
 <aside>
-{M.scheda_cta(p, "Parliamone", "Bastano poche righe o una telefonata per capire che cosa serve davvero.", x["area"], x["nome"])}
+{M.scheda_cta(p, "Parliamone", "Bastano poche righe o una telefonata per capire che cosa serve.", x["area"], x["nome"])}
 <nav class="indice-guida" aria-label="Altri interlocutori"><p>Lavoriamo anche con</p><ol>{altri}</ol></nav>
 </aside>
 </div>
@@ -662,15 +663,15 @@ def pagina_perchi(x):
 def pagina_indice_perchi():
     p = Pagina(
         url="per/",
-        title="Per chi lavoriamo: la consulenza acustica su misura | SozziSound",
+        title="Per chi lavoriamo: aziende, locali, tecnici, privati | SozziSound",
         descrizione="Consulenza acustica per progettisti, locali ed eventi, aziende, RSPP, studi legali, privati "
                     "e condomìni, impianti sportivi, enti pubblici. Trova la tua pagina.",
         sezione="per", briciole=[("Per chi", "per/")],
-        og_occhiello="Per chi lavoriamo", og_titolo="Lo stesso rumore, <em>domande diverse.</em>",
+        og_occhiello="Per chi lavoriamo", og_titolo="Ogni cliente arriva <em>con una domanda diversa.</em>",
     )
     voci = "".join(voce_indice(p, f"{i:02d}", x["nome"], x["url"], "", x["breve"])
                    for i, x in enumerate(CP.PERCHI, start=1))
-    p.corpo = f"""{M.testata(p, "Per chi lavoriamo", "Lo stesso rumore,<br><em>domande diverse.</em>",
+    p.corpo = f"""{M.testata(p, "Per chi lavoriamo", "Ogni cliente arriva<br><em>con una domanda diversa.</em>",
         "Chi progetta vuole una relazione da allegare, chi gestisce un locale vuole lavorare tranquillo, chi abita accanto vuole dormire. Scegli la pagina che parla la tua lingua.")}
 <section class="corpo">
 <div class="container">
@@ -744,11 +745,11 @@ def pagina_indice_guide():
         descrizione="Guide pratiche di acustica: impatto e clima acustico, ENTECA, L.R. Puglia 3/2002, requisiti "
                     "passivi, musica nei locali, rumore del vicino, luoghi di lavoro.",
         sezione="guide", briciole=[("Guide", "guide/")],
-        og_occhiello="Guide", og_titolo="Le norme, <em>spiegate con calma.</em>",
+        og_occhiello="Guide", og_titolo="Che cosa dicono <em>le norme sul rumore.</em>",
     )
     voci = "".join(voce_indice(p, f"{i:02d}", g["titolo"], g["url"], f"{g['minuti']} min", prima_frase(g["sommario"], 170))
                    for i, g in enumerate(CG.GUIDE, start=1))
-    p.corpo = f"""{M.testata(p, "Guide", "Le norme,<br><em>spiegate con calma.</em>",
+    p.corpo = f"""{M.testata(p, "Guide", "Che cosa dicono<br><em>le norme sul rumore.</em>",
         "Articoli brevi su obblighi, limiti e procedure dell'acustica, scritti per chi deve prendere una decisione. Ogni guida cita le norme per esteso e riporta la data dell'ultimo aggiornamento.")}
 <section class="corpo">
 <div class="container">
@@ -831,7 +832,7 @@ def pagina_comune(c):
 </article>
 <aside>
 {scheda}
-{M.scheda_cta(p, f"Un caso {c['dove']}?", "Raccontacelo in breve: ti diciamo che cosa serve davvero.", "", f"Intervento {c['dove']}")}
+{M.scheda_cta(p, f"Un caso {c['dove']}?", "Raccontacelo in breve e ti diciamo che cosa serve.", "", f"Intervento {c['dove']}")}
 </aside>
 </div>
 </section>
@@ -884,7 +885,7 @@ def pagina_provincia(x):
 </article>
 <aside>
 {cartiglio("Scheda territorio", x["nome_mappa"], righe)}
-{M.scheda_cta(p, f"Un caso {x['dove']}?", "Raccontacelo in breve: ti diciamo che cosa serve davvero.", "", f"Intervento {x['dove']}")}
+{M.scheda_cta(p, f"Un caso {x['dove']}?", "Raccontacelo in breve e ti diciamo che cosa serve.", "", f"Intervento {x['dove']}")}
 </aside>
 </div>
 </section>
@@ -907,11 +908,11 @@ def pagina_indice_citta():
         descrizione="Sede a Ostuni, incarichi in tutte le province pugliesi. Per impianti energetici, nuovi "
                     "stabilimenti, studi previsionali e bonifiche lavoriamo in tutta Italia.",
         briciole=[("Dove operiamo", "citta/")],
-        og_occhiello="Dove operiamo", og_titolo="Da Ostuni, <em>in tutta la Puglia.</em>",
+        og_occhiello="Dove operiamo", og_titolo="Lavoriamo da Ostuni <em>in tutta la Puglia.</em>",
     )
     nazionali = "".join(f'<li><a href="{p.a(s["url"])}">{s["nome"]}</a></li>'
                         for s in CS.SERVIZI if s.get("ambito") == "italia")
-    p.corpo = f"""{M.testata(p, "Dove operiamo", "Da Ostuni,<br><em>in tutta la Puglia.</em>",
+    p.corpo = f"""{M.testata(p, "Dove operiamo", "Lavoriamo da Ostuni<br><em>in tutta la Puglia.</em>",
         "La sede è a Ostuni, in provincia di Brindisi. Lavoriamo in tutte e sei le province pugliesi e, per gli incarichi di maggiore dimensione, in tutta Italia: l'iscrizione all'elenco dei tecnici competenti in acustica è nazionale.")}
 <section class="corpo">
 <div class="container colonne">
@@ -974,7 +975,7 @@ def pagina_chi_siamo():
         descrizione="Lo studio di due tecnici competenti in acustica iscritti a ENTECA: l'Ing. Emanuele Sozzi "
                     "e il Prof. Vincenzo Sozzi. Sede a Ostuni, incarichi in tutta Italia.",
         sezione="chi-siamo", briciole=[("Chi siamo", "chi-siamo.html")],
-        og_occhiello="Lo studio", og_titolo="Un fisico e un ingegnere, <em>lo stesso metodo.</em>",
+        og_occhiello="Lo studio", og_titolo="Siamo un fisico <em>e un ingegnere.</em>",
     )
     e, v = S.PROFESSIONISTI
     te, tv = S.TELEFONI
@@ -984,7 +985,7 @@ def pagina_chi_siamo():
             return f'<img {ritratto(x["foto"])} width="184" height="184" loading="lazy" alt="{esc(x["nome"])}">'
         return f'<div class="initials" aria-hidden="true">{x["iniziali"]}</div>'
 
-    p.corpo = f"""{M.testata(p, "Lo studio", "Un fisico e un ingegnere,<br><em>lo stesso metodo.</em>",
+    p.corpo = f"""{M.testata(p, "Lo studio", "Siamo un fisico<br><em>e un ingegnere.</em>",
         "SozziSound è uno studio di consulenza acustica con sede a Ostuni. Ci lavorano due tecnici competenti in acustica, con una formazione in fisica e in ingegneria: misuriamo il rumore, lo confrontiamo con le norme e mettiamo per iscritto che cosa fare.")}
 <section class="corpo">
 <div class="container">
@@ -1039,7 +1040,7 @@ def pagina_chi_siamo():
 <h2 id="come-lavoriamo">Come lavoriamo</h2>
 <p>Ogni incarico segue gli stessi cinque passaggi, che si tratti di una pratica per un bar o di una perizia per una causa.</p>
 <ol class="passi">
-<li><strong>Primo confronto</strong><span>Ci racconti il caso, per telefono o per iscritto. Capiamo che cosa ti è stato chiesto, da chi, e quale documentazione serve davvero. Poi prepariamo il preventivo, che è gratuito.</span></li>
+<li><strong>Primo confronto</strong><span>Ci racconti il caso, per telefono o per iscritto. Capiamo che cosa ti è stato chiesto, da chi, e quale documentazione serve. Poi prepariamo il preventivo, che è gratuito.</span></li>
 <li><strong>Sopralluogo preliminare</strong><span>Vediamo il luogo, le sorgenti e chi ci abita o lavora intorno. Da qui dipendono i punti e gli orari di misura.</span></li>
 <li><strong>Rilievi strumentali</strong><span>Misuriamo con fonometro di classe 1, tarato e certificato, secondo le tecniche del DM 16/03/1998 o delle norme pertinenti al caso.</span></li>
 <li><strong>Elaborazione e relazione</strong><span>Confrontiamo i dati con i limiti applicabili e scriviamo la relazione: metodo, risultati, conclusioni e, se servono, gli interventi da prevedere.</span></li>
@@ -1073,7 +1074,7 @@ def pagina_contatti():
         og_occhiello="Contatti", og_titolo="Parliamo del tuo <em>caso.</em>",
     )
     p.corpo = f"""{M.testata(p, "Contatti", "Parliamo del tuo <em>caso.</em>",
-        "Scrivici, chiamaci o mandaci un messaggio su WhatsApp. Ti diciamo quale documentazione serve davvero e prepariamo un preventivo gratuito.")}
+        "Scrivici, chiamaci o mandaci un messaggio su WhatsApp. Ti diciamo quale documentazione serve e prepariamo un preventivo gratuito.")}
 <section class="contatti-pagina">
 <div class="container contact-grid">
 <div>

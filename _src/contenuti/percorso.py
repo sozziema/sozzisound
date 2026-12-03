@@ -266,7 +266,7 @@ ESITI = {
     "esito-riduzione": {
         "servizio": "bonifica-acustica-puglia",
         "titolo": "Riduzione del rumore in reparto",
-        "testo": "<p>Il D.Lgs 81/2008 mette in ordine le cose da fare: prima ridurre il rumore alla fonte, con macchine, schermature, involucri e organizzazione del lavoro; i dispositivi di protezione vengono dopo.</p><p>Si parte dalle misure, per capire quali sorgenti pesano davvero sull'esposizione.</p>",
+        "testo": "<p>Il D.Lgs 81/2008 mette in ordine le cose da fare: prima ridurre il rumore alla fonte, con macchine, schermature, involucri e organizzazione del lavoro; i dispositivi di protezione vengono dopo.</p><p>Si parte dalle misure, per capire quali sorgenti pesano di più sull'esposizione.</p>",
         "norme": ["D.Lgs 81/2008, art. 192"],
     },
     "esito-rspp": {
@@ -289,7 +289,7 @@ ESITI = {
     "esito-enti": {
         "servizio": "acustica-enti-pubblici-puglia",
         "titolo": "Supporto tecnico agli enti pubblici",
-        "testo": "<p>Affianchiamo gli uffici nella classificazione acustica del territorio, nei piani di risanamento, nei regolamenti per le attività temporanee e nelle misure di verifica.</p>",
+        "testo": "<p>Lavoriamo con gli uffici alla classificazione acustica del territorio, ai piani di risanamento, ai regolamenti per le attività temporanee e alle misure di verifica.</p>",
         "norme": ["L. 447/1995, artt. 6 e 7", "L.R. Puglia 3/2002"],
     },
 }

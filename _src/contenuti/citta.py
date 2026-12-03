@@ -119,7 +119,7 @@ PROVINCE = [
         "descrizione": "Tecnico competente in acustica a Taranto e provincia: impatto acustico di attività produttive, clima acustico, bonifica acustica, rumore nei luoghi di lavoro.",
         "sommario": "Misure, valutazioni e relazioni tecniche per imprese, professionisti e privati a Taranto e in tutta la provincia.",
         "contesto": """<p>Il tessuto industriale e portuale di Taranto richiede spesso valutazioni di impatto e di clima acustico per gli impianti produttivi, piani di bonifica acustica e misure dell'esposizione al rumore dei lavoratori.</p>
-<p>Accanto alla grande industria c'è la provincia: la Valle d'Itria con Martina Franca, la costa ionica con le sue strutture balneari, i centri dell'entroterra con laboratori e piccole imprese. Scale diverse, stesse regole.</p>""",
+<p>Accanto alla grande industria c'è la provincia: la Valle d'Itria con Martina Franca, la costa ionica con le sue strutture balneari, i centri dell'entroterra con laboratori e piccole imprese, a cui si applicano le stesse regole sul rumore.</p>""",
         "casi": [
             ("Reparti con macchine e impianti rumorosi", "Misure dell'esposizione dei lavoratori e programma di riduzione.", "sicurezza-rumore-lavoro-puglia"),
             ("Una nuova attività produttiva", "La relazione acustica da allegare alla pratica.", "relazione-acustica-attivita-produttive-puglia"),
@@ -158,7 +158,7 @@ COMUNI = [
         "descrizione": "Tecnico competente in acustica a Fasano: impatto acustico per masserie, resort e sale ricevimenti, aziende della zona industriale, impianti. Preventivo gratuito.",
         "sommario": "Tra la collina della Selva e il mare di Savelletri e Torre Canne, Fasano mette insieme ospitalità, ricevimenti e una zona industriale attiva.",
         "contesto": """<p>Lungo la costa e nella piana degli ulivi lavorano masserie, resort e sale ricevimenti. La musica all'aperto è parte del mestiere, e gli ospiti delle strutture vicine sono i primi a sentirla. Qui il tema acustico ha due facce: non disturbare e non essere disturbati.</p>
-<p>Sul versante opposto c'è la Fasano produttiva, con la zona industriale e le attività lungo la statale, dove contano il rumore verso l'esterno e l'esposizione dei lavoratori. E c'è la collina, con le frazioni residenziali dove d'estate basta un impianto mal posizionato per accendere una lite.</p>""",
+<p>Sul versante opposto c'è la Fasano produttiva, con la zona industriale e le attività lungo la statale, dove contano il rumore verso l'esterno e l'esposizione dei lavoratori. Poi ci sono le frazioni residenziali in collina, dove d'estate basta un impianto mal posizionato per far nascere una lite tra vicini.</p>""",
         "casi": [
             ("Una struttura ricettiva con eventi", "Valutiamo l'impatto della musica verso le case e verso le altre strutture, e indichiamo orari e livelli sostenibili.", "impatto-acustico-locali-musica-puglia"),
             ("Un'azienda della zona industriale", "Relazione acustica per nuove attività e ampliamenti.", "relazione-acustica-attivita-produttive-puglia"),
@@ -312,7 +312,7 @@ COMUNI = [
     {
         "nome": "Gallipoli", "prov": "lecce", "lat": 40.055, "lon": 17.992,
         "descrizione": "Tecnico competente in acustica a Gallipoli: lidi e locali all'aperto, verifica degli impianti audio, deroghe per eventi, bonifica acustica. Preventivo gratuito.",
-        "sommario": "D'inverno una città di mare tranquilla, d'estate una delle mete più frequentate del Salento, anche di notte. L'acustica, qui, è un tema stagionale e molto concreto.",
+        "sommario": "D'inverno è una città di mare tranquilla; d'estate è una delle mete più frequentate del Salento, anche di notte, con locali, musica ed eventi all'aperto.",
         "contesto": """<p>Lungo i litorali a nord e a sud della città, lidi e locali all'aperto lavorano con impianti audio importanti, dal pomeriggio a notte fonda. Tutt'intorno ci sono alberghi, campeggi, case vacanza e residenze. È il contesto in cui le regole sulla musica contano di più: i livelli all'interno del locale, i limiti verso l'esterno, le autorizzazioni per gli eventi.</p>
 <p>Nel centro storico, sull'isola, ristoranti e locali occupano i piani terra di palazzi abitati, e il porto aggiunge le sue attività. Fuori stagione restano i temi di ogni città: impianti, attività commerciali, cantieri, nuove costruzioni.</p>""",
         "casi": [
@@ -344,7 +344,7 @@ COMUNI = [
         "descrizione": "Tecnico competente in acustica ad Altamura: rumore di forni e laboratori, esposizione dei lavoratori, capannoni, pratiche edilizie. Preventivo gratuito.",
         "sommario": "La città più grande della Murgia: forni, laboratori, le aziende del mobile imbottito e un abitato che continua a crescere.",
         "contesto": """<p>Ad Altamura il pane è un'industria diffusa. Forni e laboratori lavorano di notte, spesso al piano terra di edifici abitati, con impastatrici, celle e impianti di aspirazione. I laboratori per la produzione di pane sono tra le attività che il DPR 227/2011 considera a bassa rumorosità; di notte, in una strada silenziosa, possono comunque creare un problema, e i limiti restano da rispettare.</p>
-<p>Nella zona industriale e lungo le strade verso Gravina e Matera si concentrano le aziende del mobile imbottito e la loro filiera, con reparti di taglio, cucitura e assemblaggio. Qui il tema è l'esposizione dei lavoratori, insieme alla relazione acustica per nuovi capannoni e ampliamenti. E la città continua a costruire: per i nuovi edifici residenziali la relazione acustica fa parte del progetto.</p>""",
+<p>Nella zona industriale e lungo le strade verso Gravina e Matera si concentrano le aziende del mobile imbottito e la loro filiera, con reparti di taglio, cucitura e assemblaggio. Qui il tema è l'esposizione dei lavoratori, insieme alla relazione acustica per nuovi capannoni e ampliamenti. Per i nuovi edifici residenziali, poi, la relazione acustica fa parte del progetto.</p>""",
         "casi": [
             ("Un forno con laboratorio notturno", "Misure nelle abitazioni vicine e soluzioni per impianti e orari.", "rumore-attivita-commerciali-artigianali-puglia"),
             ("Reparti di taglio e assemblaggio", "Misure dell'esposizione dei lavoratori al rumore.", "sicurezza-rumore-lavoro-puglia"),

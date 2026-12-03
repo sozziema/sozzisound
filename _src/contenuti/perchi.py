@@ -76,7 +76,7 @@ PERCHI = [
         "metodo_titolo": "Come lavoriamo con un locale",
         "metodo": """<p>Conosciamo i tempi di una stagione: le pratiche vanno chiuse prima dell'apertura, non a luglio.</p>
 <ul>
-<li>Sopralluogo negli orari in cui il locale lavora davvero.</li>
+<li>Sopralluogo negli orari di apertura del locale.</li>
 <li>Indicazioni operative: dove puntare le casse, a quanto tarare il limitatore, fino a che ora.</li>
 <li>Un documento che gestore, tecnico audio e dj possano leggere.</li>
 </ul>""",
@@ -138,12 +138,12 @@ PERCHI = [
     {
         "slug": "rspp-consulenti-sicurezza",
         "nome": "RSPP e consulenti della sicurezza",
-        "breve": "Un partner per le misure fonometriche e il capitolo rumore dei vostri clienti.",
+        "breve": "Misure fonometriche e capitolo rumore per le valutazioni dei vostri clienti.",
         "area": "lavoro",
         "h1": "Per <em>RSPP e consulenti della sicurezza</em>",
         "title": "Misure fonometriche per RSPP e consulenti sicurezza | SozziSound",
-        "descrizione": "Partner tecnico per RSPP e consulenti della sicurezza in Puglia: misure fonometriche e relazione sul rumore per la valutazione dei rischi del D.Lgs 81/2008.",
-        "sommario": "Un partner per le misure fonometriche e per il capitolo rumore dei vostri clienti. Voi tenete la regia della valutazione dei rischi, noi portiamo strumenti, misure e calcoli.",
+        "descrizione": "Per RSPP e consulenti della sicurezza in Puglia: misure fonometriche e relazione sul rumore per la valutazione dei rischi del D.Lgs 81/2008.",
+        "sommario": "Facciamo le misure fonometriche e scriviamo il capitolo rumore per i vostri clienti. La valutazione dei rischi resta nelle vostre mani; noi ci occupiamo di strumenti, misure e calcoli.",
         "chiavi": "rspp consulente sicurezza hse medico competente dvr valutazione rischi partner misure fonometriche",
         "situazioni": [
             ("Un cliente ha reparti rumorosi e servono misure",
@@ -153,7 +153,7 @@ PERCHI = [
             ("Dovete scegliere i dispositivi di protezione dell'udito",
              "I livelli misurati sono il dato di partenza per sceglierli e per verificarne l'adeguatezza."),
             ("L'organo di vigilanza chiede chiarimenti",
-             "Vi affianchiamo sulla parte strumentale e di calcolo."),
+             "Ci occupiamo della parte strumentale e di calcolo."),
         ],
         "servizi": [
             ("sicurezza-rumore-lavoro-puglia", "Misure e calcolo dei livelli di esposizione."),
@@ -248,7 +248,7 @@ PERCHI = [
             ("requisiti-acustici-passivi-puglia", "Che cosa deve garantire un edificio per legge."),
         ],
         "metodo_titolo": "Come lavoriamo con un privato",
-        "metodo": """<p>Niente gergo. Prima di proporti una misura ti diciamo se, secondo noi, ha senso farla.</p>
+        "metodo": """<p>Ti spieghiamo le cose senza gergo tecnico. Prima di proporti una misura ti diciamo se, secondo noi, ha senso farla.</p>
 <ul>
 <li>Un primo confronto al telefono per capire il problema.</li>
 <li>Preventivo gratuito e scritto, con che cosa misuriamo e perché.</li>
@@ -259,7 +259,7 @@ PERCHI = [
             ("Posso usare un'app del telefono per misurare?",
              "Per farti un'idea, sì. Per un esposto o una causa, no: servono un fonometro di classe 1 tarato e una misura eseguita secondo le tecniche previste dalla legge, firmata da un tecnico competente."),
             ("Quanto costa una perizia?",
-             "Dipende da quante misure servono e in quali orari. Dopo un primo confronto ti mandiamo un preventivo gratuito, senza impegno."),
+             "Dipende da quante misure servono e in quali orari. Dopo un primo confronto ti mandiamo un preventivo gratuito."),
             ("Il rumore c'è solo ogni tanto: come si fa?",
              "Si programma la misura quando è più probabile e, se serve, si ripete in più momenti. Ne parliamo prima, per non fare misure inutili."),
         ],
@@ -320,7 +320,7 @@ PERCHI = [
         "chiavi": "comune sindaco assessore ufficio tecnico ufficio ambiente suap polizia locale ente pubblico amministrazione",
         "situazioni": [
             ("Il territorio non è classificato, o la classificazione è datata",
-             "Affianchiamo l'ufficio nella redazione e nell'aggiornamento, con le misure che servono a fondarla."),
+             "Lavoriamo con l'ufficio alla redazione e all'aggiornamento, con le misure su cui si fonda."),
             ("Ogni estate tornano le richieste di deroga per gli eventi",
              "Un regolamento chiaro su orari, livelli e documenti da presentare riduce il lavoro dell'ufficio e il contenzioso."),
             ("Arrivano esposti e servono misure",

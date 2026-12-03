@@ -6,8 +6,8 @@ poi si rigenera il sito con:  python _src/build.py
 
 DOMINIO = "https://sozzisound.it"
 NOME = "SozziSound"
-SLOGAN = ("Tecnici competenti in acustica in Puglia e in Italia: misure, valutazioni "
-          "e relazioni per la conformità acustica.")
+SLOGAN = ("Tecnici competenti in acustica in Puglia e in Italia. Misuriamo il rumore "
+          "e scriviamo le relazioni che la legge ti chiede.")
 
 EMAIL = "info@sozzisound.it"
 WHATSAPP = "393348748771"

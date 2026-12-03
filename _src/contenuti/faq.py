@@ -79,7 +79,7 @@ FAQ = [
     {
         "id": "esonero", "gruppo": "pratiche",
         "q": "Il mio locale è esonerato dalla documentazione di impatto acustico?",
-        "a": "<p>Per le piccole e medie imprese il DPR 227/2011 esclude dall'obbligo molte attività a bassa rumorosità: tra le altre alberghi, bar, ristoranti, palestre, stabilimenti balneari, negozi.</p><p>L'esclusione però non vale per bar, ristoranti, stabilimenti balneari e simili che usano impianti di diffusione sonora o organizzano eventi con musica. E in ogni caso riguarda il documento, non i limiti di rumore, che restano da rispettare.</p>",
+        "a": "<p>Per le piccole e medie imprese il DPR 227/2011 esclude dall'obbligo molte attività a bassa rumorosità: tra le altre alberghi, bar, ristoranti, palestre, stabilimenti balneari, negozi.</p><p>L'esclusione però non vale per bar, ristoranti, stabilimenti balneari e simili che usano impianti di diffusione sonora o organizzano eventi con musica. In ogni caso l'esclusione riguarda solo il documento: i limiti di rumore restano da rispettare.</p>",
         "k": "esonero esonerato esente esenzione escluso bar ristorante albergo pizzeria negozio aprire apertura 227 bassa rumorosita dichiarazione sostitutiva",
         "u": "guide/bar-ristoranti-alberghi-impatto-acustico.html", "e": "Leggi la guida",
         "c": "Il mio locale è esonerato?",
@@ -131,7 +131,7 @@ FAQ = [
     {
         "id": "superamento", "gruppo": "misure",
         "q": "Che cosa succede se le misure superano i limiti?",
-        "a": "<p>Lo diciamo con chiarezza, e insieme al dato indichiamo che cosa si può fare: spostare o schermare un impianto, cambiare orari, isolare, regolare un impianto audio. Se la misura riguarda una pratica, la relazione riporta gli interventi previsti per rientrare nei limiti. A lavori eseguiti, una nuova misura conferma il risultato.</p>",
+        "a": "<p>Te lo diciamo, e insieme al dato indichiamo che cosa si può fare: spostare o schermare un impianto, cambiare orari, isolare, regolare un impianto audio. Se la misura riguarda una pratica, la relazione riporta gli interventi previsti per rientrare nei limiti. A lavori eseguiti, una nuova misura conferma il risultato.</p>",
         "k": "supera superano superamento limiti oltre fuori norma sforamento multa sanzione cosa succede rimedio soluzione bonifica",
         "u": "servizi/bonifica-acustica-puglia.html", "e": "Bonifica acustica",
     },

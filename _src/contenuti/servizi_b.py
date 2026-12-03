@@ -120,7 +120,7 @@ SERVIZI_B = [
 </ul>""",
         "quando": """<p>Gli impianti sportivi e ricreativi sono citati espressamente dalla L. 447/1995: all'art. 8, c. 2 tra le opere per cui il Comune può chiedere la documentazione di impatto acustico, e al c. 4 tra gli impianti per cui la domanda di titolo edilizio deve contenere una documentazione di previsione di impatto acustico.</p>
 <p>In Puglia la L.R. 3/2002 (art. 16) si occupa delle attività sportive e ricreative rumorose svolte all'aperto: non sono consentite fuori dalla fascia 8.00-24.00 e, in facciata dell'edificio più esposto, non devono superare 65 dB(A) tra le 8 e le 12 e tra le 15 e le 19, e 55 dB(A) tra le 12 e le 15 e tra le 19 e le 24, salvo deroghe temporanee del Comune.</p>
-<p>Il padel merita un'attenzione particolare. I colpi della pallina su racchette, vetri e griglie possono essere riconosciuti come rumori impulsivi, e in quel caso le tecniche di misura prevedono una penalizzazione di 3 dB (DM 16/03/1998). E il contenzioso esiste: nel 2023 il TAR Toscana (sentenza n. 298) ha annullato il permesso di costruire di due campi realizzati vicino ad abitazioni, su ricorso dei confinanti.</p>""",
+<p>Il padel merita un'attenzione particolare. I colpi della pallina su racchette, vetri e griglie possono essere riconosciuti come rumori impulsivi, e in quel caso le tecniche di misura prevedono una penalizzazione di 3 dB (DM 16/03/1998). Ci sono anche precedenti in giudizio: nel 2023 il TAR Toscana (sentenza n. 298) ha annullato il permesso di costruire di due campi realizzati vicino ad abitazioni, su ricorso dei confinanti.</p>""",
         "consegniamo": [
             "Documentazione di previsione di impatto acustico per il titolo edilizio o per lo sportello unico.",
             "Misure del rumore esistente e individuazione delle abitazioni più esposte.",
@@ -236,7 +236,7 @@ SERVIZI_B = [
         ],
         "faq": [
             ("Il capannone è in zona industriale: serve lo stesso?",
-             "La zona industriale ha limiti più alti, ma li ha. E conta chi c'è intorno: un'abitazione o un ufficio al margine della zona possono essere il ricettore che decide. La documentazione serve proprio a verificarlo."),
+             "Anche la zona industriale ha dei limiti, più alti di quelli delle altre zone. Conta poi chi c'è intorno: un'abitazione o un ufficio al margine della zona possono diventare il ricettore più esposto, e la documentazione serve a verificarlo."),
             ("Quali dati servono sulle macchine?",
              "I livelli di potenza o di pressione sonora dichiarati dai costruttori, il numero di macchine, la loro posizione e gli orari di funzionamento. Se i dati mancano, si possono misurare macchine analoghe già in funzione."),
             ("La stessa relazione vale anche per la sicurezza dei lavoratori?",
@@ -364,7 +364,7 @@ SERVIZI_B = [
 <li>Sale polivalenti e palestre scolastiche.</li>
 </ul>""",
         "quando": """<p>La grandezza di riferimento è il tempo di riverberazione: quanto impiega il suono a spegnersi dopo che la sorgente ha smesso. Se è troppo lungo le sillabe si sovrappongono, il rumore di fondo cresce e chi parla si affatica.</p>
-<p>Per l'edilizia scolastica il DPCM 5/12/1997 richiama limiti specifici per il tempo di riverberazione. Per uffici, ristoranti e studi non c'è un obbligo generale: ci sono il benessere di chi li usa e, sempre più spesso, le richieste dei capitolati.</p>""",
+<p>Per l'edilizia scolastica il DPCM 5/12/1997 richiama limiti specifici per il tempo di riverberazione. Per uffici, ristoranti e studi non c'è un obbligo generale; contano il benessere di chi li usa e, quando ci sono, le richieste dei capitolati.</p>""",
         "consegniamo": [
             "Misura del tempo di riverberazione nello stato attuale.",
             "Calcolo dell'assorbimento necessario per l'uso previsto.",
@@ -474,7 +474,7 @@ SERVIZI_B = [
             ("Ricognizione", "Vediamo che cosa esiste già: piani, regolamenti, segnalazioni ricorrenti, strumenti urbanistici."),
             ("Programma", "Definiamo con l'ufficio obiettivi, fasi e tempi compatibili con le risorse."),
             ("Rilievi ed elaborazione", "Eseguiamo le misure e prepariamo gli elaborati tecnici."),
-            ("Confronto", "Accompagniamo l'ufficio nella discussione con gli altri settori e con gli enti coinvolti."),
+            ("Confronto", "Partecipiamo con l'ufficio al confronto con gli altri settori e con gli enti coinvolti."),
             ("Atti", "Consegniamo i documenti nella forma utile all'adozione."),
         ],
         "faq": [

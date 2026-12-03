@@ -17,7 +17,7 @@ GUIDE_B = [
             "La distanza dalle case e l'orientamento dei campi contano più di qualsiasi rimedio successivo.",
         ],
         "corpo": """<h2>Perché il padel fa discutere</h2>
-<p>Le sorgenti sono tre: l'impatto della pallina sulla racchetta, i rimbalzi su vetri e griglie metalliche, le voci dei giocatori. Nessuna è fortissima in assoluto. Il problema è la forma del rumore: colpi brevi, ripetuti centinaia di volte in un'ora, riconoscibili anche a distanza. E l'orario: con l'illuminazione si gioca fino a sera inoltrata, quando il quartiere è più silenzioso.</p>
+<p>Le sorgenti sono tre: l'impatto della pallina sulla racchetta, i rimbalzi su vetri e griglie metalliche, le voci dei giocatori. Nessuna è fortissima in assoluto. Disturba la forma del rumore, fatto di colpi brevi, ripetuti centinaia di volte in un'ora e riconoscibili anche a distanza. Conta anche l'orario: con l'illuminazione si gioca fino a sera inoltrata, quando il quartiere è più silenzioso.</p>
 
 <h2>Che cosa dicono le norme</h2>
 <p>La L. 447/1995 cita gli impianti sportivi e ricreativi due volte nell'art. 8: tra le opere per cui il Comune può chiedere la documentazione di impatto acustico (c. 2) e tra gli impianti per cui la domanda di titolo edilizio deve contenere una documentazione di previsione di impatto acustico (c. 4).</p>
@@ -77,14 +77,14 @@ GUIDE_B = [
 
 <h2>Secondo piano: chi abita fuori</h2>
 <p>Rispettare i livelli interni non dice nulla sui vicini. Verso l'esterno valgono i limiti della zona in cui si trova il locale e, dentro le abitazioni, il criterio differenziale: il rumore del locale non deve far crescere il livello di oltre 5 dB di giorno e 3 dB di notte rispetto a quando il locale è fermo.</p>
-<p>Di notte, in una zona residenziale, 3 dB sono pochi. E le basse frequenze attraversano pareti e serramenti molto meglio delle voci: è il motivo per cui dai vicini arrivano soprattutto i bassi.</p>
+<p>Di notte, in una zona residenziale, 3 dB sono pochi, e le basse frequenze attraversano pareti e serramenti molto meglio delle voci: per questo dai vicini arrivano soprattutto i bassi.</p>
 
 <h2>Terzo piano: le serate fuori dall'ordinario</h2>
-<p>Per le attività temporanee e le manifestazioni in luogo pubblico o aperto al pubblico il Comune può rilasciare un'autorizzazione anche in deroga ai limiti, con le proprie prescrizioni (L. 447/1995, art. 6). In Puglia la L.R. 3/2002 (art. 17) consente le manifestazioni musicali nella fascia 9.00-24.00 e fissa i livelli in facciata dell'edificio più esposto: 65 dB(A) dalle 9 alle 12 e dalle 15 alle 22, 55 dB(A) dalle 12 alle 15 e dalle 22 alle 24. Oltre, serve la deroga.</p>
+<p>Per le attività temporanee e le manifestazioni in luogo pubblico o aperto al pubblico il Comune può rilasciare un'autorizzazione anche in deroga ai limiti, con le proprie prescrizioni (L. 447/1995, art. 6). In Puglia la L.R. 3/2002 (art. 17) consente le manifestazioni musicali nella fascia 9.00-24.00 e fissa i livelli in facciata dell'edificio più esposto: 65 dB(A) dalle 9 alle 12 e dalle 15 alle 22, 55 dB(A) dalle 12 alle 15 e dalle 22 alle 24. Per andare oltre questi orari o questi livelli serve la deroga.</p>
 <p>Il DPCM 215/1999 non si applica alle manifestazioni e agli spettacoli temporanei autorizzati in questo modo.</p>
 
 <h2>La pratica: quando serve l'impatto acustico</h2>
-<p>Discoteche e pubblici esercizi con impianti rumorosi sono tra le opere per cui la legge quadro prevede la documentazione di impatto acustico (art. 8). E il DPR 227/2011, che esonera bar, ristoranti e stabilimenti balneari delle piccole e medie imprese, toglie l'esonero proprio a chi usa impianti di diffusione sonora o organizza eventi con musica.</p>
+<p>Discoteche e pubblici esercizi con impianti rumorosi sono tra le opere per cui la legge quadro prevede la documentazione di impatto acustico (art. 8). Il DPR 227/2011, poi, esonera bar, ristoranti e stabilimenti balneari delle piccole e medie imprese, ma non quelli che usano impianti di diffusione sonora o organizzano eventi con musica.</p>
 
 <h2>Che cosa si rischia</h2>
 <p>Chi supera i valori limite è punito con una sanzione amministrativa da 1.000 a 10.000 euro (L. 447/1995, art. 10). Più della sanzione pesano le conseguenze: provvedimenti del Comune su orari e attività, e le cause civili dei vicini, che seguono un binario proprio.</p>
@@ -135,7 +135,7 @@ GUIDE_B = [
 <tr><th>Valori superiori di azione</th><td class="n">85 dB(A)</td><td class="n">137 dB(C)</td></tr>
 <tr><th>Valori limite di esposizione</th><td class="n">87 dB(A)</td><td class="n">140 dB(C)</td></tr>
 </tbody></table></div>
-<p>L'esposizione giornaliera è una media riferita a otto ore di lavoro. Non è il rumore di una macchina: è la dose che una persona accumula in una giornata, sommando tutte le fasi. Poiché il decibel è una scala logaritmica, ogni 3 dB in più l'energia raddoppia: quattro ore a 88 dB(A) pesano quanto otto ore a 85.</p>
+<p>L'esposizione giornaliera è una media riferita a otto ore di lavoro. Somma il rumore di tutte le fasi di lavoro e indica la dose che una persona accumula in una giornata. Poiché il decibel è una scala logaritmica, ogni 3 dB in più l'energia raddoppia: quattro ore a 88 dB(A) pesano quanto otto ore a 85.</p>
 <p>Quando l'esposizione cambia molto da un giorno all'altro, il decreto consente di ragionare sul livello settimanale, a precise condizioni.</p>
 
 <h2>Che cosa scatta a ogni soglia</h2>
@@ -240,7 +240,7 @@ GUIDE_B = [
 
 <h2>Due equivoci frequenti</h2>
 <h3>«Sono in zona industriale, posso fare il rumore che voglio»</h3>
-<p>No. Anche le classi V e VI hanno limiti. E il rumore che arriva alle abitazioni si confronta con i limiti della zona in cui si trovano loro, che può essere diversa dalla tua.</p>
+<p>No. Anche le classi V e VI hanno limiti, e il rumore che arriva alle abitazioni si confronta con i limiti della zona in cui si trovano, che può essere diversa dalla tua.</p>
 <h3>«Il mio Comune non ha il piano, quindi non ci sono limiti»</h3>
 <p>Nemmeno. Dove il piano manca si applicano i limiti transitori previsti dalla normativa nazionale.</p>""",
         "norme": ["L. 447/1995, art. 6", "DPCM 14/11/1997, artt. 4 e 8, tabelle A, B, C", "L.R. Puglia 3/2002, artt. 2 e 9"],
@@ -264,18 +264,18 @@ GUIDE_B = [
         ],
         "corpo": """<h2>Perché si sentono</h2>
 <p>Un'unità esterna ha due sorgenti: il compressore e il ventilatore. Di giorno si confondono con il resto. Di notte il rumore di fondo cala, e un ronzio costante a pochi metri da una camera da letto emerge.</p>
-<p>Tre cose peggiorano la situazione. Il rumore ha spesso una componente tonale, cioè una nota fissa, che l'orecchio isola facilmente. Cortili chiusi, nicchie e cavedi lo rimandano indietro invece di disperderlo. E una macchina fissata rigidamente a una parete o a un solaio trasmette vibrazioni che la struttura trasforma in rumore dentro le stanze.</p>
+<p>Il rumore di queste macchine ha spesso una componente tonale, cioè una nota fissa, che l'orecchio isola facilmente. Cortili chiusi, nicchie e cavedi lo rimandano indietro invece di disperderlo. Se poi la macchina è fissata rigidamente a una parete o a un solaio, trasmette vibrazioni che la struttura trasforma in rumore dentro le stanze.</p>
 
 <h2>Quale regola si applica</h2>
 <p>Dipende da chi è il proprietario dell'impianto e da dove arriva il rumore.</p>
 <ul>
-<li><strong>L'unità di un vicino di casa.</strong> Il criterio differenziale non si applica ai comportamenti non legati ad attività produttive, commerciali o professionali. Resta l'art. 844 del codice civile: il rumore non deve superare la normale tollerabilità, che il giudice valuta tenendo conto dei luoghi.</li>
-<li><strong>L'unità di un'attività.</strong> Negozi, uffici, ristoranti, alberghi: valgono i limiti di zona e il criterio differenziale del DPCM 14/11/1997, cioè non più di 5 dB di giorno e 3 dB di notte sopra il rumore residuo, misurati nell'abitazione disturbata.</li>
-<li><strong>L'impianto dell'edificio.</strong> Per gli impianti a funzionamento continuo a servizio dell'edificio, il DPCM 5/12/1997 indica 25 dB(A) di livello equivalente negli ambienti diversi da quello in cui il rumore nasce.</li>
+<li>Se l'unità è di un vicino di casa, il criterio differenziale non si applica, perché esclude i comportamenti non legati ad attività produttive, commerciali o professionali. Resta l'art. 844 del codice civile, per cui il rumore non deve superare la normale tollerabilità, valutata dal giudice tenendo conto dei luoghi.</li>
+<li>Se l'unità è di un'attività, come un negozio, un ufficio, un ristorante o un albergo, valgono i limiti di zona e il criterio differenziale del DPCM 14/11/1997, cioè non più di 5 dB di giorno e 3 dB di notte sopra il rumore residuo, misurati nell'abitazione disturbata.</li>
+<li>Se è un impianto a funzionamento continuo a servizio dell'edificio, il DPCM 5/12/1997 indica 25 dB(A) di livello equivalente negli ambienti diversi da quello in cui il rumore nasce.</li>
 </ul>
 
 <h2>I numeri sulla scheda tecnica</h2>
-<p>I costruttori dichiarano di solito la potenza sonora della macchina. Non è il livello che sentirai: è quanta energia sonora la macchina emette in tutto. Il livello di pressione sonora, quello che conta per chi ascolta, dipende dalla distanza e da ciò che sta intorno.</p>
+<p>I costruttori dichiarano di solito la potenza sonora della macchina, cioè quanta energia sonora emette in tutto. Quello che senti è il livello di pressione sonora, che dipende dalla distanza e da ciò che sta intorno.</p>
 <p>All'aperto, senza ostacoli, il livello cala di circa 6 dB a ogni raddoppio della distanza. Una parete alle spalle della macchina, o peggio un angolo, lo fanno risalire. Due macchine uguali affiancate danno 3 dB in più di una sola.</p>
 
 <h2>Dove metterla</h2>
@@ -300,7 +300,7 @@ GUIDE_B = [
 <h3>Il condominio può vietarla?</h3>
 <p>È una questione di regolamento condominiale e di diritto, non di acustica. Noi possiamo dire quanto rumore produrrà, o produce, nelle unità vicine.</p>
 <h3>Meglio una barriera o spostare la macchina?</h3>
-<p>Spostarla, quando si può. La distanza funziona sempre. Una barriera funziona solo se è abbastanza grande, vicina alla macchina e senza passaggi.</p>""",
+<p>Spostarla, quando si può: allontanarla aiuta sempre. Una barriera invece funziona solo se è abbastanza grande, vicina alla macchina e senza passaggi.</p>""",
         "norme": ["Codice civile, art. 844", "DPCM 14/11/1997, art. 4", "DPCM 5/12/1997, Allegato A"],
         "servizi": ["rumore-impianti-tecnici-puglia", "perizie-acustiche-controversie-puglia", "bonifica-acustica-puglia"],
         "guide": ["rumore-del-vicino-normale-tollerabilita", "rilievo-fonometrico-come-si-svolge"],
@@ -325,7 +325,7 @@ GUIDE_B = [
 <p>Strumenti e calibratori devono avere un certificato di taratura ed essere controllati almeno ogni due anni presso laboratori accreditati. In ogni relazione trovi gli estremi di quei certificati.</p>
 
 <h2>Le condizioni</h2>
-<p>Non si misura con precipitazioni, nebbia o neve, e nemmeno se il vento supera i 5 metri al secondo. Il microfono porta sempre la cuffia antivento. Se il tempo cambia a metà sessione, la misura si interrompe e si rinvia: non è pignoleria, è ciò che rende il dato utilizzabile.</p>
+<p>Non si misura con precipitazioni, nebbia o neve, e nemmeno se il vento supera i 5 metri al secondo. Il microfono porta sempre la cuffia antivento. Se il tempo cambia a metà sessione, la misura si interrompe e si rinvia, perché un dato raccolto in quelle condizioni non sarebbe utilizzabile.</p>
 
 <h2>I tempi</h2>
 <p>La giornata è divisa in due periodi di riferimento: diurno, dalle 6 alle 22, e notturno, dalle 22 alle 6. Dentro ciascuno si individua il tempo di osservazione, cioè quello in cui si verificano le condizioni da valutare, e uno o più tempi di misura.</p>
@@ -350,7 +350,7 @@ GUIDE_B = [
 
 <h2>Che cosa ricevi</h2>
 <p>Un rapporto con i contenuti che il decreto elenca: data, luogo e ora, condizioni meteorologiche, tempi di riferimento, di osservazione e di misura, catena di misura con i certificati di taratura, livelli rilevati, classe acustica del luogo, conclusioni, firma del tecnico competente.</p>
-<p>A questo aggiungiamo ciò che ti serve davvero: il confronto con i limiti applicabili al tuo caso e, se sono superati, che cosa si può fare.</p>
+<p>A questo aggiungiamo il confronto con i limiti applicabili al tuo caso e, se sono superati, che cosa si può fare.</p>
 
 <h2>Quanto dura</h2>
 <p>Per un rumore costante, come quello di un impianto, una misura in abitazione richiede in genere un'ora o poco più, tra montaggio, misura con la sorgente accesa e misura con la sorgente spenta. Un rumore irregolare, come quello di un locale o di un'attività sportiva, chiede di tornare nei momenti giusti, a volte in più sere. Per osservare un intero periodo diurno o notturno lo strumento resta sul posto.</p>""",
@@ -360,8 +360,8 @@ GUIDE_B = [
     },
     {
         "slug": "rumore-impianti-eolici-fotovoltaici",
-        "titolo": "Eolico e fotovoltaico: il rumore, i limiti, le misure",
-        "h1": "<em>Eolico e fotovoltaico</em>: il rumore, i limiti, le misure",
+        "titolo": "Eolico e fotovoltaico: come si valuta il rumore degli impianti",
+        "h1": "<em>Eolico e fotovoltaico</em>: come si valuta il rumore degli impianti",
         "title": "Eolico e fotovoltaico: rumore, limiti e misure | SozziSound",
         "descrizione": "Il rumore degli impianti eolici e fotovoltaici: limiti comunali e criterio differenziale, che cosa stabilisce il DM 1 giugno 2022, come si valuta presso i ricettori.",
         "sommario": "Parchi eolici e campi fotovoltaici sorgono quasi sempre in campagna, dove di notte il silenzio è quasi totale. È lì che anche un rumore modesto si sente, ed è lì che si concentra la valutazione acustica.",
@@ -374,8 +374,8 @@ GUIDE_B = [
             "Il punto delicato è quasi sempre il ricettore isolato: una masseria, una casa sparsa, una struttura ricettiva.",
         ],
         "corpo": """<h2>Perché il rumore conta proprio in campagna</h2>
-<p>Gli impianti da fonti rinnovabili si costruiscono quasi sempre in aree agricole, lontano dai centri abitati. Sembra una garanzia, e in parte lo è. Ma in campagna il rumore di fondo notturno è molto basso, e anche un contributo modesto cambia il clima acustico di chi abita lì.</p>
-<p>Per questo la verifica si gioca presso i ricettori isolati: cascine, masserie, case sparse, agriturismi e strutture ricettive. Sono pochi, a volte uno solo, ma decidono l'esito dello studio.</p>
+<p>Gli impianti da fonti rinnovabili si costruiscono quasi sempre in aree agricole, lontano dai centri abitati, e la distanza aiuta. In campagna però il rumore di fondo notturno è molto basso, e anche un contributo modesto cambia il clima acustico di chi abita lì.</p>
+<p>Per questo la verifica si gioca presso i ricettori isolati: cascine, masserie, case sparse, agriturismi e strutture ricettive. Sono pochi, a volte uno solo, e l'esito dello studio dipende da loro.</p>
 
 <h2>Eolico: che cosa dice il DM 1 giugno 2022</h2>
 <p>Il decreto del 1° giugno 2022, pubblicato nella Gazzetta Ufficiale n. 139 del 16 giugno 2022, fissa i criteri per misurare il rumore degli impianti mini e macro eolici e per elaborare i dati, anche in fase previsionale. Per gli impianti micro eolici rinvia ai criteri dell'Allegato B del DM 16 marzo 1998.</p>
@@ -390,17 +390,17 @@ GUIDE_B = [
 
 <h2>Fotovoltaico: da dove viene il rumore</h2>
 <p>I pannelli non fanno rumore. Lo fanno gli inverter, i trasformatori delle cabine e i sistemi di ventilazione e raffreddamento; negli impianti con accumulo, anche il condizionamento dei contenitori delle batterie. Sono sorgenti contenute, spesso con una componente tonale riconoscibile.</p>
-<p>Il fotovoltaico produce di giorno, ma alcune sorgenti possono restare in funzione anche di sera e di notte, quando i limiti sono più bassi e il fondo è più silenzioso. È il caso da verificare per primo.</p>
+<p>Il fotovoltaico produce di giorno, ma alcune sorgenti possono restare in funzione anche di sera e di notte, quando i limiti sono più bassi e il fondo è più silenzioso: vanno verificate per prime.</p>
 <p>Per il fotovoltaico non c'è un decreto dedicato come per l'eolico: valgono le regole delle sorgenti fisse, cioè i limiti di zona del DPCM 14/11/1997 e, dentro le abitazioni, il criterio differenziale. In una zona di classe III, per esempio, il limite assoluto di immissione è 60 dB(A) di giorno e 50 dB(A) di notte. Dove il Comune non ha approvato la classificazione acustica valgono i limiti provvisori del DPCM 1° marzo 1991.</p>
 
 <h2>Come si costruisce la valutazione</h2>
 <ol>
-<li><strong>Ricettori.</strong> Si censiscono gli edifici abitati e sensibili attorno all'area di progetto, con la loro classe acustica.</li>
-<li><strong>Misure ante operam.</strong> Si rileva il clima acustico prima dell'opera, di giorno e di notte, nelle condizioni che l'ente richiede. Nell'eolico, insieme al vento.</li>
-<li><strong>Modello previsionale.</strong> Con i dati di emissione dei costruttori si calcola la propagazione del rumore verso ciascun ricettore, nei diversi scenari di funzionamento.</li>
-<li><strong>Confronto con i limiti.</strong> Limiti assoluti di zona e criterio differenziale, ricettore per ricettore.</li>
-<li><strong>Mitigazioni.</strong> Se servono: prima sulla sorgente, poi lungo il percorso del suono, infine presso il ricettore.</li>
-<li><strong>Monitoraggio.</strong> A impianto in funzione, nuove misure verificano la previsione.</li>
+<li>Si censiscono gli edifici abitati e sensibili attorno all'area di progetto, con la loro classe acustica.</li>
+<li>Si misura il clima acustico prima dell'opera (ante operam), di giorno e di notte, nelle condizioni che l'ente richiede; nell'eolico, insieme al vento.</li>
+<li>Con i dati di emissione dei costruttori, un modello previsionale calcola la propagazione del rumore verso ciascun ricettore, nei diversi scenari di funzionamento.</li>
+<li>Per ogni ricettore si confrontano i livelli con i limiti assoluti di zona e con il criterio differenziale.</li>
+<li>Se servono mitigazioni, si interviene prima sulla sorgente, poi lungo il percorso del suono, infine presso il ricettore.</li>
+<li>Con l'impianto in funzione, nuove misure verificano la previsione.</li>
 </ol>
 
 <h2>Prima di depositare il progetto: una lista breve</h2>

@@ -132,7 +132,7 @@ SERVIZI_A = [
             ("Misure diagnostiche", "Misuriamo presso chi subisce il rumore e vicino alle sorgenti, per attribuire a ciascuna il suo contributo."),
             ("Obiettivo", "Stabiliamo di quanti decibel va ridotto il rumore, e su quale sorgente conviene agire."),
             ("Soluzioni", "Mettiamo a confronto gli interventi possibili per efficacia e fattibilità."),
-            ("Lavori", "Affianchiamo impresa e installatori nei dettagli che decidono il risultato."),
+            ("Lavori", "Seguiamo impresa e installatori nei dettagli da cui dipende il risultato."),
             ("Verifica", "A lavori finiti ripetiamo le misure e documentiamo il rientro nei limiti."),
         ],
         "faq": [
@@ -141,7 +141,7 @@ SERVIZI_A = [
             ("Chi realizza gli interventi?",
              "L'impresa o l'installatore che scegli tu. Noi definiamo che cosa serve e con quali prestazioni, e a lavori finiti verifichiamo con nuove misure che l'obiettivo sia stato raggiunto."),
             ("Ho ricevuto un esposto: da dove comincio?",
-             "Dalle misure. Servono a capire se il limite è davvero superato, di quanto e a causa di quale sorgente. Con quel dato si può rispondere all'ente con un piano di interventi e tempi credibili."),
+             "Dalle misure. Servono a capire se il limite è superato, di quanto e a causa di quale sorgente. Con quel dato si può rispondere all'ente con un piano di interventi e tempi credibili."),
         ],
         "correlati": ["rumore-impianti-tecnici-puglia", "rumore-attivita-commerciali-artigianali-puglia", "verifica-livelli-sonori-locali-puglia"],
         "guide": ["pompe-di-calore-unita-esterne-rumore", "musica-nei-locali-limiti-deroghe"],
@@ -217,7 +217,7 @@ SERVIZI_A = [
 <p>In Puglia la L.R. 3/2002 (art. 15) chiede che il progetto dei nuovi edifici sia corredato da una relazione asseverata da un tecnico competente, da presentare al Comune con la domanda di permesso di costruire. Per ristrutturazioni e interventi minori l'obbligo dipende dal tipo di intervento e dal regolamento comunale.</p>""",
         "consegniamo": [
             "Calcolo previsionale delle prestazioni di facciate, partizioni e solai.",
-            "Controllo dei dettagli che decidono il risultato: giunti, tracce degli impianti, serramenti, cassonetti.",
+            "Controllo dei dettagli da cui dipende il risultato: giunti, tracce degli impianti, serramenti, cassonetti.",
             "Indicazioni correttive su stratigrafie e nodi costruttivi.",
             "Relazione sui requisiti acustici passivi per la pratica edilizia.",
             "Su richiesta, assistenza in cantiere e collaudo finale.",
@@ -259,7 +259,7 @@ SERVIZI_A = [
 <li>Stabilimenti manifatturieri, officine, falegnamerie, carpenterie.</li>
 <li>Cantieri, attività alimentari, lavorazioni con macchine e utensili.</li>
 <li>Locali con musica, per l'esposizione del personale.</li>
-<li>RSPP e consulenti della sicurezza che cercano un partner per le misure.</li>
+<li>RSPP e consulenti della sicurezza che devono far eseguire le misure.</li>
 </ul>""",
         "quando": """<p>Il D.Lgs 81/2008 (Titolo VIII, Capo II) chiede al datore di lavoro di valutare l'esposizione dei lavoratori al rumore e, quando i valori inferiori di azione possono essere superati, di misurare i livelli (art. 190). La valutazione dei rischi da agenti fisici va programmata ed effettuata almeno ogni quattro anni, e aggiornata quando cambiano lavorazioni, macchine o ambienti (art. 181).</p>
 <p>I riferimenti sono tre: valori inferiori di azione a 80 dB(A), valori superiori di azione a 85 dB(A) e valori limite di esposizione a 87 dB(A), ciascuno con un corrispondente valore di picco (art. 189). Al crescere dell'esposizione crescono gli obblighi: protezioni dell'udito, formazione, sorveglianza sanitaria, programma di interventi.</p>
@@ -324,7 +324,7 @@ SERVIZI_A = [
             ("Programma", "Decidiamo insieme quando e dove misurare perché il dato sia rappresentativo."),
             ("Misure", "Rileviamo il rumore con la sorgente attiva e, quando possibile, con la sorgente ferma."),
             ("Relazione", "Scriviamo che cosa abbiamo misurato, come, e che cosa ne segue."),
-            ("Assistenza", "Se il caso prosegue davanti a un ente o a un giudice, restiamo al tuo fianco per la parte tecnica."),
+            ("Assistenza", "Se il caso prosegue davanti a un ente o a un giudice, continuiamo a seguire la parte tecnica."),
         ],
         "faq": [
             ("Una perizia fonometrica vale in tribunale?",
@@ -348,7 +348,7 @@ SERVIZI_A = [
         "h1": "Collaudo acustico <em>degli edifici</em><br>in Puglia e in Italia.",
         "title": "Collaudo acustico degli edifici in Puglia | SozziSound",
         "descrizione": "Collaudo acustico in opera a fine lavori: verifica dei requisiti acustici passivi di pareti, solai, facciate e impianti secondo il DPCM 5/12/1997.",
-        "sommario": "A lavori finiti si misura quello che l'edificio fa davvero: quanto isolano pareti, solai e facciate, quanto si sentono gli impianti. È la prova che i requisiti acustici passivi sono stati rispettati.",
+        "sommario": "A lavori finiti si misura come si comporta l'edificio: quanto isolano pareti, solai e facciate, quanto si sentono gli impianti. Le misure verificano che i requisiti acustici passivi siano stati rispettati.",
         "breve": "Verifiche in opera dei requisiti acustici passivi a fine lavori, per attestarne la conformità.",
         "chiavi": "collaudo acustico in opera fine lavori agibilita verifica isolamento appartamento costruttore misure edificio",
         "norme": ["DPCM 5/12/1997", "L.R. Puglia 3/2002, art. 15"],
