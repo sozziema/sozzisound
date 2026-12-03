@@ -45,7 +45,7 @@ ADS = "AW-18331963974"
 AGGIORNATO = "2026-12-02"
 
 # Data mostrata in fondo a privacy e cookie policy: cambiarla solo quando cambia il loro testo
-INFORMATIVE_AGGIORNATE = "2026-11-10"
+INFORMATIVE_AGGIORNATE = "2026-12-02"
 
 PROFESSIONISTI = [
     {

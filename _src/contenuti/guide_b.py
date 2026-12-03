@@ -1,4 +1,4 @@
-"""Guide 7-12. Ogni cifra e ogni articolo citato sono riportati in _src/norme-verificate.md."""
+"""Guide 7-13. Ogni cifra e ogni articolo citato sono riportati in _src/norme-verificate.md."""
 
 GUIDE_B = [
     {
@@ -60,8 +60,8 @@ GUIDE_B = [
         "slug": "musica-nei-locali-limiti-deroghe",
         "titolo": "Musica nei locali: limiti, DPCM 215/1999 e deroghe per eventi",
         "h1": "<em>Musica nei locali</em>: limiti, DPCM 215/1999 e deroghe per eventi",
-        "title": "Musica nei locali: limiti di volume e deroghe | SozziSound",
-        "descrizione": "Limiti per la musica nei locali: 95 e 102 dB(A) all'interno (DPCM 215/1999), limiti verso i vicini, deroghe per eventi in Puglia, sanzioni e accorgimenti pratici.",
+        "title": "Musica nei locali: decibel ammessi, orari e deroghe | SozziSound",
+        "descrizione": "Quanti decibel sono ammessi nei locali: 95 e 102 dB(A) all'interno (DPCM 215/1999), limiti verso i vicini, orari e deroghe per gli eventi in Puglia, sanzioni.",
         "sommario": "Per un locale la musica è lavoro. Le regole da rispettare sono tre e riguardano tre cose diverse: chi sta dentro, chi abita fuori, e le serate fuori dall'ordinario.",
         "data": "2026-11-10",
         "chiavi": "musica locale volume limite decibel dpcm 215 1999 limitatore deroga evento serata dj live discoteca sanzione multa vicini",
@@ -114,7 +114,7 @@ GUIDE_B = [
         "slug": "rumore-luoghi-di-lavoro-valori-azione-limite",
         "titolo": "Rumore nei luoghi di lavoro: valori di azione e valori limite del D.Lgs 81/08",
         "h1": "<em>Rumore nei luoghi di lavoro</em>: valori di azione e valori limite del D.Lgs 81/08",
-        "title": "Rumore sul lavoro: valori di azione e limite | SozziSound",
+        "title": "Esposizione al rumore sul lavoro: 80, 85 e 87 dB(A) | SozziSound",
         "descrizione": "I valori di azione e i valori limite di esposizione al rumore del D.Lgs 81/2008: 80, 85 e 87 dB(A), che cosa comportano, chi valuta e ogni quanto.",
         "sommario": "Il D.Lgs 81/2008 fissa tre soglie di esposizione al rumore. A ciascuna corrispondono obblighi precisi per il datore di lavoro. Ecco i numeri e che cosa comportano.",
         "data": "2026-11-10",
@@ -191,7 +191,7 @@ GUIDE_B = [
         "titolo": "Classificazione acustica comunale: che cos'è e che cosa cambia dove manca",
         "h1": "<em>Classificazione acustica comunale</em>: che cos'è e che cosa cambia dove manca",
         "title": "Classificazione acustica comunale: le sei classi | SozziSound",
-        "descrizione": "La classificazione acustica comunale spiegata: le sei classi, i limiti di emissione e immissione diurni e notturni, che cosa succede dove il piano manca.",
+        "descrizione": "La classificazione acustica comunale (zonizzazione) spiegata: le sei classi, i limiti di emissione e immissione diurni e notturni, che cosa vale dove il piano manca.",
         "sommario": "È la mappa che dice quanto rumore è ammesso in ogni parte del territorio comunale. Dove esiste, è il primo documento da aprire. Dove manca, valgono regole provvisorie.",
         "data": "2026-11-10",
         "chiavi": "classificazione acustica zonizzazione piano comunale classi limiti emissione immissione classe diurno notturno zona residenziale industriale",
@@ -251,7 +251,7 @@ GUIDE_B = [
         "slug": "pompe-di-calore-unita-esterne-rumore",
         "titolo": "Pompe di calore e unità esterne: quando il rumore diventa un problema",
         "h1": "<em>Pompe di calore</em> e unità esterne: quando il rumore diventa un problema",
-        "title": "Pompe di calore e unità esterne: il rumore | SozziSound",
+        "title": "Rumore della pompa di calore: limiti e rimedi | SozziSound",
         "descrizione": "Rumore di pompe di calore e unità esterne: quali limiti valgono tra vicini e per le attività, come leggere la potenza sonora, dove installarle, come rimediare.",
         "sommario": "Le pompe di calore si sono moltiplicate su balconi, cortili e tetti. Prese una per una sono macchine silenziose, ma lavorano anche di notte, a pochi metri dalle finestre di qualcuno.",
         "data": "2026-11-10",
@@ -309,8 +309,8 @@ GUIDE_B = [
         "slug": "rilievo-fonometrico-come-si-svolge",
         "titolo": "Come si svolge un rilievo fonometrico: che cosa aspettarsi il giorno della misura",
         "h1": "Come si svolge un <em>rilievo fonometrico</em>: che cosa aspettarsi il giorno della misura",
-        "title": "Come si svolge un rilievo fonometrico | SozziSound",
-        "descrizione": "Come si esegue una misura del rumore secondo il DM 16/03/1998: strumenti, condizioni meteo, posizione del microfono, tempi e che cosa contiene il rapporto di misura.",
+        "title": "Rilievo fonometrico: come si svolge e cosa contiene | SozziSound",
+        "descrizione": "Il rilievo fonometrico secondo il DM 16/03/1998: strumenti, condizioni meteo, posizione del microfono, tempi di misura e che cosa contiene il rapporto.",
         "sommario": "Una misura del rumore non è puntare uno strumento e leggere un numero. Il decreto del 1998 stabilisce come si fa, con che cosa e in quali condizioni. Sapere che cosa succede aiuta a prepararsi.",
         "data": "2026-11-10",
         "chiavi": "rilievo fonometrico misura rumore fonometro classe 1 taratura calibrazione dm 16 marzo 1998 come si misura microfono rapporto",
@@ -357,5 +357,63 @@ GUIDE_B = [
         "norme": ["DM 16/03/1998, art. 2 e Allegati A, B, D", "DPCM 14/11/1997"],
         "servizi": ["perizie-acustiche-controversie-puglia", "valutazione-impatto-acustico-puglia", "sicurezza-rumore-lavoro-puglia"],
         "guide": ["tecnico-competente-in-acustica-enteca", "rumore-del-vicino-normale-tollerabilita"],
+    },
+    {
+        "slug": "rumore-impianti-eolici-fotovoltaici",
+        "titolo": "Eolico e fotovoltaico: il rumore, i limiti, le misure",
+        "h1": "<em>Eolico e fotovoltaico</em>: il rumore, i limiti, le misure",
+        "title": "Eolico e fotovoltaico: rumore, limiti e misure | SozziSound",
+        "descrizione": "Il rumore degli impianti eolici e fotovoltaici: limiti comunali e criterio differenziale, che cosa stabilisce il DM 1 giugno 2022, come si valuta presso i ricettori.",
+        "sommario": "Parchi eolici e campi fotovoltaici sorgono quasi sempre in campagna, dove di notte il silenzio è quasi totale. È lì che anche un rumore modesto si sente, ed è lì che si concentra la valutazione acustica.",
+        "data": "2026-12-02",
+        "chiavi": "eolico eolica pale aerogeneratore aerogeneratori parco eolico fotovoltaico agrivoltaico inverter cabina trasformatore accumulo batterie rinnovabili energia dm 1 giugno 2022 ricettore masseria mozzo",
+        "sintesi": [
+            "Gli impianti eolici sono sorgenti fisse di rumore: devono rispettare i limiti della classificazione acustica comunale (DM 1 giugno 2022, art. 5).",
+            "All'eolico si applica anche il criterio differenziale, con le valutazioni eseguite in facciata agli edifici.",
+            "Nel fotovoltaico i pannelli sono silenziosi: il rumore viene da inverter, trasformatori e sistemi di raffreddamento.",
+            "Il punto delicato è quasi sempre il ricettore isolato: una masseria, una casa sparsa, una struttura ricettiva.",
+        ],
+        "corpo": """<h2>Perché il rumore conta proprio in campagna</h2>
+<p>Gli impianti da fonti rinnovabili si costruiscono quasi sempre in aree agricole, lontano dai centri abitati. Sembra una garanzia, e in parte lo è. Ma in campagna il rumore di fondo notturno è molto basso, e anche un contributo modesto cambia il clima acustico di chi abita lì.</p>
+<p>Per questo la verifica si gioca presso i ricettori isolati: cascine, masserie, case sparse, agriturismi e strutture ricettive. Sono pochi, a volte uno solo, ma decidono l'esito dello studio.</p>
+
+<h2>Eolico: che cosa dice il DM 1 giugno 2022</h2>
+<p>Il decreto del 1° giugno 2022, pubblicato nella Gazzetta Ufficiale n. 139 del 16 giugno 2022, fissa i criteri per misurare il rumore degli impianti mini e macro eolici e per elaborare i dati, anche in fase previsionale. Per gli impianti micro eolici rinvia ai criteri dell'Allegato B del DM 16 marzo 1998.</p>
+<p>In attesa del regolamento previsto dalla legge quadro, il decreto stabilisce tre punti (art. 5):</p>
+<ul>
+<li>gli impianti eolici sono sorgenti fisse di rumore, e devono rispettare i limiti fissati dal Comune con la classificazione acustica del territorio;</li>
+<li>si applica il criterio differenziale dell'art. 4 del DPCM 14/11/1997, con le valutazioni eseguite soltanto in facciata agli edifici;</li>
+<li>per verificare i limiti contano i valori misurati nelle condizioni di massima rumorosità dell'impianto.</li>
+</ul>
+<p>Il decreto definisce anche gli elementi della verifica (art. 2): dati raccolti su intervalli di dieci minuti, velocità del vento misurata sia vicino al ricettore sia al mozzo di ciascun aerogeneratore, un referente dell'impianto a cui chiedere i dati di funzionamento e, quando serve misurare il rumore residuo, lo spegnimento delle turbine. Tra gli aerogeneratori potenzialmente impattanti rientrano quelli a vista a meno di 1,5 km dal ricettore.</p>
+<p>Per ricettore il decreto intende ogni edificio abitativo, con le sue aree esterne di pertinenza, oppure destinato ad attività lavorative e ricreative. Scuole, ospedali, case di cura e di riposo sono ricettori sensibili.</p>
+
+<h2>Fotovoltaico: da dove viene il rumore</h2>
+<p>I pannelli non fanno rumore. Lo fanno gli inverter, i trasformatori delle cabine e i sistemi di ventilazione e raffreddamento; negli impianti con accumulo, anche il condizionamento dei contenitori delle batterie. Sono sorgenti contenute, spesso con una componente tonale riconoscibile.</p>
+<p>Il fotovoltaico produce di giorno, ma alcune sorgenti possono restare in funzione anche di sera e di notte, quando i limiti sono più bassi e il fondo è più silenzioso. È il caso da verificare per primo.</p>
+<p>Per il fotovoltaico non c'è un decreto dedicato come per l'eolico: valgono le regole delle sorgenti fisse, cioè i limiti di zona del DPCM 14/11/1997 e, dentro le abitazioni, il criterio differenziale. In una zona di classe III, per esempio, il limite assoluto di immissione è 60 dB(A) di giorno e 50 dB(A) di notte. Dove il Comune non ha approvato la classificazione acustica valgono i limiti provvisori del DPCM 1° marzo 1991.</p>
+
+<h2>Come si costruisce la valutazione</h2>
+<ol>
+<li><strong>Ricettori.</strong> Si censiscono gli edifici abitati e sensibili attorno all'area di progetto, con la loro classe acustica.</li>
+<li><strong>Misure ante operam.</strong> Si rileva il clima acustico prima dell'opera, di giorno e di notte, nelle condizioni che l'ente richiede. Nell'eolico, insieme al vento.</li>
+<li><strong>Modello previsionale.</strong> Con i dati di emissione dei costruttori si calcola la propagazione del rumore verso ciascun ricettore, nei diversi scenari di funzionamento.</li>
+<li><strong>Confronto con i limiti.</strong> Limiti assoluti di zona e criterio differenziale, ricettore per ricettore.</li>
+<li><strong>Mitigazioni.</strong> Se servono: prima sulla sorgente, poi lungo il percorso del suono, infine presso il ricettore.</li>
+<li><strong>Monitoraggio.</strong> A impianto in funzione, nuove misure verificano la previsione.</li>
+</ol>
+
+<h2>Prima di depositare il progetto: una lista breve</h2>
+<ul>
+<li>Tutti i ricettori sono censiti, comprese le case sparse e le strutture ricettive?</li>
+<li>La classificazione acustica dei Comuni interessati è stata verificata? Un impianto può toccare più Comuni.</li>
+<li>Le misure ante operam rappresentano anche la notte, e nell'eolico le diverse condizioni di vento?</li>
+<li>I dati di emissione di aerogeneratori, inverter e trasformatori sono quelli dichiarati dal costruttore per i modelli scelti?</li>
+<li>Il piano di monitoraggio dopo l'avvio è già previsto?</li>
+</ul>
+<p>Per gli impianti energetici lavoriamo in tutta Italia, misure sul posto comprese.</p>""",
+        "norme": ["DM 1 giugno 2022, artt. 1, 2 e 5", "DPCM 14/11/1997, artt. 4 e 8", "DM 16/03/1998"],
+        "servizi": ["impatto-acustico-impianti-energetici-puglia", "acustica-previsionale-puglia", "valutazione-impatto-acustico-puglia"],
+        "guide": ["impatto-acustico-e-clima-acustico-differenze", "classificazione-acustica-comunale"],
     },
 ]

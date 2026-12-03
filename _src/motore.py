@@ -330,7 +330,7 @@ def modulo_html(p, titolo="Scrivi la tua richiesta", sotto="Bastano poche righe:
     else:
         nota = ("«Invia richiesta» apre la tua app di posta con il messaggio già scritto; "
                 "«Invia su WhatsApp» lo apre in chat. I dati servono solo per risponderti.")
-    return f"""<form class="modulo" id="modulo-contatti" data-endpoint="{esc(S.MODULO_ENDPOINT)}" method="post" action="mailto:{S.EMAIL}">
+    return f"""<form class="modulo" id="modulo-contatti" data-endpoint="{esc(S.MODULO_ENDPOINT)}" method="post" action="{esc(S.MODULO_ENDPOINT) if S.MODULO_ENDPOINT else 'mailto:' + S.EMAIL}">
 <p class="modulo-titolo" id="richiesta">{titolo}</p>
 <p class="modulo-sotto">{sotto}</p>
 <p class="form-note" data-riferimento hidden>Richiesta su: <strong><span></span></strong></p>
@@ -491,9 +491,8 @@ def _testa(p):
 <meta name="twitter:description" content="{descr}">
 <meta name="twitter:image" content="{_immagine_og(p)}">
 <link rel="icon" type="image/png" href="{p.a('favicon.png')}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="{p.a('assets/fonts/dm-sans-latin.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{p.a('assets/fonts/playfair-display-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p.a('style.css')}?v={versione('style.css')}">
 {_analitica()}
 <script type="application/ld+json">{dati}</script>"""

@@ -85,6 +85,15 @@ Fonte: Brocardi, testo aggiornato al 2026.
 - art. 195: informazione e formazione dai valori inferiori di azione.
 - art. 196: sorveglianza sanitaria sopra i valori superiori; su richiesta sopra gli inferiori.
 
+## DM 1 giugno 2022 (rumore degli impianti eolici)
+Fonte: testo in Gazzetta Ufficiale n. 139 del 16/6/2022 (codice 22A03580), articoli letti nella versione HTML il 2 dicembre 2026. Gli allegati tecnici (norme di misura) sono pubblicati solo in formato grafico e non sono stati verificati: non citarne i contenuti.
+
+- art. 1 c. 1: criteri per la misura del rumore e l'elaborazione dei dati, anche in fase previsionale, per gli impianti mini e macro eolici; criteri di contenimento in attesa del regolamento dell'art. 11 c. 1 L. 447/1995.
+- art. 1 c. 2: per gli impianti micro eolici valgono i criteri dell'Allegato B del DM 16 marzo 1998.
+- art. 2: dati di misura su periodi di dieci minuti; velocità del vento al ricettore (anemometro vicino al ricettore) e al mozzo di ciascun aerogeneratore potenzialmente impattante; aerogeneratore potenzialmente impattante: a vista e a meno di 1,5 km dal ricettore, oppure secondo un criterio legato al diametro del rotore; ricettore: edificio abitativo con le aree esterne di pertinenza, o adibito ad attività lavorativa e ricreativa; ricettori sensibili: scuole, ospedali, case di cura e di riposo; referente di impianto: a lui si chiedono i dati dell'impianto e lo spegnimento delle turbine per misurare il rumore residuo.
+- art. 5 c. 1: a) gli impianti eolici sono sorgenti fisse, soggette ai limiti della classificazione comunale; b) si applica l'art. 4 del DPCM 14/11/1997, con valutazioni solo in facciata agli edifici; c) per la verifica dei limiti contano le condizioni di massima rumorosità dell'impianto; interventi di mitigazione prima sulla sorgente, poi sul percorso, poi sul ricettore.
+- Per il fotovoltaico non esiste un decreto analogo: si applicano le regole generali delle sorgenti fisse.
+
 ## Codice civile, art. 844
 Fonte: Brocardi.
 

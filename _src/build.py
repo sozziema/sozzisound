@@ -220,10 +220,25 @@ def dati_percorso():
     return {"inizio": CX.INIZIO, "domande": domande, "esiti": esiti}
 
 
+def misure_foto(f, a=lambda u: u, larghezze="100vw"):
+    """srcset e sizes con le versioni ridotte create da _src/foto_ridotte.py (se ci sono)."""
+    base = RADICE / f["file"]
+    voci = []
+    for w in (480, 800):
+        ridotta = base.with_name(f"{base.stem}-{w}{base.suffix}")
+        if w < f["w"] and ridotta.exists():
+            voci.append(f'{a(ridotta.relative_to(RADICE).as_posix())} {w}w')
+    if not voci:
+        return ""
+    voci.append(f'{a(f["file"])} {f["w"]}w')
+    return f' srcset="{", ".join(voci)}" sizes="{larghezze}"'
+
+
 def figura(p, chiave, classe="foto"):
     """Una fotografia con la sua didascalia."""
     f = CFO.FOTO[chiave]
-    return (f'<figure class="{classe}"><img src="{p.a(f["file"])}" width="{f["w"]}" height="{f["h"]}" loading="lazy" '
+    misure = misure_foto(f, p.a, "(max-width: 460px) calc(100vw - 38px), 400px")
+    return (f'<figure class="{classe}"><img src="{p.a(f["file"])}"{misure} width="{f["w"]}" height="{f["h"]}" loading="lazy" '
             f'alt="{esc(q(f["alt"]))}"><figcaption>{f["didascalia"]}</figcaption></figure>')
 
 
@@ -336,18 +351,18 @@ def dettagli_contatto(p):
 <div class="seguici"><span>Seguici</span>{M.social_html()}</div>"""
 
 
-def immagine(chiave, prima=False):
+def immagine(chiave, prima=False, larghezze="100vw"):
     """Una fotografia senza didascalia (nella home le immagini non ne hanno)."""
     f = CFO.FOTO[chiave]
     carica = 'fetchpriority="high"' if prima else 'loading="lazy"'
-    return (f'<img class="foto-sola" src="{f["file"]}" width="{f["w"]}" height="{f["h"]}" {carica} '
+    return (f'<img class="foto-sola" src="{f["file"]}"{misure_foto(f, larghezze=larghezze)} width="{f["w"]}" height="{f["h"]}" {carica} '
             f'alt="{esc(q(f["alt"]))}">')
 
 
 def pagina_home():
     p = Pagina(
         url="",
-        title="SozziSound | Tecnici competenti in acustica in Puglia e in Italia",
+        title="Tecnico competente in acustica in Puglia e Italia | SozziSound",
         descrizione="Tecnici competenti in acustica a Ostuni, in Puglia e in Italia: impatto e clima acustico, "
                     "requisiti passivi, collaudi, perizie fonometriche. Preventivo gratuito.",
         studio_completo=True,
@@ -389,7 +404,7 @@ def pagina_home():
 </div>
 <p class="apertura-dati">Ostuni, Puglia · Incarichi in tutta Italia · ENTECA {ENTECA}</p>
 </div>
-{immagine("esterno", prima=True)}
+{immagine("esterno", prima=True, larghezze="(max-width: 800px) calc(100vw - 38px), 380px")}
 </div>
 </section>
 
@@ -430,7 +445,7 @@ def pagina_home():
 <li><span>03</span><strong>Relazione tecnica</strong><p>Elaboriamo i risultati e predisponiamo la relazione tecnica, con le eventuali indicazioni di intervento.</p></li>
 <li><span>04</span><strong>Dopo la consegna</strong><p>Se l'ente chiede chiarimenti sui contenuti tecnici della relazione, rispondiamo noi.</p></li>
 </ol>
-{immagine("abitazione")}
+{immagine("abitazione", larghezze="300px")}
 </div>
 </div>
 </section>
@@ -777,8 +792,12 @@ def pagina_comune(c):
     azioni = (bottone(p, "Richiedi un preventivo", M.contatti_url("", f"Intervento {c['dove']}"))
               + '<a class="text-link" href="#richieste">Le richieste più tipiche</a>')
     distanza = "" if sede else f" {c['nome']} dista circa {km(c)} km in linea d'aria dalla sede di Ostuni."
-    vicini = sorted((x for x in CC.COMUNI if x is not c),
-                    key=lambda x: (x["lat"] - c["lat"]) ** 2 + ((x["lon"] - c["lon"]) * 0.76) ** 2)[:6]
+    def lontananza(x):
+        return (x["lat"] - c["lat"]) ** 2 + ((x["lon"] - c["lon"]) * 0.76) ** 2
+    altri = sorted((x for x in CC.COMUNI if x is not c), key=lontananza)
+    # fino a quattro comuni della stessa provincia, poi i più vicini: nessun comune resta senza collegamenti
+    stessa = [x for x in altri if x["prov"] == c["prov"]][:4]
+    vicini = sorted(stessa + [x for x in altri if x not in stessa][:6 - len(stessa)], key=lontananza)
     scheda = cartiglio("Scheda territorio", f"{CC.COMUNI.index(c) + 1:02d} / {len(CC.COMUNI)}", [
         ("Comune", c["nome"]),
         ("Provincia", f'<a href="{p.a(prov["url"])}">{CC.NOME_PROVINCIA[c["prov"]]}</a>'),
@@ -1129,7 +1148,7 @@ def pagina_privacy():
 <p>Se alla fine del percorso scegli di chiedere il preventivo, il riepilogo delle tue scelte viene riportato nel modulo di contatto, dove puoi leggerlo prima di inviare.</p>
 <h2>Dati di navigazione e cookie</h2>
 <p>Il sito usa Google Analytics e Google Ads per raccogliere dati statistici e di conversione in forma aggregata. Si attivano solo con il tuo consenso, espresso dall'avviso sui cookie, secondo le impostazioni di Google Consent Mode. Il dettaglio è nella <a href="{p.a("cookie-policy.html")}">cookie policy</a>.</p>
-<p>I caratteri tipografici sono caricati dai server di Google Fonts: per scaricarli il tuo browser comunica a Google l'indirizzo IP.</p>
+<p>I caratteri tipografici sono ospitati su questo sito: per mostrarli il tuo browser non contatta server esterni.</p>
 <h2>Finalità e base giuridica</h2>
 <p>Trattiamo i dati per rispondere alle richieste ricevute (misure precontrattuali e contrattuali, art. 6, par. 1, lett. b del GDPR) e, solo con il tuo consenso, per finalità statistiche e di marketing (art. 6, par. 1, lett. a).</p>
 <h2>Conservazione</h2>

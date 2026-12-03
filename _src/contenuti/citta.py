@@ -16,7 +16,7 @@ PROVINCE = [
         "nome_mappa": "Bari",
         "lat": 41.117, "lon": 16.871, "etichetta": (8, -9, "start"),
         "title": "Tecnico competente in acustica a Bari | SozziSound",
-        "descrizione": "Tecnico competente in acustica a Bari e provincia: impatto e clima acustico, requisiti acustici passivi, perizie fonometriche, rumore nei luoghi di lavoro.",
+        "descrizione": "Tecnico competente in acustica a Bari e provincia: impatto e clima acustico, requisiti passivi, perizie fonometriche, rumore sul lavoro. Preventivo gratuito.",
         "sommario": "Misure, valutazioni e relazioni tecniche per imprese, professionisti e privati a Bari e in tutta la città metropolitana.",
         "contesto": """<p>Bari e il suo hinterland concentrano attività commerciali, locali di intrattenimento e cantieri in ambito urbano. I casi più frequenti riguardano l'impatto acustico di nuove attività, il clima acustico per gli interventi edilizi e le perizie per le contestazioni di vicinato in condominio.</p>
 <p>La città metropolitana è anche la più varia della regione. La costa tra Polignano e Monopoli vive di turismo e ricevimenti, la Valle d'Itria di ospitalità diffusa, la Murgia di produzione e artigianato: cambiano le sorgenti, e con loro le valutazioni da fare.</p>""",

@@ -392,7 +392,7 @@ SERVIZI_A = [
         "area": "edilizia",
         "nome": "Progettazione acustica ambienti",
         "h1": "Progettazione acustica <em>di ambienti e locali</em><br>in Puglia e in Italia.",
-        "title": "Progettazione acustica di locali e ambienti | SozziSound",
+        "title": "Progettazione acustica e isolamento di locali | SozziSound",
         "descrizione": "Progettazione acustica di locali, sale e ambienti con musica: isolamento verso l'esterno, correzione acustica interna, verifica strumentale a lavori ultimati.",
         "sommario": "Un locale che non disturba i vicini e in cui si sta bene nasce dal progetto. Lavoriamo su due fronti: l'isolamento verso l'esterno e la qualità del suono all'interno.",
         "breve": "Isolamento e correzione acustica di locali, sale prova e ambienti con emissione sonora.",

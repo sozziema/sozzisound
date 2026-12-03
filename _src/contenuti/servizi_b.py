@@ -437,7 +437,7 @@ SERVIZI_B = [
              "Sì. Le misure a impianto in funzione verificano la previsione e, se emergono differenze, indicano su che cosa intervenire."),
         ],
         "correlati": ["acustica-previsionale-puglia", "valutazione-impatto-acustico-puglia", "relazione-acustica-attivita-produttive-puglia"],
-        "guide": ["impatto-acustico-e-clima-acustico-differenze"],
+        "guide": ["rumore-impianti-eolici-fotovoltaici", "impatto-acustico-e-clima-acustico-differenze"],
         "perchi": ["aziende", "progettisti"],
     },
     {

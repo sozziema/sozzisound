@@ -56,6 +56,14 @@ essere scritto per quel comune: niente copie con il nome cambiato.
 **Anteprime per i social.** Dopo aver aggiunto pagine: `python _src/og.py` (serve Google
 Chrome), poi di nuovo `python _src/build.py`.
 
+**Aggiungere o sostituire una foto delle misure.** Salvarla in `assets/foto/` senza dati EXIF,
+descriverla in `contenuti/foto.py`, poi `python _src/foto_ridotte.py` (serve Pillow): crea le
+versioni da 480 e 800 px che i telefoni scaricano al posto dell'originale. `build.py` le trova da solo.
+
+**Caratteri.** DM Sans e Playfair Display sono ospitati in `assets/fonts/` (licenza SIL Open Font
+License, testo nei file `OFL-*.txt`) e dichiarati all'inizio di `style.css`: il sito non li
+carica da Google.
+
 ## Regole per i testi
 
 - Ogni affermazione normativa deve trovarsi in `norme-verificate.md`. Una cifra nuova va
