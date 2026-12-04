@@ -42,34 +42,6 @@ LAVORI = [
         "servizi": ["valutazione-impatto-acustico-puglia", "relazione-acustica-attivita-produttive-puglia"],
     },
     {
-        "slug": "polo-sportivo-autorizzazione-unica-zes",
-        "titolo": "Ampliamento di un polo sportivo in Zona Economica Speciale",
-        "h1": "Ampliamento di un polo sportivo <em>in Zona Economica Speciale</em>",
-        "title": "Impatto acustico per un progetto in ZES | SozziSound",
-        "descrizione": "Valutazione previsionale di impatto acustico per l'ampliamento di un polo sportivo con eventi, presentato con l'autorizzazione unica della ZES unica.",
-        "sommario": "Un polo sportivo all'aperto in area agricola, con gare, tribune, ospitalità ed eventi, chiede di ampliarsi con l'autorizzazione unica prevista per la Zona Economica Speciale. Il Comune ha chiesto di valutare il rumore dell'intervento completo.",
-        "anno": "2026",
-        "luogo": "Provincia di Brindisi",
-        "settore": "Sport, eventi e ricettività",
-        "servizio": "Valutazione previsionale di impatto acustico",
-        "foto": "polo-schema",
-        "cifre": [
-            ("455 ÷ 1.115 m", "distanza dei ricettori dai campi di gara"),
-            ("6", "famiglie di sorgenti, dalla diffusione sonora ai mezzi agricoli"),
-            ("4,5 dB", "differenziale nei giorni di gara, con il limitatore (limite 5 dB)"),
-        ],
-        "corpo": """<h2>Che cos'è la ZES</h2>
-<p>La Zona Economica Speciale unica per il Mezzogiorno esiste dal 1° gennaio 2024 (decreto-legge 124/2023, art. 9) e comprende le regioni del Mezzogiorno, Puglia compresa (dalla fine del 2025 anche Marche e Umbria). Chi investe nella ZES presenta la domanda allo sportello unico digitale e ottiene un'autorizzazione unica, con una conferenza di servizi semplificata al posto dei singoli titoli (art. 15). Gli enti coinvolti si esprimono nello stesso procedimento, e il Comune valuta anche il rumore.</p>
-<h2>La richiesta</h2>
-<p>In conferenza di servizi il Comune ha chiesto una valutazione previsionale di impatto acustico dell'intervento nella sua configurazione completa: attività sportive con pubblico, ospitalità, ristorazione ed eventi, con sorgenti, orari, ricettori e mitigazioni.</p>
-<h2>Che cosa abbiamo fatto</h2>
-<p>Abbiamo misurato il rumore residuo, censito le sorgenti (diffusione sonora, impianti tecnici, tribune, parcheggio e traffico, mezzi agricoli) e calcolato i livelli ai ricettori secondo la UNI ISO 9613-2 per tre scenari: giornata ordinaria, giornata di gara, sera.</p>
-<h2>Il risultato</h2>
-<p>Nelle giornate ordinarie il contributo del polo resta sotto 43 dB(A) di giorno e 28 dB(A) di notte. Nei giorni di gara la diffusione sonora, al livello ipotizzato, avrebbe superato il differenziale. Non servono barriere: basta un limitatore tarato al collaudo, diffusori orientati verso le tribune e la musica sui campi spenta alle 22. Con queste regole i limiti sono rispettati presso tutti i ricettori.</p>""",
-        "norme": ["L. 447/1995, art. 8", "DL 124/2023, artt. 9 e 15", "L.R. Puglia 3/2002, art. 16", "DPCM 14/11/1997"],
-        "servizi": ["impatto-acustico-impianti-sportivi-puglia", "valutazione-impatto-acustico-puglia"],
-    },
-    {
         "slug": "barriera-acustica-cabina-elettrica",
         "titolo": "Barriera acustica per gli estrattori di una cabina elettrica",
         "h1": "Barriera acustica per gli <em>estrattori di una cabina elettrica</em>",

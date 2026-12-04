@@ -272,7 +272,7 @@
  {
   "chiave": "lavori",
   "occhiello": "Lavori",
-  "titolo": "Tre lavori raccontati <em>e gli altri incarichi.</em>",
+  "titolo": "Due lavori raccontati <em>e gli altri incarichi.</em>",
   "seme": "lavori/"
  },
  {
@@ -280,12 +280,6 @@
   "occhiello": "Lavoro · 2025",
   "titolo": "Impianto di <em>soil washing</em> al porto di Villanova",
   "seme": "lavori/soil-washing-porto-villanova-ostuni.html"
- },
- {
-  "chiave": "lavori--polo-sportivo-autorizzazione-unica-zes",
-  "occhiello": "Lavoro · 2026",
-  "titolo": "Ampliamento di un polo sportivo <em>in Zona Economica Speciale</em>",
-  "seme": "lavori/polo-sportivo-autorizzazione-unica-zes.html"
  },
  {
   "chiave": "lavori--barriera-acustica-cabina-elettrica",

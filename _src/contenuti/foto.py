@@ -49,11 +49,6 @@ FOTO = {
         "alt": "Schema dei punti di misura disposti a semicerchio davanti agli estrattori, da 1 a 20 metri, con i livelli in decibel",
         "didascalia": "I 23 punti di misura attorno alle bocche degli estrattori, da 1 a 20 m dal muro, con i livelli in dB(A).",
     },
-    "polo-schema": {
-        "file": "assets/foto/polo-sportivo-schema.jpg", "w": 1600, "h": 1000, "disegno": True,
-        "alt": "Schema indicativo del polo sportivo: campi, scuderie e servizi con dieci sorgenti di rumore, e cinque abitazioni intorno tra 455 e 1.090 metri",
-        "didascalia": "Schema indicativo, non in scala: le dieci sorgenti di rumore del polo e le cinque abitazioni più vicine, con la distanza dai campi di gara.",
-    },
 }
 
 NELLE_PAGINE = {
