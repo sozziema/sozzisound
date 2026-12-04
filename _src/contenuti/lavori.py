@@ -80,7 +80,7 @@ LAVORI = [
         "luogo": "Area industriale, provincia di Taranto",
         "settore": "Energia e industria",
         "servizio": "Bonifica acustica",
-        "foto": "",
+        "foto": "barriera-sezione", "figure": ["misure-estrattori"],
         "cifre": [
             ("23", "misure sul piazzale, da 1 a 20 metri dalla parete"),
             ("87,3 dB(A)", "livello medio a 5 metri con tutti gli estrattori accesi"),

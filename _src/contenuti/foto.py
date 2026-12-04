@@ -39,6 +39,16 @@ FOTO = {
         "alt": "Mixer digitale di un concerto all'aperto, durante la prova dell'impianto",
         "didascalia": "Il mixer durante la prova dell'impianto: abbiamo misurato alle abitazioni con il volume del concerto.",
     },
+    "barriera-sezione": {
+        "file": "assets/foto/barriera-sezione.jpg", "w": 1000, "h": 700, "disegno": True,
+        "alt": "Disegno tecnico della barriera: a sinistra il prospetto con i pannelli fonoassorbenti davanti all'estrattore, a destra il particolare della staffa ancorata al muro",
+        "didascalia": "La barriera progettata, in sezione: pannelli fonoassorbenti su staffe in acciaio ancorate al muro, a 50 cm dalle bocche degli estrattori. Dalla relazione del 2012.",
+    },
+    "misure-estrattori": {
+        "file": "assets/foto/misure-estrattori.jpg", "w": 990, "h": 625, "disegno": True,
+        "alt": "Schema dei punti di misura disposti a semicerchio davanti agli estrattori, da 1 a 20 metri, con i livelli in decibel",
+        "didascalia": "I 23 punti di misura attorno alle bocche degli estrattori, da 1 a 20 m dal muro, con i livelli in dB(A).",
+    },
 }
 
 NELLE_PAGINE = {
