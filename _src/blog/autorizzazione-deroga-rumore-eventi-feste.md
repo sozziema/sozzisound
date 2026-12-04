@@ -3,7 +3,7 @@ titolo: Feste, concerti e mercatini: quando serve la deroga per il rumore
 title: Deroga rumore per eventi e feste | SozziSound
 descrizione: Chi organizza un evento con musica può aver bisogno della deroga ai limiti di rumore. Cosa dice la legge nazionale e cosa prevede la Puglia.
 sommario: Tra dicembre e gennaio piazze e locali si riempiono di musica. Per farla suonare oltre i limiti di rumore serve un'autorizzazione del Comune, e in Puglia una legge regionale fissa orari e livelli precisi.
-data: 2026-12-11
+data: 2026-12-04
 immagine: deroga-rumore-eventi.jpg
 immagine_alt: Piazza di paese gremita di sera durante un concerto all'aperto, con il palco in fondo.
 immagine_crediti: Foto: Valleluce su Unsplash
