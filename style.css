@@ -779,6 +779,28 @@ em { font-style: italic; color: var(--blue); }
 .nota-guida { margin: 26px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; line-height: 1.6; }
 .segui-guida { margin: 26px 0 0; font-size: .95rem; }
 
+/* Cifre chiave di un lavoro: tre valori grandi su una riga, con filetti come il cartiglio */
+.cifre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 44px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.cifre > div { padding: 20px 20px 22px 0; }
+.cifre > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.cifre dt { color: var(--ink); font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cifre dd { margin: 8px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+@media (max-width: 640px) {
+  .cifre { grid-template-columns: 1fr; }
+  .cifre > div, .cifre > div + div { padding: 16px 0; border-left: 0; }
+  .cifre > div + div { border-top: 1px solid var(--line); }
+}
+
+/* Blog: la data al posto del numero */
+.indice-blog a { grid-template-columns: 132px minmax(0, auto) minmax(30px, 1fr) auto; }
+@media (max-width: 800px) {
+  .indice.indice-blog a { grid-template-columns: minmax(0, 1fr); }
+  .indice.indice-blog .indice-num { margin-bottom: 4px; }
+  .indice.indice-blog .indice-nota, .indice.indice-blog .indice-desc { grid-column: 1; }
+}
+.riferimenti.fonti { margin-top: 26px; }
+.riferimenti.fonti a { color: var(--blue); font-size: .88rem; font-weight: 600; }
+
 /* ---------- 9. Blocchi comuni di chiusura ---------- */
 .cta-band { background: var(--navy); color: #fff; padding: 84px 0; }
 .cta-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 80px; align-items: center; }

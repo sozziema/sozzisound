@@ -26,6 +26,8 @@ from contenuti import citta as CC                   # noqa: E402
 from contenuti import faq as CF                     # noqa: E402
 from contenuti import percorso as CX                # noqa: E402
 from contenuti import foto as CFO                   # noqa: E402
+from contenuti import lavori as CL                 # noqa: E402
+from contenuti import blog as CB                   # noqa: E402
 
 RADICE = M.RADICE
 FRECCIA = '<span aria-hidden="true">→</span>'
@@ -138,6 +140,28 @@ def guida(slug_guida, da):
     return CG.PER_SLUG[slug_guida]
 
 
+def lavoro(slug_lavoro, da):
+    if slug_lavoro not in CL.PER_SLUG:
+        AVVISI.append(f"lavoro inesistente «{slug_lavoro}» citato in {da}")
+        return None
+    return CL.PER_SLUG[slug_lavoro]
+
+
+def articolo(slug_articolo, da):
+    """Gli articoli escono uno alla volta: un rimando a un articolo non ancora pubblicato si salta senza avviso."""
+    return CB.PER_SLUG.get(slug_articolo)
+
+
+def scheda_lavoro(x):
+    return {"piccolo": f"Lavoro · {x['periodo']}", "titolo": x["titolo"], "testo": prima_frase(x["sommario"]),
+            "url": x["url"], "etichetta": "Leggi il caso"}
+
+
+def scheda_articolo(a):
+    return {"piccolo": f"Blog · {data_it(a['data'])}", "titolo": a["titolo"], "testo": prima_frase(a["sommario"]),
+            "url": a["url"], "etichetta": "Leggi l'articolo"}
+
+
 def perchi(slug_perchi, da):
     if slug_perchi not in CP.PER_SLUG:
         AVVISI.append(f"pagina «per chi» inesistente «{slug_perchi}» citata in {da}")
@@ -147,6 +171,10 @@ def perchi(slug_perchi, da):
 
 for _g in CG.GUIDE:
     _g["minuti"] = minuti_lettura(_g["corpo"], " ".join(_g["sintesi"]))
+for _x in CL.LAVORI:
+    _x["minuti"] = minuti_lettura(_x["corpo"])
+for _a in CB.ARTICOLI:
+    _a["minuti"] = minuti_lettura(_a["corpo"], " ".join(_a["sintesi"]))
 
 
 # ---------------------------------------------------------------- percorso guidato
@@ -404,6 +432,23 @@ def pagina_home():
 
     domande = [CF.PER_ID[i] for i in CF.IN_HOME]
 
+    lavori_home = "".join(
+        f'<li><a class="riga-doppia" href="{x["url"]}"><strong>{x["titolo"]}</strong>'
+        f'<span>{x["tipo"]}. {prima_frase(x["sommario"])}</span><i>{x["periodo"]}</i></a></li>'
+        for x in (CL.PER_SLUG[s] for s in CL.IN_HOME))
+    blog_home = "".join(
+        f'<li><a class="riga-doppia" href="{a["url"]}"><strong>{a["titolo"]}</strong>'
+        f'<span>{prima_frase(a["sommario"])}</span><i>{data_it(a["data"])}</i></a></li>'
+        for a in CB.ARTICOLI[:3])
+    blocco_blog = f"""<section class="blocco" id="blog">
+<div class="container griglia">
+<div class="nome-sezione"><h2>Dal blog</h2><a href="blog/">Tutti gli articoli</a></div>
+<ul class="righe">{blog_home}</ul>
+</div>
+</section>
+
+""" if blog_home else ""
+
     p.corpo = f"""<section class="apertura">
 <div class="container apertura-griglia">
 <div class="apertura-testo">
@@ -461,6 +506,13 @@ def pagina_home():
 </div>
 </section>
 
+<section class="blocco" id="lavori">
+<div class="container griglia">
+<div class="nome-sezione"><h2>Lavori</h2><a href="lavori/">Tutti i lavori</a></div>
+<ul class="righe">{lavori_home}</ul>
+</div>
+</section>
+
 <section class="blocco" id="per-chi">
 <div class="container griglia">
 <div class="nome-sezione"><h2>Per chi lavoriamo</h2><a href="per/">Tutti gli interlocutori</a></div>
@@ -468,7 +520,7 @@ def pagina_home():
 </div>
 </section>
 
-<section class="blocco" id="guide">
+{blocco_blog}<section class="blocco" id="guide">
 <div class="container griglia">
 <div class="nome-sezione"><h2>Guide</h2><a href="guide/">Tutte le guide</a></div>
 <ul class="righe">{guide_home}</ul>
@@ -761,6 +813,188 @@ def pagina_indice_guide():
     p.schema = [{"@type": "ItemList", "name": "Guide di acustica", "itemListElement": [
         {"@type": "ListItem", "position": i, "name": q(g["titolo"]), "url": S.DOMINIO + "/" + g["url"]}
         for i, g in enumerate(CG.GUIDE, start=1)]}]
+    return aggiungi(p)
+
+
+# ---------------------------------------------------------------- lavori (casi studio)
+
+def cifre_html(cifre):
+    voci = "".join(f"<div><dt>{v}</dt><dd>{t}</dd></div>" for v, t in cifre)
+    return f'<dl class="cifre">{voci}</dl>'
+
+
+def pagina_lavoro(x):
+    n = CL.LAVORI.index(x) + 1
+    p = Pagina(
+        url=x["url"], title=x["title"], descrizione=x["descrizione"], sezione="lavori",
+        briciole=[("Lavori", "lavori/"), (x["titolo"], x["url"])],
+        og_occhiello=f"Lavoro · {x['tipo']}", og_titolo=x["h1"], og_tipo="article", lettura=True,
+        aggiornato=x["data"],
+    )
+    meta = (f'<p class="guida-meta"><span>{x["periodo"]}</span><span>{x["tipo"]}</span>'
+            f'<span>Lettura: {x["minuti"]} minuti</span></p>')
+    norme = "".join(f'<li class="rif">{r}</li>' for r in x["norme"])
+    scheda = cartiglio("Scheda lavoro", f"N. {n:02d} / {len(CL.LAVORI)}", [
+        ("Incarico", x["tipo"]),
+        ("Contesto", x["contesto"]),
+        ("Periodo", x["periodo"]),
+        ("Norme", f"<ul>{norme}</ul>"),
+        ("Consegna", x["consegnato"]),
+    ])
+    servizi_utili = [scheda_servizio(s) for s in (servizio(c, x["url"]) for c in x["servizi"]) if s][:3]
+    letture = [scheda_articolo(a) for a in (articolo(c, x["url"]) for c in x["articoli"]) if a]
+    letture += [scheda_guida(g) for g in (guida(c, x["url"]) for c in x["guide"]) if g]
+    altri = [scheda_lavoro(y) for y in CL.LAVORI if y is not x][:2]
+
+    p.corpo = f"""{M.testata(p, f"Lavoro · {x['tipo']}", x["h1"], x["sommario"], extra=meta)}
+<section class="corpo">
+<div class="container colonne guida">
+<article class="prosa">
+{cifre_html(x["cifre"])}
+{figura_della_pagina(p)}
+{x["corpo"]}
+<p class="nota-guida">Raccontiamo i lavori senza nomi, indirizzi o immagini che permettano di riconoscere committenti e luoghi. Le cifre sono quelle riportate nella relazione consegnata.</p>
+</article>
+<aside>
+{scheda}
+{M.scheda_cta(p, "Hai un caso simile?", "Raccontaci la situazione: ti diciamo che cosa serve misurare e quale relazione ti chiede l'ente.", "", x["titolo"], "Scrivi la tua richiesta")}
+</aside>
+</div>
+</section>
+{fascia("Servizi collegati", M.schede_link(p, servizi_utili), pale=True)}
+{fascia("Per approfondire", M.schede_link(p, letture[:3])) if letture else ""}
+{fascia("Altri lavori", M.schede_link(p, altri, due=True), sotto=f'<a class="text-link" href="{p.a("lavori/")}">Tutti i lavori</a>', pale=True)}
+{M.cta_band(p, "", x["titolo"])}"""
+    p.schema = [{
+        "@type": "Article", "@id": p.canonico + "#articolo", "headline": q(x["titolo"]),
+        "description": q(x["descrizione"]), "datePublished": x["data"], "dateModified": x["data"],
+        "inLanguage": "it-IT", "author": STUDIO, "publisher": STUDIO, "articleSection": "Lavori",
+        "mainEntityOfPage": p.canonico, "image": M._immagine_og(p),
+    }]
+    return aggiungi(p)
+
+
+def pagina_indice_lavori():
+    p = Pagina(
+        url="lavori/",
+        title="Lavori: casi studio di acustica | SozziSound",
+        descrizione="Casi studio di SozziSound raccontati in forma anonima: perizie, eventi con musica, "
+                    "isolamento di pareti, impatto acustico di impianti sportivi.",
+        sezione="lavori", briciole=[("Lavori", "lavori/")],
+        og_occhiello="Lavori", og_titolo="Alcuni lavori, <em>dal problema alla relazione.</em>",
+    )
+    voci = "".join(voce_indice(p, f"{i:02d}", x["titolo"], x["url"], x["periodo"],
+                               f'{x["tipo"]}. {prima_frase(x["sommario"], 170)}')
+                   for i, x in enumerate(CL.LAVORI, start=1))
+    p.corpo = f"""{M.testata(p, "Lavori", "Alcuni lavori,<br><em>dal problema alla relazione.</em>",
+        "Che cosa ci hanno chiesto, come abbiamo misurato o calcolato, che cosa è emerso. I casi sono raccontati senza nomi né luoghi riconoscibili, con le cifre delle relazioni consegnate.")}
+<section class="corpo">
+<div class="container">
+<ul class="indice">{voci}</ul>
+<p class="nota-guida">Per rispetto dei committenti non indichiamo nomi, indirizzi o comuni, e pubblichiamo solo fotografie di strumenti e impianti.</p>
+</div>
+</section>
+{M.cta_band(p)}"""
+    p.schema = [{"@type": "ItemList", "name": "Lavori di acustica", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": q(x["titolo"]), "url": S.DOMINIO + "/" + x["url"]}
+        for i, x in enumerate(CL.LAVORI, start=1)]}]
+    return aggiungi(p)
+
+
+# ---------------------------------------------------------------- blog
+
+def sito_di(indirizzo):
+    """Nome del sito di una fonte, da mostrare al posto dell'indirizzo completo."""
+    return re.sub(r"^https?://(www\.)?", "", indirizzo).split("/")[0]
+
+
+def pagina_articolo(a):
+    p = Pagina(
+        url=a["url"], title=a["title"], descrizione=a["descrizione"], sezione="blog",
+        briciole=[("Blog", "blog/"), (a["titolo"], a["url"])],
+        og_occhiello="Blog", og_titolo=a.get("h1") or a["titolo"], og_tipo="article", lettura=True,
+        aggiornato=a["aggiornato"],
+    )
+    indice = []
+
+    def con_ancora(m):
+        ancora = M.slug(m.group(1))
+        indice.append((ancora, m.group(1)))
+        return f'<h2 id="{ancora}">{m.group(1)}</h2>'
+
+    corpo = re.sub(r"<h2>(.*?)</h2>", con_ancora, a["corpo"])
+    sommario = "".join(f'<li><a href="#{x}">{t}</a></li>' for x, t in indice)
+    sintesi = "".join(f"<li>{x}</li>" for x in a["sintesi"])
+    norme = "".join(f'<li><span class="norma">{n}</span></li>' for n in a["norme"])
+    fonti = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{esc(sito_di(u))}</a></li>' for u in a["fonti"])
+    aggiornato = (f'<span>Aggiornato il {data_it(a["aggiornato"])}</span>' if a["aggiornato"] != a["data"] else "")
+    meta = (f'<p class="guida-meta"><span>Pubblicato il {data_it(a["data"])}</span>{aggiornato}'
+            f'<span>Lettura: {a["minuti"]} minuti</span><span>A cura di SozziSound</span></p>')
+    servizi_utili = [scheda_servizio(s) for s in (servizio(c, a["url"]) for c in a["servizi"]) if s][:3]
+    collegati = [scheda_lavoro(x) for x in (lavoro(c, a["url"]) for c in a["lavori"]) if x]
+    collegati += [scheda_guida(g) for g in (guida(c, a["url"]) for c in a["guide"]) if g]
+    altri = [scheda_articolo(b) for b in CB.ARTICOLI if b is not a][:2]
+    continua = collegati[:3] or altri
+
+    p.corpo = f"""{M.testata(p, "Blog", a.get("h1") or a["titolo"], a["sommario"], extra=meta)}
+<section class="corpo">
+<div class="container colonne guida">
+<article class="prosa">
+{f'<div class="sintesi"><p class="etichetta">In sintesi</p><ul>{sintesi}</ul></div>' if sintesi else ""}
+{figura_della_pagina(p)}
+{corpo}
+{f'<div class="riferimenti"><h2>Riferimenti normativi</h2><ul>{norme}</ul></div>' if norme else ""}
+{f'<div class="riferimenti fonti"><h2>Fonti</h2><ul>{fonti}</ul></div>' if fonti else ""}
+<p class="nota-guida">Contenuto informativo: non sostituisce una valutazione del caso specifico. Le norme vanno sempre lette nel testo vigente e insieme ai regolamenti del Comune interessato.</p>
+<p class="segui-guida"><a href="{S.SOCIAL["linkedin"]}" target="_blank" rel="noopener">Segui SozziSound su LinkedIn</a> per i prossimi articoli.</p>
+</article>
+<aside>
+{f'<nav class="indice-guida" aria-label="Indice dell&#39;articolo"><p>In questo articolo</p><ol>{sommario}</ol></nav>' if sommario else ""}
+{M.scheda_cta(p, "Hai un caso concreto?", "L'articolo spiega la regola. Per applicarla alla tua situazione ci sentiamo.", "", a["titolo"], "Scrivi la tua richiesta")}
+</aside>
+</div>
+</section>
+{fascia("Servizi collegati", M.schede_link(p, servizi_utili), pale=True) if servizi_utili else ""}
+{fascia("Continua a leggere", M.schede_link(p, continua, due=len(continua) == 2), sotto=f'<a class="text-link" href="{p.a("blog/")}">Tutti gli articoli</a>') if continua else ""}
+{M.cta_band(p, "", a["titolo"])}"""
+    p.schema = [{
+        "@type": "BlogPosting", "@id": p.canonico + "#articolo", "headline": q(a["titolo"]),
+        "description": q(a["descrizione"]), "datePublished": a["data"], "dateModified": a["aggiornato"],
+        "inLanguage": "it-IT", "author": STUDIO, "publisher": STUDIO,
+        "mainEntityOfPage": p.canonico, "image": M._immagine_og(p),
+    }]
+    return aggiungi(p)
+
+
+def pagina_indice_blog():
+    p = Pagina(
+        url="blog/",
+        title="Blog di acustica: novità, norme e casi pratici | SozziSound",
+        descrizione="Il blog di SozziSound: novità sulle norme del rumore, scadenze, sentenze e domande "
+                    "pratiche su eventi, edifici, locali e liti tra vicini.",
+        sezione="blog", briciole=[("Blog", "blog/")],
+        og_occhiello="Blog", og_titolo="Novità e domande pratiche <em>sul rumore.</em>",
+    )
+    if CB.ARTICOLI:
+        voci = "".join(voce_indice(p, data_it(a["data"]), a["titolo"], a["url"], f"{a['minuti']} min",
+                                   prima_frase(a["sommario"], 170))
+                       for a in CB.ARTICOLI)
+        elenco = f'<ul class="indice indice-blog">{voci}</ul>'
+    else:
+        elenco = '<p class="testo">Il primo articolo è in preparazione.</p>'
+    p.corpo = f"""{M.testata(p, "Blog", "Novità e domande pratiche<br><em>sul rumore.</em>",
+        "Articoli su quello che cambia nelle norme e su quello che ci chiedono più spesso: eventi, case nuove, locali, liti tra vicini. Per le regole di base ci sono le <a href='" + p.a("guide/") + "'>guide</a>.")}
+<section class="corpo">
+<div class="container">
+{elenco}
+<p class="nota-guida">Gli articoli hanno scopo informativo e non sostituiscono la valutazione del caso specifico. <a class="text-link" href="{S.SOCIAL["linkedin"]}" target="_blank" rel="noopener">Segui SozziSound su LinkedIn</a> per i prossimi.</p>
+</div>
+</section>
+{M.cta_band(p)}"""
+    p.schema = [{"@type": "Blog", "name": "Blog di SozziSound", "url": p.canonico, "inLanguage": "it-IT",
+                 "publisher": STUDIO, "blogPost": [
+                     {"@type": "BlogPosting", "headline": q(a["titolo"]), "url": S.DOMINIO + "/" + a["url"],
+                      "datePublished": a["data"]} for a in CB.ARTICOLI]}]
     return aggiungi(p)
 
 
@@ -1238,6 +1472,10 @@ def risposte_rapide():
         pagine.append({"t": s["nome"], "u": s["url"], "k": parole_chiave(s["nome"], s["chiavi"])})
     for g in CG.GUIDE:
         pagine.append({"t": "Guida: " + q(g["titolo"]), "u": g["url"], "k": parole_chiave(g["chiavi"])})
+    for x in CL.LAVORI:
+        pagine.append({"t": "Lavoro: " + q(x["titolo"]), "u": x["url"], "k": parole_chiave(x["titolo"], x["tipo"], x["descrizione"])})
+    for a in CB.ARTICOLI:
+        pagine.append({"t": "Blog: " + q(a["titolo"]), "u": a["url"], "k": parole_chiave(a["titolo"], a["descrizione"])})
     for x in CP.PERCHI:
         pagine.append({"t": "Per " + x["nome"][0].lower() + x["nome"][1:], "u": x["url"],
                        "k": parole_chiave(x["nome"], x["chiavi"])})
@@ -1336,6 +1574,12 @@ def main():
     pagina_indice_guide()
     for g in CG.GUIDE:
         pagina_guida(g)
+    pagina_indice_lavori()
+    for x in CL.LAVORI:
+        pagina_lavoro(x)
+    pagina_indice_blog()
+    for a in CB.ARTICOLI:
+        pagina_articolo(a)
     pagina_indice_citta()
     for x in CC.PROVINCE:
         pagina_provincia(x)

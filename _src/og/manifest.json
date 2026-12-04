@@ -270,6 +270,78 @@
   "seme": "guide/rumore-impianti-eolici-fotovoltaici.html"
  },
  {
+  "chiave": "lavori",
+  "occhiello": "Lavori",
+  "titolo": "Alcuni lavori, <em>dal problema alla relazione.</em>",
+  "seme": "lavori/"
+ },
+ {
+  "chiave": "lavori--autoclave-condominiale-rumore-notturno",
+  "occhiello": "Lavoro · Perizia fonometrica",
+  "titolo": "Il ronzio <em>dell’autoclave condominiale</em> nelle camere da letto",
+  "seme": "lavori/autoclave-condominiale-rumore-notturno.html"
+ },
+ {
+  "chiave": "lavori--musica-dal-vivo-davanti-al-ristorante",
+  "occhiello": "Lavoro · Valutazione previsionale di impatto acustico",
+  "titolo": "Una serata di <em>musica dal vivo</em> davanti a un ristorante del centro storico",
+  "seme": "lavori/musica-dal-vivo-davanti-al-ristorante.html"
+ },
+ {
+  "chiave": "lavori--concerto-all-aperto-centro-storico",
+  "occhiello": "Lavoro · Valutazione previsionale di impatto acustico",
+  "titolo": "Un concerto all’aperto <em>misurato con l’impianto acceso</em>",
+  "seme": "lavori/concerto-all-aperto-centro-storico.html"
+ },
+ {
+  "chiave": "lavori--parete-divisoria-controparete-o-parete-doppia",
+  "occhiello": "Lavoro · Progettazione acustica",
+  "titolo": "Voci e televisione attraverso una parete: <em>controparete o parete nuova?</em>",
+  "seme": "lavori/parete-divisoria-controparete-o-parete-doppia.html"
+ },
+ {
+  "chiave": "lavori--centro-sportivo-eventi-area-agricola",
+  "occhiello": "Lavoro · Valutazione previsionale di impatto acustico",
+  "titolo": "L’ampliamento di un <em>centro sportivo con eventi</em> in area agricola",
+  "seme": "lavori/centro-sportivo-eventi-area-agricola.html"
+ },
+ {
+  "chiave": "blog",
+  "occhiello": "Blog",
+  "titolo": "Novità e domande pratiche <em>sul rumore.</em>",
+  "seme": "blog/"
+ },
+ {
+  "chiave": "blog--impatto-acustico-scia-bar-palestra-laboratorio",
+  "occhiello": "Blog",
+  "titolo": "Aprire un bar o una palestra: l’impatto acustico nella SCIA",
+  "seme": "blog/impatto-acustico-scia-bar-palestra-laboratorio.html"
+ },
+ {
+  "chiave": "blog--rumori-vicini-movida-misura-fonometrica",
+  "occhiello": "Blog",
+  "titolo": "Rumori dai vicini o dalla movida: quando serve una misura",
+  "seme": "blog/rumori-vicini-movida-misura-fonometrica.html"
+ },
+ {
+  "chiave": "blog--cam-edilizia-2026-requisiti-acustici",
+  "occhiello": "Blog",
+  "titolo": "Nuovi CAM edilizia 2026: cosa cambia per l’acustica",
+  "seme": "blog/cam-edilizia-2026-requisiti-acustici.html"
+ },
+ {
+  "chiave": "blog--isolamento-acustico-casa-nuova-come-verificarlo",
+  "occhiello": "Blog",
+  "titolo": "Casa nuova: come capire se è isolata bene dai rumori",
+  "seme": "blog/isolamento-acustico-casa-nuova-come-verificarlo.html"
+ },
+ {
+  "chiave": "blog--autorizzazione-deroga-rumore-eventi-feste",
+  "occhiello": "Blog",
+  "titolo": "Feste, concerti e mercatini: quando serve la deroga per il rumore",
+  "seme": "blog/autorizzazione-deroga-rumore-eventi-feste.html"
+ },
+ {
   "chiave": "citta",
   "occhiello": "Dove operiamo",
   "titolo": "Lavoriamo da Ostuni <em>in tutta la Puglia.</em>",

@@ -445,7 +445,8 @@ def nodi_persone():
 
 # ---------------------------------------------------------------- impaginazione
 
-MENU = [("servizi", "Servizi", "servizi/"), ("per", "Per chi", "per/"), ("guide", "Guide", "guide/"),
+MENU = [("servizi", "Servizi", "servizi/"), ("per", "Per chi", "per/"), ("lavori", "Lavori", "lavori/"),
+        ("guide", "Guide", "guide/"), ("blog", "Blog", "blog/"),
         ("chi-siamo", "Chi siamo", "chi-siamo.html"), ("contatti", "Contatti", "contatti.html")]
 
 
@@ -545,7 +546,9 @@ def _pie(p):
 <nav aria-label="Per chi lavoriamo"><p class="footer-titolo">Per chi</p><ul>{perchi}</ul></nav>
 <nav aria-label="Lo studio"><p class="footer-titolo">Studio</p><ul>
 <li><a href="{p.a('chi-siamo.html')}">Chi siamo</a></li>
+<li><a href="{p.a('lavori/')}">Lavori</a></li>
 <li><a href="{p.a('guide/')}">Guide</a></li>
+<li><a href="{p.a('blog/')}">Blog</a></li>
 <li><a href="{p.a('quale-pratica-acustica.html')}">Che pratica mi serve?</a></li>
 <li><a href="{p.a('faq.html')}">Domande frequenti</a></li>
 <li><a href="{p.a('citta/')}">Dove operiamo</a></li>
