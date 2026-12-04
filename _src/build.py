@@ -26,6 +26,8 @@ from contenuti import citta as CC                   # noqa: E402
 from contenuti import faq as CF                     # noqa: E402
 from contenuti import percorso as CX                # noqa: E402
 from contenuti import foto as CFO                   # noqa: E402
+from contenuti import lavori as CL                 # noqa: E402
+from contenuti import blog as CB                   # noqa: E402
 
 RADICE = M.RADICE
 FRECCIA = '<span aria-hidden="true">→</span>'
@@ -90,23 +92,25 @@ def faq_schema(voci):
     return M.domande_schema([(v["q"], v["a"]) for v in voci])
 
 
-def scheda_servizio(s, etichetta="Vai al servizio"):
-    return {"piccolo": f"Servizio {s['n']:02d}", "titolo": s["nome"], "testo": s["breve"],
-            "url": s["url"], "etichetta": etichetta}
+# Schede di collegamento: titolo e, solo dove aiuta a scegliere, una riga breve.
+# I titoli di guide, articoli e lavori dicono già di che cosa parlano: sotto non serve altro.
+
+def scheda_servizio(s):
+    return {"titolo": s["nome"], "testo": s["breve"], "url": s["url"]}
 
 
 def scheda_guida(g):
-    return {"piccolo": f"Guida · {g['minuti']} min", "titolo": g["titolo"], "testo": prima_frase(g["sommario"]),
-            "url": g["url"], "etichetta": "Leggi la guida"}
+    return {"titolo": g["titolo"], "url": g["url"]}
 
 
 def scheda_perchi(x):
-    return {"piccolo": "Per chi", "titolo": x["nome"], "testo": x["breve"], "url": x["url"], "etichetta": "Apri la pagina"}
+    return {"titolo": x["nome"], "testo": x["breve"], "url": x["url"]}
 
 
-def cartiglio(testa, numero, righe):
+def cartiglio(testa, righe):
+    """Riquadro da tavola tecnica: una testata e le righe voce/valore (senza numerazione)."""
     corpo = "".join(f"<div><dt>{t}</dt><dd>{d}</dd></div>" for t, d in righe)
-    return (f'<div class="cartiglio"><div class="cartiglio-testa"><span>{testa}</span><span>{numero}</span></div>'
+    return (f'<div class="cartiglio"><div class="cartiglio-testa"><span>{testa}</span></div>'
             f"<dl>{corpo}</dl></div>")
 
 
@@ -138,6 +142,20 @@ def guida(slug_guida, da):
     return CG.PER_SLUG[slug_guida]
 
 
+def lavoro(slug_lavoro, da):
+    """Un lavoro (slug di CL.LAVORI) oppure un riquadro di incarichi ricorrenti (id di CL.RACCOLTE,
+    con indirizzo lavori/#<id>): gli articoli del blog possono rimandare a entrambi."""
+    trovato = CL.PER_SLUG.get(slug_lavoro) or CL.PER_RACCOLTA.get(slug_lavoro)
+    if not trovato:
+        AVVISI.append(f"lavoro inesistente «{slug_lavoro}» citato in {da}")
+    return trovato
+
+
+def articolo(slug_articolo, da):
+    """Gli articoli escono uno alla volta: un rimando a un articolo non ancora pubblicato si salta senza avviso."""
+    return CB.PER_SLUG.get(slug_articolo)
+
+
 def perchi(slug_perchi, da):
     if slug_perchi not in CP.PER_SLUG:
         AVVISI.append(f"pagina «per chi» inesistente «{slug_perchi}» citata in {da}")
@@ -147,6 +165,8 @@ def perchi(slug_perchi, da):
 
 for _g in CG.GUIDE:
     _g["minuti"] = minuti_lettura(_g["corpo"], " ".join(_g["sintesi"]))
+for _a in CB.ARTICOLI:
+    _a["minuti"] = minuti_lettura(_a["corpo"], " ".join(_a["sintesi"]))
 
 
 # ---------------------------------------------------------------- percorso guidato
@@ -393,16 +413,24 @@ def pagina_home():
         aree.append(f'<li class="riga-area"><a class="riga-nome" href="servizi/#{chiave}">{nome}</a>'
                     f'<p class="riga-voci">{voci}</p></li>')
 
-    interlocutori = "".join(
-        f'<li><a class="riga-doppia" href="{x["url"]}"><strong>{x["nome"]}</strong><span>{x["breve"]}</span></a></li>'
-        for x in CP.PERCHI)
+    # Per chi lavoriamo: una riga di collegamenti, le descrizioni stanno nelle pagine
+    interlocutori = " · ".join(f'<a href="{x["url"]}">{x["nome"]}</a>' for x in CP.PERCHI)
 
-    guide_home = "".join(
-        f'<li><a class="riga-doppia" href="{g["url"]}"><strong>{g["titolo"]}</strong>'
-        f'<span>{prima_frase(g["sommario"])}</span><i>{g["minuti"]} min</i></a></li>'
-        for g in (CG.PER_SLUG[s] for s in CG.IN_HOME))
+    # Home più corta: quattro domande, le altre nella pagina delle domande frequenti
+    domande = [CF.PER_ID[i] for i in CF.IN_HOME[:4]]
 
-    domande = [CF.PER_ID[i] for i in CF.IN_HOME]
+    # Lavori: le stesse schede del catalogo, in piccolo e senza sommario
+    lavori_home = "".join(progetto_html(p, CL.PER_SLUG[s], breve=True, larghezze="(max-width: 800px) calc(100vw - 38px), 290px")
+                          for s in CL.IN_HOME)
+    blog_home = "".join(riga_articolo(p, a) for a in CB.ARTICOLI[:3])
+    blocco_blog = f"""<section class="blocco" id="blog">
+<div class="container griglia">
+<div class="nome-sezione"><h2>Dal blog</h2><a href="blog/">Tutti gli articoli</a></div>
+<ul class="righe">{blog_home}</ul>
+</div>
+</section>
+
+""" if blog_home else ""
 
     p.corpo = f"""<section class="apertura">
 <div class="container apertura-griglia">
@@ -440,7 +468,7 @@ def pagina_home():
 <div class="container griglia">
 <div class="nome-sezione"><h2>Chi siamo</h2><a href="chi-siamo.html">Lo studio</a></div>
 <div>
-<p class="frase">Siamo due tecnici competenti in acustica con sede a Ostuni, un ingegnere e un fisico. Misuriamo il rumore con strumenti tarati, lo confrontiamo con i limiti di legge e scriviamo la relazione che serve al Comune, al progettista o al giudice.</p>
+<p class="frase">Siamo due tecnici competenti in acustica, un ingegnere e un fisico. Misuriamo il rumore con strumenti tarati, lo confrontiamo con i limiti di legge e scriviamo la relazione che serve al Comune, al progettista o al giudice.</p>
 {professionisti_home()}
 </div>
 </div>
@@ -456,25 +484,26 @@ def pagina_home():
 <li><span>03</span><strong>Relazione tecnica</strong><p>Scriviamo la relazione con i risultati e, se i limiti non sono rispettati, con gli interventi possibili.</p></li>
 <li><span>04</span><strong>Dopo la consegna</strong><p>Se l'ente chiede chiarimenti sui contenuti tecnici della relazione, rispondiamo noi.</p></li>
 </ol>
-{immagine("abitazione", larghezze="300px")}
+{immagine("abitazione", larghezze="(max-width: 800px) calc(100vw - 38px), 300px")}
 </div>
+</div>
+</section>
+
+<section class="blocco" id="lavori">
+<div class="container griglia">
+<div class="nome-sezione"><h2>Lavori</h2><a href="lavori/">Tutti i lavori</a></div>
+<div class="progetti-home">{lavori_home}</div>
 </div>
 </section>
 
 <section class="blocco" id="per-chi">
 <div class="container griglia">
 <div class="nome-sezione"><h2>Per chi lavoriamo</h2><a href="per/">Tutti gli interlocutori</a></div>
-<ul class="righe">{interlocutori}</ul>
+<p class="riga-link">{interlocutori}</p>
 </div>
 </section>
 
-<section class="blocco" id="guide">
-<div class="container griglia">
-<div class="nome-sezione"><h2>Guide</h2><a href="guide/">Tutte le guide</a></div>
-<ul class="righe">{guide_home}</ul>
-</div>
-</section>
-
+{blocco_blog}
 <section class="blocco" id="dove-operiamo">
 <div class="container griglia">
 <div class="nome-sezione"><h2>Dove operiamo</h2><a href="citta/">In Puglia e fuori regione</a></div>
@@ -488,7 +517,10 @@ def pagina_home():
 <section class="blocco" id="faq">
 <div class="container griglia">
 <div class="nome-sezione"><h2>Domande frequenti</h2><a href="faq.html">Tutte le domande</a></div>
+<div>
 {M.domande_html(faq_pagina(p, domande))}
+<p class="dopo-elenco"><a class="text-link" href="faq.html">Tutte le domande</a></p>
+</div>
 </div>
 </section>
 
@@ -526,7 +558,7 @@ def pagina_servizio(s):
     consegne = "".join(f"<li>{x}</li>" for x in s["consegniamo"])
     passi = "".join(f"<li><strong>{t}</strong><span>{d}</span></li>" for t, d in s["passi"])
     norme = "".join(f'<li class="rif">{n}</li>' for n in s["norme"])
-    scheda = cartiglio("Scheda servizio", f"N. {s['n']:02d} / {len(CS.SERVIZI)}", [
+    scheda = cartiglio("Scheda servizio", [
         ("Servizio", s["nome"]),
         ("Area", f'<a href="{p.a("servizi/")}#{s["area"]}">{area[1]}</a>'),
         ("Norme", f"<ul>{norme}</ul>"),
@@ -540,7 +572,7 @@ def pagina_servizio(s):
     utili += [scheda_perchi(x) for x in (perchi(c, s["url"]) for c in s["perchi"]) if x]
     utili = utili[:3]
 
-    p.corpo = f"""{M.testata(p, f"Servizio {s['n']:02d} · {area[1]}", s["h1"], s["sommario"], azioni)}
+    p.corpo = f"""{M.testata(p, area[1], s["h1"], s["sommario"], azioni)}
 <section class="corpo">
 <div class="container colonne">
 <article class="prosa">
@@ -628,8 +660,7 @@ def pagina_perchi(x):
     for slug_servizio, frase in x["servizi"]:
         s = servizio(slug_servizio, x["url"])
         if s:
-            schede.append({"piccolo": f"Servizio {s['n']:02d}", "titolo": s["nome"], "testo": frase,
-                           "url": s["url"], "etichetta": "Vai al servizio"})
+            schede.append({"titolo": s["nome"], "testo": frase, "url": s["url"]})
     altri = "".join(f'<li><a href="{p.a(y["url"])}">{y["nome"]}</a></li>' for y in CP.PERCHI if y is not x)
     guide_utili = [scheda_guida(g) for g in (guida(c, x["url"]) for c in x["guide"]) if g][:3]
 
@@ -709,7 +740,7 @@ def pagina_guida(g):
     servizi_utili = [scheda_servizio(s) for s in (servizio(c, g["url"]) for c in g["servizi"]) if s][:3]
     altre = [scheda_guida(x) for x in (guida(c, g["url"]) for c in g["guide"]) if x][:2]
 
-    p.corpo = f"""{M.testata(p, "Guida", g["h1"], g["sommario"], extra=meta)}
+    p.corpo = f"""{M.testata(p, "", g["h1"], g["sommario"], extra=meta)}
 <section class="corpo">
 <div class="container colonne guida">
 <article class="prosa">
@@ -749,7 +780,7 @@ def pagina_indice_guide():
     )
     voci = "".join(voce_indice(p, f"{i:02d}", g["titolo"], g["url"], f"{g['minuti']} min", prima_frase(g["sommario"], 170))
                    for i, g in enumerate(CG.GUIDE, start=1))
-    p.corpo = f"""{M.testata(p, "Guide", "Che cosa dicono<br><em>le norme sul rumore.</em>",
+    p.corpo = f"""{M.testata(p, "", "Che cosa dicono<br><em>le norme sul rumore.</em>",
         "Articoli brevi su obblighi, limiti e procedure dell'acustica, scritti per chi deve prendere una decisione. Ogni guida cita le norme per esteso e riporta la data dell'ultimo aggiornamento.")}
 <section class="corpo">
 <div class="container">
@@ -761,6 +792,397 @@ def pagina_indice_guide():
     p.schema = [{"@type": "ItemList", "name": "Guide di acustica", "itemListElement": [
         {"@type": "ListItem", "position": i, "name": q(g["titolo"]), "url": S.DOMINIO + "/" + g["url"]}
         for i, g in enumerate(CG.GUIDE, start=1)]}]
+    return aggiungi(p)
+
+
+# ---------------------------------------------------------------- lavori (portfolio)
+#
+# Il catalogo lavori/ ha due livelli, come le pagine «progetti» degli studi di ingegneria:
+# i lavori grandi in evidenza, ciascuno con un'immagine e una riga di metadati, e sotto gli
+# altri incarichi raggruppati per tipo (CL.RACCOLTE). Ogni lavoro grande ha la sua pagina breve.
+
+def cifre_html(cifre):
+    voci = "".join(f"<div><dt>{v}</dt><dd>{t}</dd></div>" for v, t in cifre)
+    return f'<dl class="cifre">{voci}</dl>'
+
+
+def meta_lavoro(x):
+    """Metadati in tre righe brevi: anno e luogo, servizio, settore. Su una riga sola, con quattro
+    voci lunghe, il testo andava a capo in punti casuali."""
+    return (f'<p class="progetto-meta"><span>{x["anno"]} · {x["luogo"]}</span>'
+            f'<span>{x["servizio"]}</span><span>{x["settore"]}</span></p>')
+
+
+def foto_html(p, chiave, classe, larghezze, prima=False):
+    """Una fotografia di contenuti/foto.py, con le versioni ridotte e senza didascalia."""
+    f = CFO.FOTO[chiave]
+    carica = 'fetchpriority="high"' if prima else 'loading="lazy"'
+    return (f'<img class="{classe}" src="{p.a(f["file"])}"{misure_foto(f, p.a, larghezze)} width="{f["w"]}" '
+            f'height="{f["h"]}" {carica} alt="{esc(q(f["alt"]))}">')
+
+
+# Tavole dei lavori senza foto: la cifra chiave e un piccolo schema disegnato solo con dati
+# già scritti nel lavoro. Per ogni slug: la parola che individua la cifra da mostrare (cercata
+# nella spiegazione delle «cifre», così se i testi cambiano la tavola resta giusta) e lo schema.
+
+def _numeri(testo):
+    """Numeri di una cifra scritta all'italiana: «455 ÷ 1.115 m» -> [455.0, 1115.0]."""
+    return [float(n.replace(".", "").replace(",", ".")) for n in re.findall(r"\d[\d.]*(?:,\d+)?", testo)]
+
+
+def schema_distanze(valore):
+    """Scala delle distanze tra i campi di gara e i ricettori, dalla cifra «min ÷ max m»."""
+    n = _numeri(valore)
+    if len(n) < 2:
+        return ""
+    vicino, lontano = n[0], n[-1]
+    fondo = math.ceil(lontano / 500) * 500 + 100          # la scala arriva poco oltre il ricettore più lontano
+    x = lambda m: 14 + m / fondo * 212                     # noqa: E731  metri -> coordinate del disegno
+    tacche = "".join(f'<line x1="{x(m):.1f}" y1="56" x2="{x(m):.1f}" y2="61"/>'
+                     f'<text x="{x(m):.1f}" y="76" text-anchor="middle">{int(m)}</text>'
+                     for m in range(0, int(fondo), 500))
+    casa = lambda m: (f'<path d="M{x(m) - 6:.1f} 50 v-9 l6 -6 l6 6 v9 z"/>')   # noqa: E731
+    return f"""<svg class="tavola-schema schema-distanze" viewBox="0 6 240 76" role="img" aria-label="Ricettori tra {int(vicino)} e {int(lontano)} metri dai campi di gara">
+<rect class="s-fascia" x="{x(vicino):.1f}" y="30" width="{x(lontano) - x(vicino):.1f}" height="26"/>
+<g class="s-linea"><line x1="14" y1="56" x2="226" y2="56"/>{tacche}</g>
+<rect class="s-pieno" x="10" y="44" width="8" height="12"/>
+<g class="s-pieno">{casa(vicino)}{casa(lontano)}</g>
+<text x="{x(vicino):.1f}" y="24" text-anchor="middle">{valore.split("÷")[0].strip()} m</text>
+<text x="{x(lontano):.1f}" y="24" text-anchor="middle">{valore.split("÷")[-1].strip()}</text>
+<text x="10" y="38">campi</text>
+</svg>"""
+
+
+def schema_barriera(_valore):
+    """Sezione della parete: estrattore a 3,3 m da terra, pannello su staffa inclinata a 120°,
+    a 0,5 m dalla bocca. Misure dal testo del lavoro; il disegno non è in scala."""
+    return """<svg class="tavola-schema schema-barriera" viewBox="-10 0 170 110" role="img" aria-label="Sezione: estrattore sulla parete a 3,3 metri da terra e pannello fonoassorbente a 0,5 metri dalla bocca">
+<g class="s-linea"><line x1="0" y1="100" x2="150" y2="100"/>
+<line x1="30" y1="100" x2="30" y2="49"/><line x1="27" y1="49" x2="33" y2="49"/><line x1="27" y1="100" x2="33" y2="100"/>
+<line x1="52" y1="90" x2="68" y2="90"/><line x1="52" y1="87" x2="52" y2="93"/><line x1="68" y1="87" x2="68" y2="93"/>
+<path d="M52 18 A 10 10 0 0 0 60.7 23" fill="none"/></g>
+<rect class="s-pieno" x="40" y="8" width="12" height="92"/>
+<rect class="s-blu" x="52" y="42" width="7" height="14"/>
+<line class="s-staffa" x1="52" y1="28" x2="68" y2="37"/>
+<rect class="s-pannello" x="68" y="35" width="5" height="34"/>
+<g class="s-onde"><path d="M86 38 q8 11 0 22"/><path d="M98 34 q11 15 0 30"/><path d="M110 30 q14 19 0 38"/></g>
+<text x="25" y="80" text-anchor="end">3,3 m</text><text x="72" y="94">0,5 m</text>
+<text x="64" y="22">120°</text>
+</svg>"""
+
+
+SCHEMI = {
+    "polo-sportivo-autorizzazione-unica-zes": ("distanz", schema_distanze),
+    "barriera-acustica-cabina-elettrica": ("abbattimento", schema_barriera),
+}
+
+
+def cifra_tavola(x):
+    """La cifra della tavola: quella la cui spiegazione contiene la parola dello schema, altrimenti l'ultima."""
+    parola = SCHEMI.get(x["slug"], ("", None))[0]
+    for valore, spiegazione in x["cifre"]:
+        if parola and parola in spiegazione.lower():
+            return valore, spiegazione
+    return x["cifre"][-1]
+
+
+def tavola_html(x, classe="progetto-visivo progetto-tavola"):
+    """Tavola su fondo chiaro: cifra in alto a sinistra, spiegazione sotto, schema in basso."""
+    valore, spiegazione = cifra_tavola(x)
+    disegno = SCHEMI.get(x["slug"], ("", lambda v: ""))[1](valore)
+    return (f'<div class="{classe}"><span class="tavola-valore">{valore}</span>'
+            f'<span class="tavola-nota">{spiegazione}</span>{disegno}</div>')
+
+
+def visivo_lavoro(p, x, larghezze):
+    """La foto del lavoro; se non c'è, la tavola. Nessuna immagine inventata."""
+    if x["foto"]:
+        return f'<div class="progetto-visivo">{foto_html(p, x["foto"], "progetto-img", larghezze)}</div>'
+    return tavola_html(x)
+
+
+def progetto_html(p, x, grande=False, sommario=True, breve=False,
+                  larghezze="(max-width: 800px) calc(100vw - 38px), 560px"):
+    """Un lavoro nel catalogo o in home. Il titolo è il collegamento e copre tutta la scheda.
+    breve: solo la riga anno · luogo e niente sommario (home)."""
+    meta = f'<p class="progetto-meta"><span>{x["anno"]} · {x["luogo"]}</span></p>' if breve else meta_lavoro(x)
+    testo = f'<p class="progetto-sommario">{prima_frase(x["sommario"], 160)}</p>' if sommario and not breve else ""
+    return (f'<article class="progetto{" progetto-grande" if grande else ""}">{visivo_lavoro(p, x, larghezze)}'
+            f'<div class="progetto-testo"><h3><a href="{p.a(x["url"])}">{x["titolo"]}</a></h3>'
+            f'{meta}{testo}</div></article>')
+
+
+def incarico_html(p, r):
+    """Una voce degli altri incarichi, come la riga di un indice tecnico: titolo a sinistra; a destra
+    che cosa facciamo, l'eventuale esempio anonimo (titolo e una frase) e i servizi collegati."""
+    esempi = "".join(f'<p class="incarico-esempio"><strong>{t}.</strong> {d}</p>' for t, d in r["esempi"])
+    servizi = " · ".join(f'<a href="{p.a(s["url"])}">{s["nome"]}</a>'
+                         for s in (servizio(c, "lavori/") for c in r["servizi"]) if s)
+    return f"""<li class="incarico" id="{r["id"]}">
+<h3>{r["titolo"]}</h3>
+<div>
+<p>{r["testo"]}</p>
+{esempi}
+<p class="incarico-servizi">{servizi}</p>
+</div>
+</li>"""
+
+
+def pagina_lavoro(x):
+    i = CL.LAVORI.index(x)
+    seguente = CL.LAVORI[(i + 1) % len(CL.LAVORI)]
+    f = CFO.FOTO.get(x["foto"])
+    p = Pagina(
+        url=x["url"], title=x["title"], descrizione=x["descrizione"], sezione="lavori",
+        briciole=[("Lavori", "lavori/"), (x["titolo"], x["url"])],
+        og_occhiello=f"Lavoro · {x['anno']}", og_titolo=x["h1"],
+        immagine_og=(f["file"], f["w"], f["h"]) if f else (),
+    )
+    norme = "".join(f"<li>{n}</li>" for n in x["norme"])
+    servizi = "".join(f'<li><a href="{p.a(s["url"])}">{s["nome"]}</a></li>'
+                      for s in (servizio(c, x["url"]) for c in x["servizi"]) if s)
+    # Una sola scheda con i dati del lavoro: la testata ha solo titolo e sommario, niente doppioni.
+    scheda = "".join(f"<div><dt>{t}</dt><dd>{d}</dd></div>" for t, d in [
+        ("Anno", x["anno"]), ("Luogo", x["luogo"]), ("Settore", x["settore"]), ("Servizio", x["servizio"]),
+        ("Norme", f"<ul>{norme}</ul>"), ("Servizi collegati", f"<ul>{servizi}</ul>"),
+    ])
+    # con la tavola (niente foto) la sua cifra è già in grande: sotto restano solo le altre
+    cifre = x["cifre"] if f else [c for c in x["cifre"] if c != cifra_tavola(x)]
+    foto = (f'<figure class="lavoro-foto">{foto_html(p, x["foto"], "", "(max-width: 1200px) 100vw, 1160px", prima=True)}'
+            f'<figcaption>{f["didascalia"]}</figcaption></figure>') if f else tavola_html(x, "lavoro-tavola")
+
+    p.corpo = f"""{M.testata(p, "", x["h1"], x["sommario"])}
+<section class="corpo corpo-lavoro">
+<div class="container">
+{foto}
+<div class="lavoro-griglia">
+<aside><dl class="dati-lavoro">{scheda}</dl></aside>
+<article class="prosa">
+{cifre_html(cifre)}
+{x["corpo"]}
+</article>
+</div>
+<nav class="lavori-nav" aria-label="Altri lavori">
+<a href="{p.a("lavori/")}"><span aria-hidden="true">←</span> Tutti i lavori</a>
+<a href="{p.a(seguente["url"])}">{seguente["titolo"]} <span aria-hidden="true">→</span></a>
+</nav>
+</div>
+</section>
+{M.cta_band(p, "", x["titolo"])}"""
+    p.schema = [{
+        "@type": "CreativeWork", "@id": p.canonico + "#lavoro", "name": q(x["titolo"]),
+        "description": q(x["descrizione"]), "dateCreated": x["anno"], "inLanguage": "it-IT",
+        "creator": STUDIO, "url": p.canonico, "image": M._immagine_og(p),
+    }]
+    return aggiungi(p)
+
+
+def pagina_indice_lavori():
+    p = Pagina(
+        url="lavori/",
+        title="Lavori: progetti e incarichi di acustica | SozziSound",
+        descrizione="Lavori di SozziSound: impatto acustico di un impianto portuale e di un polo sportivo in ZES, "
+                    "una barriera acustica, e gli incarichi ricorrenti.",
+        sezione="lavori", briciole=[("Lavori", "lavori/")],
+        og_occhiello="Lavori", og_titolo="Tre lavori raccontati <em>e gli altri incarichi.</em>",
+    )
+    primo, *altri = CL.LAVORI
+    progetti = (progetto_html(p, primo, grande=True, larghezze="(max-width: 800px) calc(100vw - 38px), 720px")
+                + '<div class="progetti-coppia">' + "".join(progetto_html(p, x) for x in altri) + "</div>")
+    incarichi = "".join(incarico_html(p, r) for r in CL.RACCOLTE)
+    salti = "".join(f'<a href="#{r["id"]}">{r["titolo"]}</a>' for r in CL.RACCOLTE)
+    p.corpo = f"""{M.testata(p, "", "Lavori",
+        "Tre lavori raccontati con le cifre delle relazioni, e gli altri incarichi raggruppati per tipo.",
+        extra=f'<p class="city-links">{salti}</p>')}
+<section class="corpo corpo-lavori">
+<div class="container progetti">
+{progetti}
+</div>
+</section>
+<section class="fascia fascia-pale" id="altri-incarichi">
+<div class="container">
+<div class="fascia-titolo"><h2>Altri incarichi</h2><p>Le pratiche che ci chiedono più spesso, raggruppate per tipo.</p></div>
+<ul class="incarichi">{incarichi}</ul>
+<p class="nota-guida">Per rispetto dei committenti non indichiamo nomi né indirizzi.</p>
+</div>
+</section>
+{M.cta_band(p)}"""
+    p.schema = [{"@type": "ItemList", "name": "Lavori di acustica", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": q(x["titolo"]), "url": S.DOMINIO + "/" + x["url"]}
+        for i, x in enumerate(CL.LAVORI, start=1)]}]
+    return aggiungi(p)
+
+
+# ---------------------------------------------------------------- blog
+
+def sito_di(indirizzo):
+    """Nome del sito di una fonte, da mostrare al posto dell'indirizzo completo."""
+    return re.sub(r"^https?://(www\.)?", "", indirizzo).split("/")[0]
+
+
+def misure_jpeg(file):
+    """Larghezza e altezza di un JPEG, lette dall'intestazione (senza librerie)."""
+    dati = file.read_bytes()
+    i = 2
+    while i < len(dati):
+        marcatore, lunghezza = dati[i + 1], int.from_bytes(dati[i + 2:i + 4], "big")
+        if 0xC0 <= marcatore <= 0xCF and marcatore not in (0xC4, 0xC8, 0xCC):
+            return int.from_bytes(dati[i + 7:i + 9], "big"), int.from_bytes(dati[i + 5:i + 7], "big")
+        i += 2 + lunghezza
+    raise ValueError(f"misure non trovate in {file}")
+
+
+def foto_articolo(a):
+    """L'immagine dell'articolo come voce di contenuti/foto.py (file, w, h, alt), o None se manca.
+    Le immagini stanno in assets/blog/ e hanno le versioni -480 e -800 di _src/foto_ridotte.py."""
+    if not a.get("immagine"):
+        return None
+    file = RADICE / "assets" / "blog" / a["immagine"]
+    if not file.exists():
+        AVVISI.append(f"blog: manca l'immagine {a['immagine']} di {a['slug']}")
+        return None
+    if not a.get("immagine_alt"):
+        AVVISI.append(f"blog: manca il testo alternativo dell'immagine di {a['slug']}")
+    w, h = misure_jpeg(file)
+    return {"file": f"assets/blog/{a['immagine']}", "w": w, "h": h, "alt": a.get("immagine_alt", "")}
+
+
+def img_articolo(p, a, classe, larghezze, prima=False):
+    f = foto_articolo(a)
+    if not f:
+        return ""
+    carica = 'fetchpriority="high"' if prima else 'loading="lazy"'
+    return (f'<img class="{classe}" src="{p.a(f["file"])}"{misure_foto(f, p.a, larghezze)} width="{f["w"]}" '
+            f'height="{f["h"]}" {carica} alt="{esc(q(f["alt"]))}">')
+
+
+def crediti_foto(a):
+    """Crediti dell'immagine. Con «immagine_fonte» il nome dell'autore porta alla pagina della foto
+    («Foto: Nome su Unsplash» -> link su «Nome»); se il testo ha un'altra forma, il link va su tutto."""
+    testo, fonte = esc(a["immagine_crediti"]), a.get("immagine_fonte", "")
+    if not fonte:
+        return testo
+    link = lambda t: f'<a href="{esc(fonte)}" target="_blank" rel="noopener">{t}</a>'   # noqa: E731
+    m = re.match(r"^(Foto:\s*)(.+?)(\s+su\s+\S+)$", testo)
+    return f"{m.group(1)}{link(m.group(2))}{m.group(3)}" if m else link(testo)
+
+
+def riga_articolo(p, a):
+    """Un articolo nel blocco «Dal blog» della home: miniatura, titolo, data."""
+    return (f'<li><a class="riga-articolo" href="{p.a(a["url"])}">{img_articolo(p, a, "miniatura", "120px")}'
+            f'<strong>{a["titolo"]}</strong><i>{data_it(a["data"])}</i></a></li>')
+
+
+def pagina_articolo(a):
+    """Articolo del blog su una sola colonna di lettura (circa 70-75 caratteri per riga), senza colonna
+    laterale. In testa l'immagine con accanto l'indice, fermo; su telefono l'indice è un <details>
+    chiuso sotto l'immagine. Il contatto è solo nella fascia in fondo alla pagina."""
+    p = Pagina(
+        url=a["url"], title=a["title"], descrizione=a["descrizione"], sezione="blog",
+        briciole=[("Blog", "blog/"), (a["titolo"], a["url"])],
+        og_occhiello="Blog", og_titolo=a.get("h1") or a["titolo"], og_tipo="article", lettura=True,
+        aggiornato=a["aggiornato"],
+    )
+    f = foto_articolo(a)
+    if f:
+        p.immagine_og = (f["file"], f["w"], f["h"])
+    crediti = f'<figcaption>{crediti_foto(a)}</figcaption>' if a.get("immagine_crediti") else ""
+    immagine = (f'<figure class="foto-articolo">{img_articolo(p, a, "", "(max-width: 800px) calc(100vw - 38px), 680px", prima=True)}'
+                f'{crediti}</figure>') if f else ""
+    indice = []
+
+    def con_ancora(m):
+        ancora = M.slug(m.group(1))
+        indice.append((ancora, m.group(1)))
+        return f'<h2 id="{ancora}">{m.group(1)}</h2>'
+
+    corpo = re.sub(r"<h2>(.*?)</h2>", con_ancora, a["corpo"])
+    sommario = "".join(f'<li><a href="#{x}">{t}</a></li>' for x, t in indice)
+    sintesi = "".join(f"<li>{x}</li>" for x in a["sintesi"])
+    norme = "".join(f'<li><span class="norma">{n}</span></li>' for n in a["norme"])
+    # fonti: «indirizzo» oppure «etichetta | indirizzo»; senza etichetta si mostra il nome del sito
+    fonti = "".join(
+        f'<li><a href="{esc(url)}" target="_blank" rel="noopener">{esc(etichetta or sito_di(url))}</a></li>'
+        for etichetta, url in ((v.rpartition(" | ")[0].strip(), v.rpartition(" | ")[2].strip()) for v in a["fonti"]))
+    aggiornato = (f'<span>Aggiornato il {data_it(a["aggiornato"])}</span>' if a["aggiornato"] != a["data"] else "")
+    meta = (f'<p class="guida-meta"><span>Pubblicato il {data_it(a["data"])}</span>{aggiornato}'
+            f'<span>Lettura: {a["minuti"]} minuti</span><span>A cura di SozziSound</span></p>')
+    # In fondo all'articolo: servizi, lavori e guide collegati come righe di collegamenti tra filetti,
+    # poi due o tre altri articoli già pubblicati (miniatura, titolo, data). Niente riquadri.
+    gruppi = [
+        ("Servizi", [s for s in (servizio(c, a["url"]) for c in a["servizi"]) if s], "nome"),
+        ("Lavori", [x for x in (lavoro(c, a["url"]) for c in a["lavori"]) if x], "titolo"),
+        ("Guide", [g for g in (guida(c, a["url"]) for c in a["guide"]) if g], "titolo"),
+    ]
+    collegati = "".join(
+        f'<p><span>{nome}</span><span>' + " · ".join(f'<a href="{p.a(x["url"])}">{x[campo]}</a>' for x in voci) + "</span></p>"
+        for nome, voci, campo in gruppi if voci)
+    altri = "".join(riga_articolo(p, b) for b in [b for b in CB.ARTICOLI if b is not a][:3])
+    indice_telefono = (f'<details class="indice-telefono"><summary>In questo articolo</summary><ol>{sommario}</ol></details>'
+                       if sommario else "")
+
+    p.corpo = f"""{M.testata(p, "", a.get("h1") or a["titolo"], a["sommario"], extra=meta)}
+<section class="corpo corpo-articolo">
+<div class="container">
+<div class="testa-articolo">
+{immagine}
+{f'<nav class="indice-guida" aria-label="Indice dell&#39;articolo"><p>In questo articolo</p><ol>{sommario}</ol></nav>' if sommario else ""}
+</div>
+{indice_telefono}
+<article class="prosa prosa-articolo">
+{f'<div class="sintesi"><p class="etichetta">In sintesi</p><ul>{sintesi}</ul></div>' if sintesi else ""}
+{figura_della_pagina(p)}
+{corpo}
+{f'<div class="riferimenti"><h2>Riferimenti normativi</h2><ul>{norme}</ul></div>' if norme else ""}
+{f'<div class="riferimenti fonti"><h2>Fonti</h2><ul>{fonti}</ul></div>' if fonti else ""}
+{f'<div class="collegati">{collegati}</div>' if collegati else ""}
+<p class="nota-guida">Contenuto informativo: non sostituisce una valutazione del caso specifico. Le norme vanno sempre lette nel testo vigente e insieme ai regolamenti del Comune interessato.</p>
+<p class="segui-guida"><a href="{S.SOCIAL["linkedin"]}" target="_blank" rel="noopener">Segui SozziSound su LinkedIn</a> per i prossimi articoli.</p>
+</article>
+</div>
+</section>
+{fascia("Altri articoli", f'<ul class="righe">{altri}</ul>', sotto=f'<a class="text-link" href="{p.a("blog/")}">Tutti gli articoli</a>', pale=True) if altri else ""}
+{M.cta_band(p, "", a["titolo"])}"""
+    p.schema = [{
+        "@type": "BlogPosting", "@id": p.canonico + "#articolo", "headline": q(a["titolo"]),
+        "description": q(a["descrizione"]), "datePublished": a["data"], "dateModified": a["aggiornato"],
+        "inLanguage": "it-IT", "author": STUDIO, "publisher": STUDIO,
+        "mainEntityOfPage": p.canonico, "image": M._immagine_og(p),
+    }]
+    return aggiungi(p)
+
+
+def pagina_indice_blog():
+    p = Pagina(
+        url="blog/",
+        title="Blog di acustica: novità, norme e casi pratici | SozziSound",
+        descrizione="Il blog di SozziSound: novità sulle norme del rumore, scadenze, sentenze e domande "
+                    "pratiche su eventi, edifici, locali e liti tra vicini.",
+        sezione="blog", briciole=[("Blog", "blog/")],
+        og_occhiello="Blog", og_titolo="Novità e domande pratiche <em>sul rumore.</em>",
+    )
+    if CB.ARTICOLI:
+        voci = "".join(
+            f'<li><a href="{p.a(a["url"])}"><span class="articolo-data">{data_it(a["data"])}</span>'
+            f'<span class="articolo-testo"><strong>{a["titolo"]}</strong><span>{prima_frase(a["sommario"], 170)}</span></span>'
+            f'{img_articolo(p, a, "miniatura", "(max-width: 800px) 96px, 220px")}</a></li>'
+            for a in CB.ARTICOLI)
+        elenco = f'<ul class="elenco-articoli">{voci}</ul>'
+    else:
+        elenco = '<p class="testo">Il primo articolo è in preparazione.</p>'
+    p.corpo = f"""{M.testata(p, "", "Novità e domande pratiche<br><em>sul rumore.</em>",
+        "Articoli su quello che cambia nelle norme e su quello che ci chiedono più spesso: eventi, case nuove, locali, liti tra vicini. Per le regole di base ci sono le <a href='" + p.a("guide/") + "'>guide</a>.")}
+<section class="corpo">
+<div class="container">
+{elenco}
+<p class="nota-guida">Gli articoli hanno scopo informativo e non sostituiscono la valutazione del caso specifico. <a class="text-link" href="{S.SOCIAL["linkedin"]}" target="_blank" rel="noopener">Segui SozziSound su LinkedIn</a> per i prossimi.</p>
+</div>
+</section>
+{M.cta_band(p)}"""
+    p.schema = [{"@type": "Blog", "name": "Blog di SozziSound", "url": p.canonico, "inLanguage": "it-IT",
+                 "publisher": STUDIO, "blogPost": [
+                     {"@type": "BlogPosting", "headline": q(a["titolo"]), "url": S.DOMINIO + "/" + a["url"],
+                      "datePublished": a["data"]} for a in CB.ARTICOLI]}]
     return aggiungi(p)
 
 
@@ -809,7 +1231,7 @@ def pagina_comune(c):
     # fino a quattro comuni della stessa provincia, poi i più vicini: nessun comune resta senza collegamenti
     stessa = [x for x in altri if x["prov"] == c["prov"]][:4]
     vicini = sorted(stessa + [x for x in altri if x not in stessa][:6 - len(stessa)], key=lontananza)
-    scheda = cartiglio("Scheda territorio", f"{CC.COMUNI.index(c) + 1:02d} / {len(CC.COMUNI)}", [
+    scheda = cartiglio("Scheda territorio", [
         ("Comune", c["nome"]),
         ("Provincia", f'<a href="{p.a(prov["url"])}">{CC.NOME_PROVINCIA[c["prov"]]}</a>'),
         ("Distanza", "Sede dello studio" if sede else f"circa {km(c)} km dalla sede, in linea d'aria"),
@@ -884,7 +1306,7 @@ def pagina_provincia(x):
 <p>Il preventivo è gratuito. Per prepararlo bastano l'indirizzo, due righe sull'attività o sull'immobile e, se c'è, la richiesta dell'ente.</p>
 </article>
 <aside>
-{cartiglio("Scheda territorio", x["nome_mappa"], righe)}
+{cartiglio(f"Scheda territorio · {x['nome_mappa']}", righe)}
 {M.scheda_cta(p, f"Un caso {x['dove']}?", "Raccontacelo in breve e ti diciamo che cosa serve.", "", f"Intervento {x['dove']}")}
 </aside>
 </div>
@@ -1238,6 +1660,13 @@ def risposte_rapide():
         pagine.append({"t": s["nome"], "u": s["url"], "k": parole_chiave(s["nome"], s["chiavi"])})
     for g in CG.GUIDE:
         pagine.append({"t": "Guida: " + q(g["titolo"]), "u": g["url"], "k": parole_chiave(g["chiavi"])})
+    for x in CL.LAVORI:
+        pagine.append({"t": "Lavoro: " + q(x["titolo"]), "u": x["url"],
+                       "k": parole_chiave(x["titolo"], x["settore"], x["servizio"], x["descrizione"])})
+    for r in CL.RACCOLTE:
+        pagine.append({"t": "Lavori: " + q(r["titolo"]), "u": r["url"], "k": parole_chiave(r["titolo"], r["testo"])})
+    for a in CB.ARTICOLI:
+        pagine.append({"t": "Blog: " + q(a["titolo"]), "u": a["url"], "k": parole_chiave(a["titolo"], a["descrizione"])})
     for x in CP.PERCHI:
         pagine.append({"t": "Per " + x["nome"][0].lower() + x["nome"][1:], "u": x["url"],
                        "k": parole_chiave(x["nome"], x["chiavi"])})
@@ -1336,6 +1765,12 @@ def main():
     pagina_indice_guide()
     for g in CG.GUIDE:
         pagina_guida(g)
+    pagina_indice_lavori()
+    for x in CL.LAVORI:
+        pagina_lavoro(x)
+    pagina_indice_blog()
+    for a in CB.ARTICOLI:
+        pagina_articolo(a)
     pagina_indice_citta()
     for x in CC.PROVINCE:
         pagina_provincia(x)

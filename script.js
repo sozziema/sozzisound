@@ -58,7 +58,7 @@
     inAttesa = false;
     var y = window.scrollY || window.pageYOffset;
     if (intestazione) intestazione.classList.toggle('is-scrolled', y > 8);
-    document.body.classList.toggle('pagina-scorsa', y > 600);
+    document.body.classList.toggle('pagina-scorsa', y > 40);   // dopo il primo scroll la pillola resta solo icona
     if (barra && articolo) {
       var r = articolo.getBoundingClientRect();
       var totale = r.height - window.innerHeight * 0.6;

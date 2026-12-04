@@ -104,6 +104,7 @@ class Pagina:
     assoluta: bool = False      # percorsi dalla radice (pagina 404)
     aggiornato: str = S.AGGIORNATO
     studio_completo: bool = False
+    immagine_og: tuple = ()     # (file, larghezza, altezza): foto della pagina, se manca l'anteprima social
 
     @property
     def file(self):
@@ -258,7 +259,7 @@ def testata(p, occhiello, h1, sommario, azioni="", extra="", seme=None):
     return f"""<section class="testata">
 <div class="container">
 {briciole_html(p)}
-<p class="eyebrow">{occhiello}</p>
+{f'<p class="eyebrow">{occhiello}</p>' if occhiello else ""}
 <h1>{h1}</h1>
 <p class="sommario">{sommario}</p>
 {f'<div class="testata-azioni">{azioni}</div>' if azioni else ''}{extra}
@@ -285,12 +286,17 @@ def domande_schema(lista):
 
 
 def schede_link(p, voci, due=False):
-    """voci: [{"piccolo", "titolo", "testo", "url", "etichetta"}]"""
+    """Schede di collegamento: solo il titolo (che è il collegamento) e, se c'è, una riga breve.
+
+    voci: [{"titolo", "url", "testo" (facoltativo)}]. Niente etichette sopra il titolo né
+    scritte del tipo «Vai al servizio»: la freccia accanto al titolo basta a dire che si apre."""
     pezzi = []
     for v in voci:
-        pezzi.append(f"""<article class="scheda-link"><small>{v.get("piccolo", "")}</small>
-<h3>{v["titolo"]}</h3><p>{v.get("testo", "")}</p>
-<a href="{p.a(v["url"])}">{v.get("etichetta", "Apri")} <span aria-hidden="true">→</span></a></article>""")
+        testo = f'<p>{v["testo"]}</p>' if v.get("testo") else ""
+        pezzi.append(f'<article class="scheda-link"><h3><a href="{p.a(v["url"])}">{v["titolo"]}'
+                     f' <span aria-hidden="true">→</span></a></h3>{testo}</article>')
+    # una o due schede sole: due colonne, così una scheda non resta stretta in un terzo di riga
+    due = due or len(voci) <= 2
     return f'<div class="schede{" due" if due else ""}">' + "".join(pezzi) + "</div>"
 
 
@@ -445,7 +451,8 @@ def nodi_persone():
 
 # ---------------------------------------------------------------- impaginazione
 
-MENU = [("servizi", "Servizi", "servizi/"), ("per", "Per chi", "per/"), ("guide", "Guide", "guide/"),
+MENU = [("servizi", "Servizi", "servizi/"), ("per", "Per chi", "per/"), ("lavori", "Lavori", "lavori/"),
+        ("guide", "Guide", "guide/"), ("blog", "Blog", "blog/"),
         ("chi-siamo", "Chi siamo", "chi-siamo.html"), ("contatti", "Contatti", "contatti.html")]
 
 
@@ -463,11 +470,20 @@ gtag('config', '{S.ADS}');
 </script>"""
 
 
-def _immagine_og(p):
+def _og(p):
+    """Immagine per i social: l'anteprima della pagina, altrimenti la sua foto, altrimenti quella della home.
+    Restituisce (indirizzo, larghezza, altezza)."""
     nome = f"assets/og/{p.chiave_og}.png"
-    if not (RADICE / nome).exists():
-        nome = "assets/og/home.png"
-    return S.DOMINIO + "/" + nome
+    if (RADICE / nome).exists():
+        return S.DOMINIO + "/" + nome, 1200, 627
+    if p.immagine_og:
+        file, w, h = p.immagine_og
+        return S.DOMINIO + "/" + file, w, h
+    return S.DOMINIO + "/assets/og/home.png", 1200, 627
+
+
+def _immagine_og(p):
+    return _og(p)[0]
 
 
 def _testa(p):
@@ -490,9 +506,9 @@ def _testa(p):
 <meta property="og:title" content="{titolo}">
 <meta property="og:description" content="{descr}">
 <meta property="og:url" content="{p.canonico}">
-<meta property="og:image" content="{_immagine_og(p)}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="627">
+<meta property="og:image" content="{_og(p)[0]}">
+<meta property="og:image:width" content="{_og(p)[1]}">
+<meta property="og:image:height" content="{_og(p)[2]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{titolo}">
 <meta name="twitter:description" content="{descr}">
@@ -510,7 +526,7 @@ def _intestazione(p):
     for chiave, nome, url in MENU:
         corrente = ' aria-current="page"' if chiave == p.sezione else ""
         voci.append(f'<a href="{p.a(url)}"{corrente}>{nome}</a>')
-    barra = '<div class="lettura" aria-hidden="true"><i></i></div>' if p.lettura else ""
+    barra = '<div class="lettura" aria-hidden="true"><i></i></div>'  # su tutte le pagine
     consulenza = "#contatti" if p.url == "" else p.a(contatti_url())
     return f"""<a class="skip-link" href="#contenuto">Vai al contenuto</a>
 <header class="site-header">
@@ -545,7 +561,9 @@ def _pie(p):
 <nav aria-label="Per chi lavoriamo"><p class="footer-titolo">Per chi</p><ul>{perchi}</ul></nav>
 <nav aria-label="Lo studio"><p class="footer-titolo">Studio</p><ul>
 <li><a href="{p.a('chi-siamo.html')}">Chi siamo</a></li>
+<li><a href="{p.a('lavori/')}">Lavori</a></li>
 <li><a href="{p.a('guide/')}">Guide</a></li>
+<li><a href="{p.a('blog/')}">Blog</a></li>
 <li><a href="{p.a('quale-pratica-acustica.html')}">Che pratica mi serve?</a></li>
 <li><a href="{p.a('faq.html')}">Domande frequenti</a></li>
 <li><a href="{p.a('citta/')}">Dove operiamo</a></li>
@@ -602,7 +620,7 @@ def _servizi_fissi(p):
 def impagina(p):
     attributi = f' data-radice="{p.radice}" data-dati="{versione("assets/dati.js")}"'
     corpo = tipo(f"""{_intestazione(p)}
-<main id="contenuto"{' data-lettura' if p.lettura else ''}>
+<main id="contenuto" data-lettura>
 {p.corpo}
 </main>
 {_pie(p)}

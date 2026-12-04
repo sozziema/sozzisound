@@ -270,6 +270,42 @@
   "seme": "guide/rumore-impianti-eolici-fotovoltaici.html"
  },
  {
+  "chiave": "lavori",
+  "occhiello": "Lavori",
+  "titolo": "Tre lavori raccontati <em>e gli altri incarichi.</em>",
+  "seme": "lavori/"
+ },
+ {
+  "chiave": "lavori--soil-washing-porto-villanova-ostuni",
+  "occhiello": "Lavoro · 2025",
+  "titolo": "Impianto di <em>soil washing</em> al porto di Villanova",
+  "seme": "lavori/soil-washing-porto-villanova-ostuni.html"
+ },
+ {
+  "chiave": "lavori--polo-sportivo-autorizzazione-unica-zes",
+  "occhiello": "Lavoro · 2026",
+  "titolo": "Ampliamento di un polo sportivo <em>in Zona Economica Speciale</em>",
+  "seme": "lavori/polo-sportivo-autorizzazione-unica-zes.html"
+ },
+ {
+  "chiave": "lavori--barriera-acustica-cabina-elettrica",
+  "occhiello": "Lavoro · 2012",
+  "titolo": "Barriera acustica per gli <em>estrattori di una cabina elettrica</em>",
+  "seme": "lavori/barriera-acustica-cabina-elettrica.html"
+ },
+ {
+  "chiave": "blog",
+  "occhiello": "Blog",
+  "titolo": "Novità e domande pratiche <em>sul rumore.</em>",
+  "seme": "blog/"
+ },
+ {
+  "chiave": "blog--autorizzazione-deroga-rumore-eventi-feste",
+  "occhiello": "Blog",
+  "titolo": "Feste, concerti e mercatini: quando serve la deroga per il rumore",
+  "seme": "blog/autorizzazione-deroga-rumore-eventi-feste.html"
+ },
+ {
   "chiave": "citta",
   "occhiello": "Dove operiamo",
   "titolo": "Lavoriamo da Ostuni <em>in tutta la Puglia.</em>",

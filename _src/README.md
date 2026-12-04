@@ -23,6 +23,8 @@ il trattino basso.
 | Pagine «Per chi» | `contenuti/perchi.py` |
 | Guide | `contenuti/guide_a.py`, `contenuti/guide_b.py` |
 | Province e comuni | `contenuti/citta.py` |
+| Lavori (tre lavori grandi e riquadri degli incarichi ricorrenti) | `contenuti/lavori.py` |
+| Articoli del blog | `blog/*.md`, immagini in `../assets/blog/` |
 | Percorso guidato «Che pratica mi serve?» (domande ed esiti) | `contenuti/percorso.py` |
 | Domande frequenti e risposte rapide | `contenuti/faq.py` |
 | Home, chi siamo, contatti, privacy, cookie, 404 | `build.py` |
@@ -59,6 +61,7 @@ Chrome), poi di nuovo `python _src/build.py`.
 **Aggiungere o sostituire una foto delle misure.** Salvarla in `assets/foto/` senza dati EXIF,
 descriverla in `contenuti/foto.py`, poi `python _src/foto_ridotte.py` (serve Pillow): crea le
 versioni da 480 e 800 px che i telefoni scaricano al posto dell'originale. `build.py` le trova da solo.
+Lo stesso script crea le versioni ridotte delle immagini del blog in `assets/blog/`.
 
 **Caratteri.** DM Sans e Playfair Display sono ospitati in `assets/fonts/` (licenza SIL Open Font
 License, testo nei file `OFL-*.txt`) e dichiarati all'inizio di `style.css`: il sito non li

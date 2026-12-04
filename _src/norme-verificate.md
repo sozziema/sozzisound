@@ -110,3 +110,14 @@ Fonte: portale del Consiglio regionale (scheda "Legge vigente") ed Edizioni Euro
 
 ## Giurisprudenza
 - TAR Toscana, sentenza n. 298 del 22 marzo 2023: annullato un permesso di costruire per due campi da padel vicini ad abitazioni, su ricorso dei confinanti. Citare solo come esempio di rischio, senza dettagli sui motivi.
+- Cass. civ., Sez. II, ord. n. 21479 del 31 luglio 2024 (massima su Brocardi, letta il 4 dicembre 2026): i parametri dell'art. 4 del DPCM 14/11/1997 proteggono la salute pubblica; nei rapporti tra privati vale l'art. 844 c.c., e il giudizio di tollerabilità è rimesso al giudice, relativo alla situazione dei luoghi.
+- Criterio comparativo: nella giurisprudenza civile sono di regola considerate intollerabili le immissioni che superano di 3 dB il rumore di fondo del luogo (orientamento ricorrente nelle sentenze di merito e di Cassazione). Sul sito si cita come prassi dei tribunali, senza numeri di sentenza.
+
+## DL 19 settembre 2023, n. 124 (ZES unica), conv. L. 162/2023
+Fonte: testo su Normattiva e copia della Regione Abruzzo, letti il 4 dicembre 2026.
+
+- art. 9 c. 2: dal 1° gennaio 2024 è istituita la ZES unica per il Mezzogiorno: Abruzzo, Basilicata, Calabria, Campania, Molise, Puglia, Sicilia, Sardegna.
+- art. 10 c. 3 lett. g): la Struttura di missione ZES è amministrazione procedente per l'autorizzazione unica dell'art. 15.
+- art. 13: sportello unico digitale (S.U.D.) ZES.
+- art. 15: autorizzazione unica, con conferenza di servizi semplificata convocata dalla Struttura di missione.
+- L. 18 novembre 2025, n. 171, art. 1 c. 1: dal 20/11/2025 la ZES unica comprende anche Marche e Umbria.
