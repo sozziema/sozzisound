@@ -984,18 +984,18 @@ def pagina_indice_lavori():
     p = Pagina(
         url="lavori/",
         title="Lavori: progetti e incarichi di acustica | SozziSound",
-        descrizione="Lavori di SozziSound: impatto acustico di un impianto portuale e di un polo sportivo in ZES, "
-                    "una barriera acustica, e gli incarichi ricorrenti.",
+        descrizione="Lavori di SozziSound: l'impatto acustico di un impianto di soil washing in un porto, "
+                    "una barriera acustica per una cabina elettrica e gli altri incarichi.",
         sezione="lavori", briciole=[("Lavori", "lavori/")],
-        og_occhiello="Lavori", og_titolo="Tre lavori raccontati <em>e gli altri incarichi.</em>",
+        og_occhiello="Lavori", og_titolo="Due lavori raccontati <em>e gli altri incarichi.</em>",
     )
-    primo, *altri = CL.LAVORI
-    progetti = (progetto_html(p, primo, grande=True, larghezze="(max-width: 800px) calc(100vw - 38px), 720px")
-                + '<div class="progetti-coppia">' + "".join(progetto_html(p, x) for x in altri) + "</div>")
+    # pochi lavori: tutti in grande, uno sotto l'altro
+    progetti = "".join(progetto_html(p, x, grande=True, larghezze="(max-width: 800px) calc(100vw - 38px), 720px")
+                       for x in CL.LAVORI)
     incarichi = "".join(incarico_html(p, r) for r in CL.RACCOLTE)
     salti = "".join(f'<a href="#{r["id"]}">{r["titolo"]}</a>' for r in CL.RACCOLTE)
     p.corpo = f"""{M.testata(p, "", "Lavori",
-        "Tre lavori raccontati con le cifre delle relazioni, e gli altri incarichi raggruppati per tipo.",
+        "Due lavori raccontati con le cifre delle relazioni, e gli altri incarichi raggruppati per tipo.",
         extra=f'<p class="city-links">{salti}</p>')}
 <section class="corpo corpo-lavori">
 <div class="container progetti">
