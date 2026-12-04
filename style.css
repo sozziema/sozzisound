@@ -1363,3 +1363,10 @@ button, .button, .nav-cta, .r-chip, .city-links a, .rapidi-domande, .rapidi-wa, 
 
 /* Crediti della foto dell'articolo: il nome dell'autore è un link alla pagina della foto */
 .foto-articolo figcaption a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Disegni tecnici (lavori): mai tagliati, su fondo bianco */
+.progetto-visivo.disegno { background: #fff; border: 1px solid var(--line); }
+.progetto-visivo.disegno .progetto-img { object-fit: contain; padding: 4%; }
+.lavoro-foto.disegno img { background: #fff; border: 1px solid var(--line); max-height: 620px; width: 100%; object-fit: contain; }
+.prosa .foto-disegno { max-width: 100%; }
+.prosa .foto-disegno img { background: #fff; border: 1px solid var(--line); }

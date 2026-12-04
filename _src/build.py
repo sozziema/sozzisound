@@ -897,7 +897,8 @@ def tavola_html(x, classe="progetto-visivo progetto-tavola"):
 def visivo_lavoro(p, x, larghezze):
     """La foto del lavoro; se non c'è, la tavola. Nessuna immagine inventata."""
     if x["foto"]:
-        return f'<div class="progetto-visivo">{foto_html(p, x["foto"], "progetto-img", larghezze)}</div>'
+        disegno = " disegno" if CFO.FOTO[x["foto"]].get("disegno") else ""
+        return f'<div class="progetto-visivo{disegno}">{foto_html(p, x["foto"], "progetto-img", larghezze)}</div>'
     return tavola_html(x)
 
 
@@ -948,9 +949,10 @@ def pagina_lavoro(x):
     ])
     # con la tavola (niente foto) la sua cifra è già in grande: sotto restano solo le altre
     cifre = x["cifre"] if f else [c for c in x["cifre"] if c != cifra_tavola(x)]
-    foto = (f'<figure class="lavoro-foto">{foto_html(p, x["foto"], "", "(max-width: 1200px) 100vw, 1160px", prima=True)}'
+    foto = (f'<figure class="lavoro-foto{" disegno" if f.get("disegno") else ""}">{foto_html(p, x["foto"], "", "(max-width: 1200px) 100vw, 1160px", prima=True)}'
             f'<figcaption>{f["didascalia"]}</figcaption></figure>') if f else tavola_html(x, "lavoro-tavola")
 
+    altre_figure = "".join(figura(p, k, "foto foto-disegno") for k in x.get("figure", []))
     p.corpo = f"""{M.testata(p, "", x["h1"], x["sommario"])}
 <section class="corpo corpo-lavoro">
 <div class="container">
@@ -960,6 +962,7 @@ def pagina_lavoro(x):
 <article class="prosa">
 {cifre_html(cifre)}
 {x["corpo"]}
+{altre_figure}
 </article>
 </div>
 <nav class="lavori-nav" aria-label="Altri lavori">
