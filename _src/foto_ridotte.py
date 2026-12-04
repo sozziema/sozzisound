@@ -44,3 +44,17 @@ for x in S.PROFESSIONISTI:
         dest = originale.with_name(f"{originale.stem}-192{originale.suffix}")
         ridotta.save(dest, "JPEG", quality=82, optimize=True, progressive=True)
         print(f"{dest.relative_to(RADICE).as_posix()}  {ridotta.width}x{ridotta.height}  {dest.stat().st_size // 1024} KB")
+
+# Immagini degli articoli del blog (assets/blog/): stesse larghezze ridotte
+for originale in sorted((RADICE / "assets" / "blog").glob("*.jpg")):
+    if originale.stem.endswith(tuple(f"-{w}" for w in LARGHEZZE)):
+        continue
+    with Image.open(originale) as im:
+        im = im.convert("RGB")
+        for w in LARGHEZZE:
+            if w >= im.width:
+                continue
+            h = round(im.height * w / im.width)
+            dest = originale.with_name(f"{originale.stem}-{w}{originale.suffix}")
+            im.resize((w, h), Image.LANCZOS).save(dest, "JPEG", quality=80, optimize=True, progressive=True)
+            print(f"{dest.relative_to(RADICE).as_posix()}  {w}x{h}  {dest.stat().st_size // 1024} KB")

@@ -272,38 +272,26 @@
  {
   "chiave": "lavori",
   "occhiello": "Lavori",
-  "titolo": "Alcuni lavori, <em>dal problema alla relazione.</em>",
+  "titolo": "Tre lavori raccontati <em>e gli altri incarichi.</em>",
   "seme": "lavori/"
  },
  {
-  "chiave": "lavori--autoclave-condominiale-rumore-notturno",
-  "occhiello": "Lavoro · Perizia fonometrica",
-  "titolo": "Il ronzio <em>dell’autoclave condominiale</em> nelle camere da letto",
-  "seme": "lavori/autoclave-condominiale-rumore-notturno.html"
+  "chiave": "lavori--soil-washing-porto-villanova-ostuni",
+  "occhiello": "Lavoro · 2025",
+  "titolo": "Impianto di <em>soil washing</em> al porto di Villanova",
+  "seme": "lavori/soil-washing-porto-villanova-ostuni.html"
  },
  {
-  "chiave": "lavori--musica-dal-vivo-davanti-al-ristorante",
-  "occhiello": "Lavoro · Valutazione previsionale di impatto acustico",
-  "titolo": "Una serata di <em>musica dal vivo</em> davanti a un ristorante del centro storico",
-  "seme": "lavori/musica-dal-vivo-davanti-al-ristorante.html"
+  "chiave": "lavori--polo-sportivo-autorizzazione-unica-zes",
+  "occhiello": "Lavoro · 2026",
+  "titolo": "Ampliamento di un polo sportivo <em>in Zona Economica Speciale</em>",
+  "seme": "lavori/polo-sportivo-autorizzazione-unica-zes.html"
  },
  {
-  "chiave": "lavori--concerto-all-aperto-centro-storico",
-  "occhiello": "Lavoro · Valutazione previsionale di impatto acustico",
-  "titolo": "Un concerto all’aperto <em>misurato con l’impianto acceso</em>",
-  "seme": "lavori/concerto-all-aperto-centro-storico.html"
- },
- {
-  "chiave": "lavori--parete-divisoria-controparete-o-parete-doppia",
-  "occhiello": "Lavoro · Progettazione acustica",
-  "titolo": "Voci e televisione attraverso una parete: <em>controparete o parete nuova?</em>",
-  "seme": "lavori/parete-divisoria-controparete-o-parete-doppia.html"
- },
- {
-  "chiave": "lavori--centro-sportivo-eventi-area-agricola",
-  "occhiello": "Lavoro · Valutazione previsionale di impatto acustico",
-  "titolo": "L’ampliamento di un <em>centro sportivo con eventi</em> in area agricola",
-  "seme": "lavori/centro-sportivo-eventi-area-agricola.html"
+  "chiave": "lavori--barriera-acustica-cabina-elettrica",
+  "occhiello": "Lavoro · 2012",
+  "titolo": "Barriera acustica per gli <em>estrattori di una cabina elettrica</em>",
+  "seme": "lavori/barriera-acustica-cabina-elettrica.html"
  },
  {
   "chiave": "blog",

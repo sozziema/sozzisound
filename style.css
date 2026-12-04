@@ -607,13 +607,13 @@ em { font-style: italic; color: var(--blue); }
 .modulo.inviato > *:not(.modulo-esito) { display: none; }
 
 /* ---------- 7. Pagine interne ---------- */
-.testata { position: relative; overflow: hidden; padding: 38px 0 72px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.testata { position: relative; overflow: hidden; padding: 30px 0 56px; background: var(--paper); border-bottom: 1px solid var(--line); }
 .testata h1 { max-width: 900px; margin-bottom: 22px; color: var(--navy); font-size: clamp(2.5rem, 4.7vw, 4.25rem); line-height: 1.07; }
 .testata .sommario { max-width: 680px; margin-bottom: 0; color: var(--text); font-size: 1.12rem; }
 .testata-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 32px; }
 .testata .container { position: relative; z-index: 1; }
 
-.briciole { margin: 0 0 46px; color: var(--muted); font-size: .8rem; font-weight: 600; }
+.briciole { margin: 0 0 34px; color: var(--muted); font-size: .8rem; font-weight: 600; }
 .briciole ol { display: flex; flex-wrap: wrap; gap: 4px 0; list-style: none; margin: 0; padding: 0; }
 .briciole li + li::before { content: "/"; margin: 0 10px; color: #9fb8d6; }
 @media (hover: hover) and (pointer: fine) {
@@ -628,7 +628,7 @@ em { font-style: italic; color: var(--blue); }
 .spettro text { font: 600 8px var(--sans); fill: var(--muted); letter-spacing: .04em; }
 @keyframes sali { from { transform: scaleY(0); } }
 
-.corpo { padding: 84px 0 96px; }
+.corpo { padding: 72px 0 88px; }
 .colonne { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 76px; align-items: start; }
 .colonne > aside { position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: 22px; }
 
@@ -695,7 +695,7 @@ em { font-style: italic; color: var(--blue); }
   .indice-guida a:hover { color: var(--blue); }
 }
 
-.fascia { padding: 84px 0; }
+.fascia { padding: 72px 0; }
 .fascia-pale { background: var(--pale); }
 .fascia-titolo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 40px; margin-bottom: 34px; }
 .fascia-titolo h2 { margin: 0; font-size: clamp(2rem, 3.4vw, 2.9rem); line-height: 1.1; letter-spacing: -.035em; }
@@ -705,12 +705,10 @@ em { font-style: italic; color: var(--blue); }
 .schede { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .schede.due { grid-template-columns: repeat(2, 1fr); }
 
+/* Una scheda: il titolo è il collegamento (con la freccia) e copre tutta la scheda; sotto, al più una riga */
 .scheda-link {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 190px;
-  padding: 24px 26px 26px;
+  padding: 22px 26px 24px;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   background: #ffffff8c;
@@ -720,16 +718,14 @@ em { font-style: italic; color: var(--blue); }
 .scheda-link:focus-within { background: #fff; }
 @media (hover: hover) and (pointer: fine) {
   .scheda-link:hover { background: #fff; }
+  .scheda-link:hover h3 a { color: var(--blue); }
+  .scheda-link:hover h3 span { transform: translateX(4px); }
 }
-.scheda-link small { color: var(--blue); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
-.scheda-link h3 { margin: 22px 0 8px; font-family: var(--serif); font-size: 1.36rem; line-height: 1.18; letter-spacing: -.02em; }
-.scheda-link p { margin: 0 0 18px; color: var(--muted); font-size: .9rem; }
-.scheda-link a { margin-top: auto; color: var(--blue); font-size: .84rem; font-weight: 700; }
-.scheda-link a::after { content: ""; position: absolute; inset: 0; }
-.scheda-link a span { display: inline-block; margin-left: 4px; transition: transform .2s; }
-@media (hover: hover) and (pointer: fine) {
-  .scheda-link:hover a span { transform: translateX(4px); }
-}
+.scheda-link h3 { margin: 0; font-family: var(--serif); font-size: 1.3rem; line-height: 1.22; letter-spacing: -.02em; }
+.scheda-link h3 a { transition: color .2s; }
+.scheda-link h3 a::after { content: ""; position: absolute; inset: 0; }
+.scheda-link h3 span { display: inline-block; color: var(--blue); font-family: var(--sans); font-size: 1rem; transition: transform .2s; }
+.scheda-link p { margin: 8px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
 
 /* Indice con puntini guida, come il sommario di una relazione */
 .gruppo-indice { margin-bottom: 56px; }
@@ -780,23 +776,198 @@ em { font-style: italic; color: var(--blue); }
 .segui-guida { margin: 26px 0 0; font-size: .95rem; }
 
 /* Cifre chiave di un lavoro: tre valori grandi su una riga, con filetti come il cartiglio */
-.cifre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 44px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.cifre { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);   /* due o tre cifre, sempre a tutta riga */ margin: 0 0 44px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
 .cifre > div { padding: 20px 20px 22px 0; }
 .cifre > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
 .cifre dt { color: var(--ink); font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; line-height: 1.1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cifre dd { margin: 8px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.45; }
 @media (max-width: 640px) {
-  .cifre { grid-template-columns: 1fr; }
+  .cifre { grid-auto-flow: row; grid-template-columns: 1fr; }
   .cifre > div, .cifre > div + div { padding: 16px 0; border-left: 0; }
   .cifre > div + div { border-top: 1px solid var(--line); }
 }
 
-/* Blog: la data al posto del numero */
-.indice-blog a { grid-template-columns: 132px minmax(0, auto) minmax(30px, 1fr) auto; }
+/* ---------- Lavori: catalogo, pagina del lavoro, blocco in home ---------- */
+/* Un lavoro: immagine, titolo, riga di metadati (anno / luogo / settore / servizio), una frase. */
+.progetti { display: grid; gap: 72px; }
+.progetto { position: relative; }
+.progetto-visivo { position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: var(--pale); }
+.progetto-img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+.progetto h3 { margin: 20px 0 10px; font-family: var(--serif); font-size: 1.55rem; font-weight: 600; line-height: 1.18; letter-spacing: -.025em; }
+.progetto h3 a { transition: color .2s; }
+.progetto h3 a::after { content: ""; position: absolute; inset: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .progetto:hover h3 a { color: var(--blue); }
+  .progetto:hover .progetto-img { transform: scale(1.02); }
+}
+.progetto-meta { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.55; }
+.progetto-meta span { display: block; }
+.progetto-meta span:first-child { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.progetto-sommario { max-width: 34em; margin: 12px 0 0; color: var(--text); font-size: .98rem; line-height: 1.6; }
+
+/* Senza foto: una tavola su fondo chiaro, con filetto superiore come il cartiglio: la cifra chiave
+   in alto a sinistra, la spiegazione sotto, in basso un piccolo schema fatto con i dati del lavoro */
+.progetto-tavola, .lavoro-tavola {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px 26px;
+  border: 1px solid var(--line); border-top: 1px solid var(--ink); background: #fff; color: var(--ink);
+}
+.tavola-valore { color: var(--ink); font-family: var(--serif); font-size: clamp(2.2rem, 3.6vw, 3rem); font-weight: 600; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.tavola-nota { max-width: 24em; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+.tavola-schema { display: block; width: 100%; height: auto; margin-top: auto; overflow: visible; }
+.schema-distanze { max-width: 420px; }
+.schema-barriera { max-width: 230px; }
+.tavola-schema text { fill: var(--muted); font: 600 11px var(--sans); }
+.tavola-schema .s-linea { stroke: var(--muted); stroke-width: 1; fill: none; }
+.tavola-schema .s-linea text { stroke: none; }
+.tavola-schema .s-pieno { fill: var(--ink); }
+.tavola-schema .s-blu { fill: var(--blue); }
+.tavola-schema .s-fascia { fill: var(--pale); }
+.tavola-schema .s-staffa { stroke: var(--ink); stroke-width: 1.5; }
+.tavola-schema .s-pannello { fill: var(--blue); opacity: .55; }
+.tavola-schema .s-onde { stroke: var(--blue); stroke-width: 1.2; fill: none; opacity: .4; }
+/* Nella pagina del lavoro la tavola prende il posto della foto */
+.lavoro-tavola { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto auto; align-content: end; align-items: end; gap: 10px 48px; margin: 0 0 56px; padding: 32px 36px; }
+.lavoro-tavola .tavola-valore { font-size: clamp(2.6rem, 5vw, 4.2rem); }
+.lavoro-tavola .tavola-nota { grid-column: 1; }
+.lavoro-tavola .tavola-schema { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+.lavoro-tavola .tavola-valore { align-self: end; }
+.lavoro-tavola .tavola-nota { align-self: start; }
+.lavoro-tavola .schema-distanze { max-width: 360px; }   /* testo dello schema intorno ai 16 px */
+.lavoro-tavola .schema-barriera { max-width: 230px; }
+
+/* Il primo lavoro in grande: immagine larga a sinistra, testo a destra in basso */
+.progetto-grande { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 44px; align-items: end; }
+.progetto-grande h3 { margin-top: 0; font-size: clamp(1.8rem, 2.8vw, 2.4rem); line-height: 1.12; }
+.progetti-coppia { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+.progetti-coppia .progetto-visivo { aspect-ratio: 16 / 9; }
+
+/* In home: le tre schede in fila, più piccole */
+.progetti-home { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.progetti-home .progetto-visivo { aspect-ratio: 4 / 3; }
+.progetti-home .progetto-tavola { padding: 18px; }
+.progetti-home .tavola-valore { font-size: clamp(1.7rem, 2.4vw, 2.1rem); }
+.progetti-home .tavola-nota { font-size: .78rem; }
+.progetti-home h3 { margin: 16px 0 8px; font-size: 1.2rem; }
+
+/* Altri incarichi: cinque righe tra filetti, come un indice tecnico. Titolo a sinistra, a destra
+   che cosa facciamo, l'esempio e i servizi collegati */
+.incarichi + .nota-guida { border-top: 0; }
+.incarichi { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.incarico { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 10px 56px; padding: 26px 0 28px; border-bottom: 1px solid #b9cce2; scroll-margin-top: calc(var(--header-h) + 24px); }
+.incarico h3 { margin: 0; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.incarico p { max-width: 640px; margin: 0 0 10px; color: var(--text); font-size: .98rem; line-height: 1.6; }
+.incarico .incarico-esempio { color: var(--muted); font-size: .92rem; }
+.incarico-esempio strong { color: var(--ink); font-weight: 600; }
+.incarico .incarico-servizi { margin: 12px 0 0; color: var(--muted); font-size: .9rem; font-weight: 600; }
+.incarico-servizi a { color: var(--blue); }
+@media (hover: hover) and (pointer: fine) {
+  .incarico-servizi a:hover { color: var(--navy); }
+}
+
+/* Pagina del lavoro: foto larga, poi i dati a sinistra e il racconto a destra */
+.corpo-lavoro { padding-top: 48px; }
+.lavoro-foto { margin: 0 0 56px; }
+.lavoro-foto img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: cover; }
+.lavoro-foto figcaption { margin-top: 12px; color: var(--muted); font-size: .82rem; }
+.lavoro-griglia { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 64px; align-items: start; }
+.lavoro-griglia > aside { position: sticky; top: calc(var(--header-h) + 24px); }
+.dati-lavoro { margin: 0; border-top: 1px solid var(--ink); font-size: .9rem; }
+.dati-lavoro > div { padding: 11px 0 12px; border-bottom: 1px solid var(--line); }
+.dati-lavoro dt { color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.dati-lavoro dd { margin: 3px 0 0; color: var(--ink); line-height: 1.45; }
+.dati-lavoro ul { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.dati-lavoro a { color: var(--blue); font-weight: 600; }
+@media (hover: hover) and (pointer: fine) {
+  .dati-lavoro a:hover { color: var(--navy); }
+}
+.lavori-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-weight: 700; }
+.lavori-nav a { color: var(--blue); }
+.lavori-nav a:last-child { text-align: right; }
+
+/* ---------- Blog ---------- */
+.foto-articolo { margin: 0 0 40px; }
+.foto-articolo img { display: block; width: 100%; height: auto; }
+.foto-articolo figcaption { margin-top: 8px; color: var(--muted); font-size: .76rem; }
+
+/* Indice del blog: data, titolo con una frase, miniatura a destra */
+.elenco-articoli { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.elenco-articoli li { border-bottom: 1px solid var(--line); }
+.elenco-articoli a { display: grid; grid-template-columns: 150px minmax(0, 1fr) 160px; gap: 0 36px; align-items: start; padding: 24px 0; }
+.articolo-data { padding-top: 6px; color: var(--muted); font-size: .84rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.articolo-testo strong { display: block; margin-bottom: 8px; color: var(--ink); font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.22; letter-spacing: -.02em; transition: color .2s; }
+.articolo-testo span { color: var(--muted); font-size: .95rem; line-height: 1.55; }
+.elenco-articoli + .nota-guida { border-top: 0; }
+.miniatura { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (hover: hover) and (pointer: fine) {
+  .elenco-articoli a:hover strong, a.riga-articolo:hover strong { color: var(--blue); }
+}
+
+/* Articolo del blog: il testo occupa tutta la larghezza della pagina (scelta del titolare).
+   In testa immagine e indice affiancati, fermi (l'indice non segue lo scorrimento) */
+.corpo-articolo { padding-top: 48px; }
+.testa-articolo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px; align-items: start; margin-bottom: 48px; }
+.testa-articolo .foto-articolo { margin: 0; }
+.testa-articolo .foto-articolo img { width: 100%; height: auto; }
+.testa-articolo .indice-guida { max-width: none; }
+.prosa-articolo { max-width: none; font-size: 1.12rem; line-height: 1.75; }
+
+/* Testa dell'articolo su telefono: l'indice chiuso, sotto la foto. Su schermo grande l'indice sta nella colonna */
+.indice-telefono { display: none; margin: 0 0 32px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.indice-telefono summary { padding: 13px 0; color: var(--ink); font-size: .9rem; font-weight: 700; cursor: pointer; list-style: none; }
+.indice-telefono summary::-webkit-details-marker { display: none; }
+.indice-telefono summary::after { content: "+"; float: right; color: var(--blue); font-weight: 700; }
+.indice-telefono[open] summary::after { content: "−"; }
+.indice-telefono ol { margin: 0 0 16px; padding-left: 22px; list-style: decimal; font-size: .92rem; }
+.indice-telefono li { margin-bottom: 6px; }
+.indice-telefono a { color: var(--ink); font-weight: 600; text-decoration: none; }
+
+/* In fondo all'articolo: servizi, lavori e guide collegati, ciascuno su una riga tra filetti */
+.collegati { margin: 34px 0 0; border-top: 1px solid var(--ink); }
+.collegati p { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 12px; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .95rem; line-height: 1.6; }
+.collegati p > span:first-child { padding-top: 2px; color: var(--muted); font-size: .84rem; font-weight: 600; }
+.collegati + .nota-guida { border-top: 0; }
+
+/* «Dal blog» in home: miniatura piccola, titolo, data */
+.riga-articolo { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 0 24px; align-items: center; padding: 14px 0; }
+.riga-articolo strong { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; transition: color .2s; }
+.riga-articolo i { color: var(--muted); font-size: .84rem; font-style: normal; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Per chi lavoriamo in home: una riga di collegamenti */
+.riga-link { max-width: 760px; margin: 0; color: var(--muted); font-size: 1.02rem; font-weight: 500; line-height: 1.9; }
+.riga-link a { color: var(--ink); text-underline-offset: 4px; transition: color .2s; }
+@media (hover: hover) and (pointer: fine) {
+  .riga-link a:hover { color: var(--blue); text-decoration: underline; }
+}
+.dopo-elenco { margin: 22px 0 0; }
+
+@media (max-width: 940px) {
+  .progetto-grande, .progetti-coppia, .incarico { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .incarico { gap: 10px; }
+  .progetti-coppia { gap: 56px; }
+  .progetti-home { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .lavoro-griglia { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .lavoro-griglia > aside { position: static; order: 2; }
+  .lavoro-tavola { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+  .lavoro-tavola .tavola-schema { grid-column: 1; grid-row: auto; margin-top: 16px; }
+}
 @media (max-width: 800px) {
-  .indice.indice-blog a { grid-template-columns: minmax(0, 1fr); }
-  .indice.indice-blog .indice-num { margin-bottom: 4px; }
-  .indice.indice-blog .indice-nota, .indice.indice-blog .indice-desc { grid-column: 1; }
+  .progetti { gap: 56px; }
+  .progetto-tavola { padding: 22px; }
+  .lavoro-foto { margin-bottom: 36px; }
+  .lavori-nav { flex-direction: column; }
+  .lavori-nav a:last-child { text-align: left; }
+  .indice-telefono { display: block; }
+  .testa-articolo { grid-template-columns: minmax(0, 1fr); gap: 0; margin-bottom: 20px; }
+  .testa-articolo .indice-guida { display: none; }
+  .elenco-articoli a { grid-template-columns: minmax(0, 1fr) 96px; gap: 6px 16px; padding: 20px 0; }
+  .articolo-data { grid-column: 1; padding-top: 0; }
+  .articolo-testo { grid-column: 1; }
+  .elenco-articoli .miniatura { grid-column: 2; grid-row: 1 / span 2; }
+  .articolo-testo strong { font-size: 1.2rem; }
+  .articolo-testo span { display: none; }
+  .riga-articolo { grid-template-columns: 72px minmax(0, 1fr); gap: 4px 16px; }
+  .riga-articolo .miniatura { grid-row: 1 / span 2; }
+  .riga-articolo i { grid-column: 2; }
 }
 .riferimenti.fonti { margin-top: 26px; }
 .riferimenti.fonti a { color: var(--blue); font-size: .88rem; font-weight: 600; }
@@ -1065,6 +1236,7 @@ button, .button, .nav-cta, .r-chip, .city-links a, .rapidi-domande, .rapidi-wa, 
   .apertura-sotto { margin-bottom: 32px; }
   .apertura-azioni { margin-bottom: 32px; }
   .griglia { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .fianco .foto-sola { max-width: none; }   /* immagine di «Come lavoriamo» a tutta larghezza */
   .blocco { padding-bottom: 84px; }
   .nome-sezione { position: static; padding-top: 0; }
   .nome-sezione p { max-width: none; }
@@ -1090,7 +1262,6 @@ button, .button, .nav-cta, .r-chip, .city-links a, .rapidi-domande, .rapidi-wa, 
   .fascia, .cta-band { padding: 64px 0; }
   .colonne > aside { grid-template-columns: 1fr; }
   .schede, .schede.due { grid-template-columns: 1fr; }
-  .scheda-link { min-height: 0; }
   .indice a { grid-template-columns: 38px 1fr; }
   .indice-punti { display: none; }
   .indice-nota { grid-column: 2; text-align: left; }
@@ -1158,6 +1329,11 @@ button, .button, .nav-cta, .r-chip, .city-links a, .rapidi-domande, .rapidi-wa, 
   @starting-style { .risposte { opacity: 0; transform: translateY(40px); } }
 }
 
+/* Briciole su telefono: la voce corrente è già il titolo della pagina */
+@media (max-width: 600px) {
+  .briciole li[aria-current]:nth-child(n+3) { display: none; }   /* solo se resta almeno «Home / Sezione» */
+}
+
 @media (max-width: 420px) {
   h1 { font-size: 2.85rem; }
   .testata h1 { font-size: 2.2rem; }
@@ -1181,3 +1357,9 @@ button, .button, .nav-cta, .r-chip, .city-links a, .rapidi-domande, .rapidi-wa, 
   .colonne { display: block; }
   .prosa a { text-decoration: none !important; }
 }
+
+/* Niente etichette sopra i titoli delle fasce di contatto */
+.cta-band .eyebrow, .scheda-cta .eyebrow { display: none; }
+
+/* Crediti della foto dell'articolo: il nome dell'autore è un link alla pagina della foto */
+.foto-articolo figcaption a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }

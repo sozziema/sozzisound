@@ -24,6 +24,11 @@ FOTO = {
         "alt": "Display di un fonometro al termine di una misura di cinque minuti",
         "didascalia": "Il display al termine di una misura di cinque minuti: livello equivalente (Leq), picco (Lpkmx) e livello massimo (LFmx).",
     },
+    "soil-washing": {
+        "file": "assets/foto/soil-washing-porto.jpg", "w": 1600, "h": 1164,
+        "alt": "Impianto di lavaggio delle sabbie dragate sulla banchina di un porto, con il borgo sullo sfondo",
+        "didascalia": "L'impianto di soil washing sulla banchina, con le case del borgo oltre il bacino.",
+    },
     "sala-idrica": {
         "file": "assets/foto/sala-idrica.jpg", "w": 1200, "h": 676,
         "alt": "Sala idrica condominiale con serbatoio di accumulo, elettropompa e vaso di espansione",
@@ -37,8 +42,7 @@ FOTO = {
 }
 
 NELLE_PAGINE = {
-    "lavori/autoclave-condominiale-rumore-notturno.html": "sala-idrica",
-    "lavori/concerto-all-aperto-centro-storico.html": "mixer-concerto",
+    "lavori/soil-washing-porto-villanova-ostuni.html": "soil-washing",
     "servizi/perizie-acustiche-controversie-puglia.html": "abitazione",
     "guide/rumore-del-vicino-normale-tollerabilita.html": "abitazione",
     "guide/rilievo-fonometrico-come-si-svolge.html": "lettura",

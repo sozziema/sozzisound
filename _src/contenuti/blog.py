@@ -17,7 +17,9 @@ Campi in testa (uno per riga, «campo: valore»):
   servizi      slug delle pagine servizio collegate, separati da «;»
   guide        (facoltativo) slug delle guide collegate, separati da «;»
   lavori       (facoltativo) slug dei casi studio collegati, separati da «;»
-  fonti        (facoltativo) indirizzi delle fonti, separati da «;»
+  fonti        (facoltativo) indirizzi delle fonti, separati da «;». Ogni voce può avere un'etichetta
+               nella forma «etichetta | indirizzo» (es. «DPR 227/2011 | https://…»); senza etichetta
+               si mostra il nome del sito, che però si ripete uguale se due fonti stanno sullo stesso sito.
 
 Il testo usa un Markdown semplice: «## » e «### » per i titoli, paragrafi separati da una riga vuota,
 elenchi con «- » o «1. », [testo](indirizzo) per i collegamenti, *corsivo* e **grassetto**,

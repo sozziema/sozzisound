@@ -1,248 +1,160 @@
-"""Lavori: casi studio raccontati in forma anonima.
+"""Lavori: il portfolio dello studio.
+
+Due livelli:
+- LAVORI: i lavori più grandi, ciascuno con la sua pagina breve (lavori/<slug>.html).
+- RACCOLTE: gli altri incarichi raggruppati per tipo (cinque voci, senza conteggi né anni),
+  mostrati come righe della pagina lavori/.
 
 Regole (valgono sempre):
-- Nessun nome di cliente, indirizzo, comune, nome di locale o di struttura, dato catastale.
-  Il luogo si indica al massimo come «Puglia».
-- Niente foto di interni abitati, facciate, insegne o luoghi riconoscibili: solo strumenti e impianti.
+- Nessun nome di cliente, indirizzo, nome di locale o di struttura, dato catastale. Il luogo si
+  indica al massimo con la provincia, salvo i lavori che Emanuele ha deciso di mostrare con il
+  luogo (porto di Villanova, Ostuni: indicazione del 4/12/2026).
+- Niente foto di interni abitati, facciate private, insegne, marchi di terzi o persone.
 - Ogni cifra viene dalla relazione consegnata. Ogni norma citata è in _src/norme-verificate.md.
-- Nessun lavoro ancora in corso di autorizzazione da parte del cliente.
-
-Campi: slug, titolo, h1, title, descrizione (110-165 caratteri), sommario, data (AAAA-MM-GG,
-data della relazione), periodo (come compare in pagina), tipo, contesto, norme, consegnato,
-cifre [(valore, spiegazione)], corpo, foto (chiave di contenuti/foto.py o ""), servizi, guide, articoli.
+- Esclusi finché non autorizzati: la casa in paglia.
 """
 
 LAVORI = [
     {
-        "slug": "autoclave-condominiale-rumore-notturno",
-        "titolo": "Il ronzio dell'autoclave condominiale nelle camere da letto",
-        "h1": "Il ronzio <em>dell'autoclave condominiale</em> nelle camere da letto",
-        "title": "Rumore dell'autoclave condominiale: un caso misurato | SozziSound",
-        "descrizione": "Caso studio: misure notturne in un appartamento disturbato dall'autoclave condominiale, confronto con il rumore di fondo e normale tollerabilità.",
-        "sommario": "Una famiglia sentiva la pompa dell'impianto idrico del condominio partire di continuo, anche di notte. Ci ha chiesto di misurare quel rumore e di dire, numeri alla mano, se superava la normale tollerabilità.",
-        "data": "2026-11-30",
-        "periodo": "Novembre 2026",
-        "tipo": "Perizia fonometrica",
-        "contesto": "Appartamento in un edificio residenziale, Puglia",
-        "norme": ["Codice civile, art. 844", "DPCM 14/11/1997, art. 4", "DM 16/03/1998", "DPCM 5/12/1997"],
-        "consegnato": "Relazione tecnica fonometrica con misure, grafici e spettri, firmata da due tecnici competenti",
+        "slug": "soil-washing-porto-villanova-ostuni",
+        "titolo": "Impianto di soil washing al porto di Villanova",
+        "h1": "Impianto di <em>soil washing</em> al porto di Villanova",
+        "title": "Soil washing al porto di Villanova: impatto acustico | SozziSound",
+        "descrizione": "Valutazione previsionale di impatto acustico per l'impianto che lava le sabbie dragate dal porto di Villanova, a Ostuni, a ridosso delle case.",
+        "sommario": "Un impianto che lava le sabbie dragate dal porto, montato sulla banchina a poche decine di metri dalle case. Abbiamo stimato quanto rumore avrebbe portato al paese.",
+        "anno": "2025",
+        "luogo": "Villanova di Ostuni (BR)",
+        "settore": "Bonifiche e infrastrutture portuali",
+        "servizio": "Valutazione previsionale di impatto acustico",
+        "foto": "soil-washing",
         "cifre": [
-            ("109", "avviamenti della pompa in circa 58 minuti di registrazione"),
-            ("+7 ÷ 12 dB", "aumento del livello nella camera più esposta, a finestre chiuse"),
-            ("315 Hz", "la banda in cui il rumore della pompa è più forte"),
+            ("4", "ricettori abitativi studiati attorno al porto"),
+            ("52 ÷ 57 dB(A)", "rumore residuo misurato di giorno"),
+            ("≤ 0,6 dB", "aumento previsto ai ricettori con l'impianto in funzione"),
         ],
-        "corpo": """<h2>Il problema</h2>
-<p>L'impianto di pressurizzazione idrica del condominio, cioè l'autoclave, si trova al piano seminterrato, in una sala accanto al vano scala. La cameretta confina proprio con quel vano. Ogni volta che in un appartamento qualcuno apre un rubinetto, la pompa parte, e in casa si sente un ronzio. Di notte, con le finestre chiuse, è l'unico rumore della stanza.</p>
-<p>Il criterio differenziale del DPCM 14/11/1997 non si applica agli impianti fissi dell'edificio a uso comune, per il disturbo dentro lo stesso edificio. Il riferimento è quindi la normale tollerabilità dell'art. 844 del codice civile, che nella pratica dei tribunali si valuta confrontando il rumore con il rumore di fondo del luogo.</p>
-
+        "corpo": """<h2>La richiesta</h2>
+<p>Le sabbie dragate dal porto vengono lavate sul posto con un impianto di soil washing, che separa e rimuove le sostanze inquinanti e permette di riutilizzare il materiale pulito. L'impianto lavora sulla banchina, con le abitazioni del borgo sul lato opposto del bacino. Serviva una valutazione previsionale di impatto acustico prima dell'avvio.</p>
 <h2>Che cosa abbiamo fatto</h2>
-<p>Abbiamo misurato una sera intera, in due camere da letto, prima e dopo le 22, sia a finestre chiuse sia a finestre aperte. La pompa funzionava normalmente, senza forzarla: partiva quando nel palazzo si prelevava acqua.</p>
-<p>Il fonometro di classe 1 registrava il livello ogni decimo di secondo, insieme allo spettro in terzi di ottava. In questo modo ogni avviamento si riconosce nel grafico, e si può separare il rumore della pompa dagli altri rumori di casa e della strada. Prima e dopo le misure abbiamo controllato la calibrazione, come chiede il DM 16/03/1998.</p>
-
-<h2>Che cosa abbiamo trovato</h2>
-<div class="tabella-wrap"><table class="tabella">
-<caption>Finestre chiuse. Livelli in dB(A). Il rumore di fondo è misurato a pompa ferma.</caption>
-<thead><tr><th>Locale e periodo</th><th class="n">Pompa in funzione</th><th class="n">Rumore di fondo</th><th class="n">Differenza</th></tr></thead>
-<tbody>
-<tr><th>Camera più esposta, giorno</th><td class="n">33,0</td><td class="n">20,6 ÷ 24,7</td><td class="n">+8,3 ÷ 12,4</td></tr>
-<tr><th>Camera più esposta, notte</th><td class="n">31,0</td><td class="n">20,3 ÷ 24,0</td><td class="n">+7,0 ÷ 10,7</td></tr>
-<tr><th>Seconda camera, giorno</th><td class="n">26,9</td><td class="n">20,1 ÷ 21,6</td><td class="n">+5,3 ÷ 6,8</td></tr>
-<tr><th>Seconda camera, notte</th><td class="n">25,0</td><td class="n">20,0 ÷ 21,5</td><td class="n">+3,5 ÷ 5,0</td></tr>
-</tbody></table></div>
-<p>In valore assoluto 31-33 dB(A) sono livelli bassi. Il punto è che la stanza, con la pompa ferma, è quasi silenziosa: intorno a 20-25 dB(A). Il ronzio si stacca di 7-12 dB nella camera più vicina alla sala idrica e di 3,5-7 dB nell'altra, sempre oltre la soglia di 3 dB usata per la normale tollerabilità.</p>
-<p>Lo spettro spiega che cosa si sente: con la pompa accesa le bande tra 250 e 500 Hz crescono di 12-21 dB, con il massimo a 315 Hz. Abbiamo verificato anche se ci fossero componenti tonali o impulsive secondo il DM 16/03/1998: i criteri non erano soddisfatti e non abbiamo applicato penalizzazioni.</p>
-<p>A finestre aperte il traffico copre quasi tutto e la differenza scende intorno a 1 dB. È un dato utile, perché dice che il problema riguarda il riposo a finestre chiuse, cioè la condizione normale nelle notti d'inverno.</p>
-
-<h2>Come è stata scritta la relazione</h2>
-<p>Abbiamo indicato con chiarezza i limiti della misura. Con un fondo di 20 dB(A) si è vicini al rumore proprio dello strumento, quindi le differenze sono stimate per difetto. Il numero di avviamenti dipende dai consumi d'acqua e può cambiare in altri giorni. Abbiamo riportato i massimi della pompa anche rispetto ai 35 dB(A) che il DPCM 5/12/1997 fissa per gli impianti a funzionamento discontinuo, precisando che non era una verifica formale dei requisiti dell'edificio.</p>
-<p>La decisione sulla tollerabilità spetta al giudice. Il nostro compito era dargli misure ripetibili e leggibili anche da chi non è del mestiere.</p>""",
-        "foto": "sala-idrica",
-        "servizi": ["perizie-acustiche-controversie-puglia", "rumore-impianti-tecnici-puglia"],
-        "guide": ["rumore-del-vicino-normale-tollerabilita", "rilievo-fonometrico-come-si-svolge"],
-        "articoli": ["rumore-autoclave-condominio-cosa-fare"],
-    },
-    {
-        "slug": "musica-dal-vivo-davanti-al-ristorante",
-        "titolo": "Una serata di musica dal vivo davanti a un ristorante del centro storico",
-        "h1": "Una serata di <em>musica dal vivo</em> davanti a un ristorante del centro storico",
-        "title": "Musica dal vivo davanti a un locale: un caso | SozziSound",
-        "descrizione": "Caso studio: valutazione previsionale per una serata di musica davanti a un ristorante, con la finestra di un'abitazione a 10 metri dalla cassa.",
-        "sommario": "Un ristorante voleva organizzare una serata con musica dal vivo all'esterno, nel centro storico. La finestra più vicina era al primo piano, a una decina di metri dalla cassa. La domanda era semplice: a che volume si può suonare?",
-        "data": "2026-08-21",
-        "periodo": "Estate 2026",
-        "tipo": "Valutazione previsionale di impatto acustico",
-        "contesto": "Evento temporaneo all'aperto in un centro storico, Puglia",
-        "norme": ["L. 447/1995, art. 8", "L.R. Puglia 3/2002, art. 17", "DPCM 14/11/1997"],
-        "consegnato": "Relazione previsionale con misura del rumore residuo, calcolo e livelli di esercizio da rispettare",
-        "cifre": [
-            ("10 m", "distanza tra la cassa e la finestra più esposta"),
-            ("123 dB(A)", "livello della cassa a piena potenza, a 1 metro"),
-            ("71 e 65 dB(A)", "livelli massimi prescritti a 1 metro, prima e dopo le 22"),
-        ],
-        "corpo": """<h2>Il problema</h2>
-<p>L'impianto previsto era piccolo: un mixer e una sola cassa attiva, davanti all'ingresso. In una piazza aperta sarebbe stato poco. In una strada stretta del centro storico, con le abitazioni sopra i locali, la prima finestra era a circa 10 metri.</p>
-<p>Per le manifestazioni musicali la L.R. Puglia 3/2002 (art. 17) fissa in facciata all'edificio più esposto 65 dB(A) fino alle 22 e 55 dB(A) dalle 22 alle 24. Dentro le abitazioni vale anche il criterio differenziale del DPCM 14/11/1997.</p>
-
-<h2>Che cosa abbiamo fatto</h2>
-<p>Due giorni prima dell'evento abbiamo misurato il rumore residuo sulla facciata più esposta, negli stessi orari della serata. Era una sera d'estate in centro, con il rumore tipico di persone e locali: 51,5 dB(A) tra le 21 e le 22, 48,3 dB(A) dopo le 22.</p>
-<p>Poi abbiamo calcolato, secondo la UNI ISO 9613-2, quanto della potenza della cassa sarebbe arrivato alla finestra, partendo dai dati del costruttore.</p>
-
-<h2>Che cosa abbiamo trovato</h2>
-<p>A piena potenza la cassa dichiara 123 dB(A) a un metro. Alla finestra ne sarebbero arrivati circa 106: oltre 40 dB sopra il limite. Per rientrare il livello misurato a un metro dalla cassa non doveva superare 71 dB(A) fino alle 22 e 65 dB(A) dopo. Sono 52 e 58 dB in meno rispetto alla piena potenza.</p>
-<p>Con quei livelli il contributo in facciata scendeva a 54,0 e 48,0 dB(A), entro i limiti dell'art. 17, con un differenziale di 4,4 dB prima delle 22 e 2,9 dB dopo. Rispettando le prescrizioni, l'evento non aveva bisogno di una deroga ai limiti.</p>
-
-<h2>Le prescrizioni</h2>
-<ul>
-<li>Livello di esercizio non superiore a 71 dB(A) fino alle 22 e a 65 dB(A) dalle 22 alle 24, misurato a un metro dalla cassa, in asse.</li>
-<li>Cassa orientata lontano dalla finestra più esposta.</li>
-<li>Una sola cassa, senza subwoofer.</li>
-</ul>
-<p>Sono numeri che sorprendono chi organizza: in pratica una musica di accompagnamento. Averli prima, scritti, evita di scoprirli la sera stessa con una segnalazione dei vicini.</p>""",
-        "foto": "",
-        "servizi": ["deroga-acustica-eventi-puglia", "impatto-acustico-locali-musica-puglia"],
-        "guide": ["musica-nei-locali-limiti-deroghe", "bar-ristoranti-alberghi-impatto-acustico"],
-        "articoli": ["musica-dal-vivo-all-aperto-quanto-si-puo-alzare-il-volume"],
-    },
-    {
-        "slug": "concerto-all-aperto-centro-storico",
-        "titolo": "Un concerto all'aperto in uno spazio storico, misurato con l'impianto acceso",
-        "h1": "Un concerto all'aperto <em>misurato con l'impianto acceso</em>",
-        "title": "Concerto all'aperto: un caso misurato | SozziSound",
-        "descrizione": "Caso studio: valutazione di impatto acustico per tre serate di concerto all'aperto in un centro storico, con misure eseguite durante la prova dell'impianto.",
-        "sommario": "Tre serate di concerto in uno spazio all'aperto di un centro storico, con due diffusori e due subwoofer. Invece di affidarci solo al calcolo, abbiamo misurato con l'impianto acceso al volume previsto.",
-        "data": "2026-09-25",
-        "periodo": "Settembre 2026",
-        "tipo": "Valutazione previsionale di impatto acustico",
-        "contesto": "Manifestazione temporanea in un centro storico, Puglia",
-        "norme": ["L. 447/1995, art. 8", "L.R. Puglia 3/2002, art. 17", "DPCM 14/11/1997", "DPCM 215/1999"],
-        "consegnato": "Relazione previsionale con misure del residuo, misure con impianto in funzione e livello di esercizio",
-        "cifre": [
-            ("90 dB(A)", "livello di esercizio a 1 metro dalla cassa, verificato sul posto"),
-            ("0,5 dB", "differenziale misurato di giorno presso le abitazioni"),
-            ("54,6 dB(A)", "rumore residuo notturno della piazza, già prima del concerto"),
-        ],
-        "corpo": """<h2>Il problema</h2>
-<p>L'organizzatore di un concerto all'aperto, in uno spazio storico affacciato su una piazza, doveva presentare la valutazione di impatto acustico per tre serate, dalle 21 alle 24. Le abitazioni più esposte erano al secondo piano di due edifici sulla piazza.</p>
-
-<h2>Che cosa abbiamo fatto</h2>
-<p>Abbiamo misurato il rumore residuo presso le due abitazioni, di giorno e di notte. Poi, con il service, abbiamo acceso l'impianto al livello previsto per il concerto, 90 dB(A) a un metro dalla cassa, e abbiamo misurato di nuovo negli stessi punti. Abbiamo controllato anche il livello nell'area del pubblico.</p>
-
-<h2>Che cosa abbiamo trovato</h2>
-<p>La piazza era già rumorosa per conto suo: traffico e persone portavano il residuo a circa 59,5-59,7 dB(A) di giorno e 54,6-54,8 dB(A) di notte. Con l'impianto acceso le misure alle abitazioni restavano praticamente uguali al residuo. Il differenziale diurno era di 0,5 dB, e quello previsto di notte, a parità di livello, di 1,3-1,4 dB, contro un limite di 3.</p>
-<p>Di notte il residuo superava già da solo il limite assoluto di immissione della classe III, 50 dB(A). Nella relazione lo abbiamo scritto chiaramente: è una condizione che esiste a prescindere dal concerto, e che riguarda il risanamento di competenza del Comune. Il contributo dell'evento al livello notturno era di 0,4 dB, e l'impianto rispettava tutti i limiti riferibili a lui.</p>
-<p>Nell'area del pubblico il livello massimo misurato era 86,0 dB(A). Il DPCM 215/1999 non si applica alle manifestazioni temporanee, ma è comunque un valore ben sotto i limiti di quel decreto.</p>
-
+<p>Abbiamo misurato il rumore residuo presso quattro ricettori e costruito un modello acustico dell'impianto con i dati di emissione dichiarati dai costruttori delle macchine. Il calcolo considera le condizioni di massima emissione, undici ore di attività nel periodo diurno e un margine prudenziale di 3 dB sul contributo dell'impianto.</p>
 <h2>Il risultato</h2>
-<p>Una sola prescrizione: livello di esercizio non superiore a 90 dB(A) a un metro dalla cassa, senza bisogno di abbassarlo dopo le 22 e senza richiesta di deroga. Misurare con l'impianto acceso ha tolto i margini di incertezza del calcolo e ha dato all'organizzatore un numero preciso da comunicare al fonico.</p>""",
-        "foto": "mixer-concerto",
-        "servizi": ["deroga-acustica-eventi-puglia", "valutazione-impatto-acustico-puglia"],
-        "guide": ["musica-nei-locali-limiti-deroghe", "classificazione-acustica-comunale"],
-        "articoli": ["musica-dal-vivo-all-aperto-quanto-si-puo-alzare-il-volume"],
+<p>Ai ricettori il contributo dell'impianto è di 44-47 dB(A), in un ambiente che di giorno sta già tra 52 e 57 dB(A). Il livello aumenta al massimo di 0,6 dB e i limiti della classe III sono rispettati. Abbiamo indicato una verifica con misure durante il cantiere, per confermare la previsione.</p>""",
+        "norme": ["L. 447/1995, art. 8", "DPCM 14/11/1997", "DM 16/03/1998", "L.R. Puglia 3/2002"],
+        "servizi": ["valutazione-impatto-acustico-puglia", "relazione-acustica-attivita-produttive-puglia"],
     },
     {
-        "slug": "parete-divisoria-controparete-o-parete-doppia",
-        "titolo": "Voci e televisione attraverso una parete: controparete o parete nuova?",
-        "h1": "Voci e televisione attraverso una parete: <em>controparete o parete nuova?</em>",
-        "title": "Controparete o parete doppia? Un caso di isolamento | SozziSound",
-        "descrizione": "Caso studio: una parete in calcestruzzo aerato lascia passare voci e TV. Due soluzioni calcolate con la UNI EN ISO 12354-1 e messe a confronto.",
-        "sommario": "Una stanza era stata divisa in due con una parete in blocchi di calcestruzzo aerato. Da un lato si sentivano voci, musica e televisione dell'altro. Il committente ci ha chiesto se conveniva una controparete o rifare la parete.",
-        "data": "2026-10-24",
-        "periodo": "Ottobre 2026",
-        "tipo": "Progettazione acustica",
-        "contesto": "Immobile esistente, partizione interna, Puglia",
-        "norme": ["DPCM 5/12/1997", "UNI EN ISO 12354-1"],
-        "consegnato": "Relazione di valutazione previsionale e due tavole con stratigrafie e prescrizioni esecutive",
-        "cifre": [
-            ("43 ÷ 45 dB", "isolamento stimato in opera della parete esistente (R'w)"),
-            ("+7 ÷ 10 dB", "miglioramento atteso con le due soluzioni studiate"),
-            ("≈ 55 dB", "il massimo ottenibile trattando solo la parete divisoria"),
-        ],
-        "corpo": """<h2>Il problema</h2>
-<p>In origine c'era un'unica stanza. Era stata divisa con una parete in blocchi di calcestruzzo aerato da 25 cm, intonacata sui due lati. Pavimento, soffitto e pareti laterali erano rimasti continui da un ambiente all'altro.</p>
-<p>Il calcestruzzo aerato è leggero e rigido. Il suo potere fonoisolante ha un avvallamento proprio tra 125 e 500 Hz, dove cade gran parte dell'energia della voce e dei dialoghi televisivi. Per questo il disturbo riguardava proprio quei rumori.</p>
-
-<h2>Che cosa abbiamo fatto</h2>
-<p>Abbiamo stimato l'isolamento della parete esistente e di due soluzioni, con il metodo semplificato della UNI EN ISO 12354-1. Il metodo somma la trasmissione attraverso la parete e i dodici percorsi laterali attraverso solaio, soffitto e pareti collegate. Per ogni soluzione abbiamo disegnato la stratigrafia e scritto le prescrizioni di posa.</p>
-<ul>
-<li><strong>Soluzione A</strong>: controparete a secco sul solo lato del committente, su orditura metallica indipendente, con lana minerale e due lastre in gesso rivestito ad alta densità separate da una membrana. Spessore aggiunto 8,9 cm, entro i 10 disponibili.</li>
-<li><strong>Soluzione B</strong>: demolizione e nuova parete doppia di 40 cm, asimmetrica: una fodera pesante in conci di tufo collegata alla struttura, una fodera leggera in laterizio su fasce elastiche, lana minerale nell'intercapedine.</li>
-</ul>
-
-<h2>Che cosa abbiamo trovato</h2>
-<div class="tabella-wrap"><table class="tabella">
-<caption>Stime con il metodo semplificato della UNI EN ISO 12354-1. Condizioni diverse da quelle ipotizzate possono spostare i risultati di 2-3 dB.</caption>
-<thead><tr><th></th><th class="n">Stato di fatto</th><th class="n">Soluzione A</th><th class="n">Soluzione B</th></tr></thead>
-<tbody>
-<tr><th>Spessore</th><td class="n">28 cm</td><td class="n">36,9 cm</td><td class="n">40 cm</td></tr>
-<tr><th>R'w in opera</th><td class="n">43 ÷ 45 dB</td><td class="n">50 ÷ 53 dB</td><td class="n">51 ÷ 54 dB</td></tr>
-<tr><th>Miglioramento</th><td class="n">–</td><td class="n">+7 ÷ 9 dB</td><td class="n">+8 ÷ 10 dB</td></tr>
-<tr><th>Lavori</th><td class="n">–</td><td class="n">un lato, a secco, pochi giorni</td><td class="n">due lati, alcune settimane</td></tr>
-<tr><th>Verifica strutturale</th><td class="n">–</td><td class="n">non necessaria</td><td class="n">necessaria</td></tr>
-</tbody></table></div>
-<p>Le due soluzioni danno risultati simili, perché in entrambe il limite lo fissano le trasmissioni laterali. Con quelle strutture, intervenendo solo sulla parete divisoria, si arriva al massimo a circa 55 dB.</p>
-<p>Abbiamo controllato anche l'ipotesi da cui era partito il committente, una parete doppia con due fodere in laterizio da 12 e 11 cm. Le prove di laboratorio su pareti simili non garantiscono il risultato sperato: in opera si stimano 49-51 dB, non meglio della controparete.</p>
-<p>Tradotto in quello che si sente: una conversazione a voce normale passa da percepibile a non udibile con entrambe le soluzioni; la musica ad alto volume resta udibile, soprattutto nei bassi.</p>
-
-<h2>Che cosa insegna</h2>
-<p>Prima di demolire conviene sapere dove passa il suono. Qui una controparete ben posata, con giunti sigillati e senza fissaggi rigidi, dava quasi lo stesso risultato della parete nuova, con meno lavori e senza toccare la struttura. Il risultato reale si controlla con una misura in opera a lavori finiti.</p>""",
+        "slug": "polo-sportivo-autorizzazione-unica-zes",
+        "titolo": "Ampliamento di un polo sportivo in Zona Economica Speciale",
+        "h1": "Ampliamento di un polo sportivo <em>in Zona Economica Speciale</em>",
+        "title": "Impatto acustico per un progetto in ZES | SozziSound",
+        "descrizione": "Valutazione previsionale di impatto acustico per l'ampliamento di un polo sportivo con eventi, presentato con l'autorizzazione unica della ZES unica.",
+        "sommario": "Un polo sportivo all'aperto in area agricola, con gare, tribune, ospitalità ed eventi, chiede di ampliarsi con l'autorizzazione unica prevista per la Zona Economica Speciale. Il Comune ha chiesto di valutare il rumore dell'intervento completo.",
+        "anno": "2026",
+        "luogo": "Provincia di Brindisi",
+        "settore": "Sport, eventi e ricettività",
+        "servizio": "Valutazione previsionale di impatto acustico",
         "foto": "",
-        "servizi": ["progettazione-acustica-ambienti-puglia", "requisiti-acustici-passivi-puglia", "bonifica-acustica-puglia"],
-        "guide": ["requisiti-acustici-passivi-dpcm-5-12-1997", "rumore-del-vicino-normale-tollerabilita"],
-        "articoli": ["controparete-acustica-quanto-isola"],
-    },
-    {
-        "slug": "centro-sportivo-eventi-area-agricola",
-        "titolo": "L'ampliamento di un centro sportivo con eventi in area agricola",
-        "h1": "L'ampliamento di un <em>centro sportivo con eventi</em> in area agricola",
-        "title": "Impatto acustico di un centro sportivo con eventi | SozziSound",
-        "descrizione": "Caso studio: valutazione previsionale per l'ampliamento di un centro sportivo all'aperto con tribune, ospitalità ed eventi, e le prescrizioni di esercizio.",
-        "sommario": "Un centro sportivo all'aperto in area agricola voleva ampliarsi con nuove strutture, ospitalità ed eventi con pubblico. Il Comune ha chiesto una valutazione di impatto acustico dell'intervento nella sua configurazione completa.",
-        "data": "2026-11-23",
-        "periodo": "Novembre 2026",
-        "tipo": "Valutazione previsionale di impatto acustico",
-        "contesto": "Impianto sportivo all'aperto con ricettività, area agricola, Puglia",
-        "norme": ["L. 447/1995, art. 8", "L.R. Puglia 3/2002, art. 16", "DPCM 14/11/1997", "UNI ISO 9613-2"],
-        "consegnato": "Relazione previsionale con misure del residuo, modello di calcolo, prescrizioni di esercizio e piano di collaudo",
         "cifre": [
-            ("6", "famiglie di sorgenti considerate, dalla diffusione sonora ai mezzi agricoli"),
             ("455 ÷ 1.115 m", "distanza dei ricettori dai campi di gara"),
-            ("4,5 dB", "differenziale previsto nei giorni di gara, con il limitatore tarato"),
+            ("6", "famiglie di sorgenti, dalla diffusione sonora ai mezzi agricoli"),
+            ("4,5 dB", "differenziale nei giorni di gara, con il limitatore (limite 5 dB)"),
         ],
-        "corpo": """<h2>Il problema</h2>
-<p>Il progetto prevedeva nuovi campi di gara con tribune, strutture ricettive, ristorazione e un parcheggio. Nel procedimento il Comune aveva rilevato che la documentazione non valutava l'impatto acustico dell'intervento nel suo insieme e aveva chiesto di considerare tutte le attività: sportive, ricettive ed eventi, con sorgenti, orari, ricettori ed eventuali mitigazioni.</p>
-
+        "corpo": """<h2>Che cos'è la ZES</h2>
+<p>La Zona Economica Speciale unica per il Mezzogiorno esiste dal 1° gennaio 2024 (decreto-legge 124/2023, art. 9) e comprende le regioni del Mezzogiorno, Puglia compresa (dalla fine del 2025 anche Marche e Umbria). Chi investe nella ZES presenta la domanda allo sportello unico digitale e ottiene un'autorizzazione unica, con una conferenza di servizi semplificata al posto dei singoli titoli (art. 15). Gli enti coinvolti si esprimono nello stesso procedimento, e il Comune valuta anche il rumore.</p>
+<h2>La richiesta</h2>
+<p>In conferenza di servizi il Comune ha chiesto una valutazione previsionale di impatto acustico dell'intervento nella sua configurazione completa: attività sportive con pubblico, ospitalità, ristorazione ed eventi, con sorgenti, orari, ricettori e mitigazioni.</p>
 <h2>Che cosa abbiamo fatto</h2>
-<p>Abbiamo censito le sorgenti: l'impianto di diffusione sonora dei campi, gli impianti tecnici dei vari edifici, il pubblico delle tribune, il parcheggio e il traffico indotto, i mezzi agricoli per la lavorazione del fondo dei campi. Abbiamo individuato i ricettori, tutti a distanze tra 455 e 1.115 metri dai campi, e misurato il rumore residuo: 50,8 dB(A) di giorno e 40,2 dB(A) di notte.</p>
-<p>Il calcolo è stato eseguito secondo la UNI ISO 9613-2, con ipotesi cautelative, per tre scenari: giornata ordinaria, giornata di gara, fascia serale e notturna. L'area ricade in classe III del piano comunale.</p>
-
-<h2>Che cosa abbiamo trovato</h2>
-<p>Nelle giornate ordinarie il contributo del centro ai ricettori non superava 42,6 dB(A) di giorno e 27,1 dB(A) di notte: il livello restava di fatto quello di sempre. Le giornate di gara erano il punto critico. Con la diffusione sonora al livello ipotizzato, il differenziale avrebbe toccato il limite di 5 dB con un campo in funzione e sarebbe arrivato a 6,6 dB con due campi insieme.</p>
-<p>La soluzione non richiedeva barriere: bastava limitare la potenza sonora della diffusione a 114 dB(A) con un solo campo e a 112 dB(A) per campo con due campi insieme. Così il contributo ai ricettori non superava 53,5 dB(A) e il differenziale 4,5 dB. Tra le 22 e le 24 le attività all'aperto senza diffusione sui campi restavano a 2,4 dB, sotto il limite notturno di 3.</p>
-
-<h2>Le prescrizioni</h2>
-<ul>
-<li>Limitatore su ogni zona del processore audio, tarato con il fonometro al collaudo e protetto da password.</li>
-<li>Diffusori orientati verso tribune e campo, inclinati verso il basso, non puntati verso i ricettori.</li>
-<li>Diffusione sui campi dalle 9 alle 18 e dalle 19 alle 22; dopo le 22 spenta o a livello di sottofondo.</li>
-<li>Pompe di calore e unità esterne in modalità silenziata di notte, su supporti antivibranti, lontane dalle finestre e non rivolte verso i ricettori.</li>
-<li>Arrivi e partenze dei mezzi pesanti di giorno, motori spenti in sosta.</li>
-<li>Collaudo acustico ai ricettori più esposti durante la prima manifestazione.</li>
-</ul>
-<p>Per un progetto di questa scala il risultato più utile è un elenco di regole di gestione chiare, che il gestore può applicare e il Comune può controllare.</p>""",
+<p>Abbiamo misurato il rumore residuo, censito le sorgenti (diffusione sonora, impianti tecnici, tribune, parcheggio e traffico, mezzi agricoli) e calcolato i livelli ai ricettori secondo la UNI ISO 9613-2 per tre scenari: giornata ordinaria, giornata di gara, sera.</p>
+<h2>Il risultato</h2>
+<p>Nelle giornate ordinarie il contributo del polo resta sotto 43 dB(A) di giorno e 28 dB(A) di notte. Nei giorni di gara la diffusione sonora, al livello ipotizzato, avrebbe superato il differenziale. Non servono barriere: basta un limitatore tarato al collaudo, diffusori orientati verso le tribune e la musica sui campi spenta alle 22. Con queste regole i limiti sono rispettati presso tutti i ricettori.</p>""",
+        "norme": ["L. 447/1995, art. 8", "DL 124/2023, artt. 9 e 15", "L.R. Puglia 3/2002, art. 16", "DPCM 14/11/1997"],
+        "servizi": ["impatto-acustico-impianti-sportivi-puglia", "valutazione-impatto-acustico-puglia"],
+    },
+    {
+        "slug": "barriera-acustica-cabina-elettrica",
+        "titolo": "Barriera acustica per gli estrattori di una cabina elettrica",
+        "h1": "Barriera acustica per gli <em>estrattori di una cabina elettrica</em>",
+        "title": "Barriera acustica per una cabina elettrica | SozziSound",
+        "descrizione": "Misure e progetto di una barriera fonoassorbente per gli estrattori d'aria di una cabina elettrica in area industriale, in provincia di Taranto.",
+        "sommario": "Gli estrattori d'aria di una cabina elettrica, dentro un capannone industriale, scaricavano sul piazzale livelli oltre i limiti. Abbiamo misurato il rumore e progettato una barriera fonoassorbente, che è stata installata.",
+        "anno": "2012",
+        "luogo": "Area industriale, provincia di Taranto",
+        "settore": "Energia e industria",
+        "servizio": "Bonifica acustica",
         "foto": "",
-        "servizi": ["impatto-acustico-impianti-sportivi-puglia", "valutazione-impatto-acustico-puglia", "collaudo-acustico-edifici-puglia"],
-        "guide": ["legge-regionale-puglia-3-2002-acustica", "impatto-acustico-e-clima-acustico-differenze"],
-        "articoli": [],
+        "cifre": [
+            ("23", "misure sul piazzale, da 1 a 20 metri dalla parete"),
+            ("87,3 dB(A)", "livello medio a 5 metri con tutti gli estrattori accesi"),
+            ("15 ÷ 20 dB", "abbattimento atteso tra 100 Hz e 2 kHz"),
+        ],
+        "corpo": """<h2>La richiesta</h2>
+<p>Una cabina elettrica di media tensione, ricavata in un capannone, è raffreddata da un aspiratore e cinque estrattori assiali, allineati su dieci metri di parete a 3,3 metri da terra. Scaricano su un piazzale usato per il transito e il deposito. Una prima relazione aveva trovato livelli oltre i limiti: serviva una soluzione.</p>
+<h2>Che cosa abbiamo fatto</h2>
+<p>Abbiamo eseguito 23 misure con le macchine accese in combinazioni diverse, a distanze da 1 a 20 metri. A 5 metri la media era 87,3 dB(A), a 10 metri 85,0: il livello calava meno del previsto in campo libero, per il contributo delle riflessioni sul piazzale. Su questi dati abbiamo dimensionato la barriera.</p>
+<h2>Il progetto</h2>
+<p>Due blocchi di quattro pannelli fonoassorbenti, montati davanti agli estrattori su staffe in acciaio ancorate alla parete e inclinate a 120 gradi, a mezzo metro dalle bocche. Il progetto comprende il particolare costruttivo delle staffe e la verifica dei carichi. L'abbattimento atteso è di 15-20 dB nelle frequenze tra 100 Hz e 2 kHz. Nello stesso incarico abbiamo valutato l'esposizione al rumore degli addetti.</p>""",
+        "norme": ["L. 447/1995", "L.R. Puglia 3/2002", "DM 16/03/1998"],
+        "servizi": ["bonifica-acustica-puglia", "rumore-impianti-tecnici-puglia", "sicurezza-rumore-lavoro-puglia"],
     },
 ]
+
+# Altri incarichi, raggruppati per tipo: cinque voci della pagina lavori/, senza conteggi né anni
+# (indicazione di Emanuele del 4/12/2026). Ogni voce: che cosa facciamo in una o due frasi, al più un
+# esempio anonimo e i servizi collegati. Gli «id» sono le ancore lavori/#<id>, citate anche dagli
+# articoli del blog nel campo «lavori»: non cambiarli senza aggiungere un alias in ALIAS.
+RACCOLTE = [
+    {
+        "id": "impatto-acustico",
+        "titolo": "Valutazioni di impatto acustico",
+        "testo": "Il Comune la chiede a chi apre, amplia o modifica un'attività che può fare rumore verso l'esterno. Misuriamo il rumore di fondo, stimiamo quello dell'attività presso le case vicine e lo confrontiamo con i limiti.",
+        "esempi": [],
+        "servizi": ["valutazione-impatto-acustico-puglia", "relazione-acustica-attivita-produttive-puglia", "rumore-attivita-commerciali-artigianali-puglia"],
+    },
+    {
+        "id": "liti-condominiali",
+        "titolo": "Liti tra vicini e perizie",
+        "testo": "Misuriamo il rumore in casa di chi lo subisce, nelle ore in cui disturba, e lo confrontiamo con il rumore di fondo. La relazione serve all'avvocato o al giudice per valutare la normale tollerabilità.",
+        "esempi": [
+            ("Autoclave condominiale", "La pompa partiva 109 volte in un'ora. A finestre chiuse il ronzio superava il rumore di fondo di 7-12 dB, ben oltre il criterio dei 3 dB usato spesso in giudizio."),
+        ],
+        "servizi": ["perizie-acustiche-controversie-puglia", "rumore-impianti-tecnici-puglia"],
+    },
+    {
+        "id": "luoghi-di-lavoro",
+        "titolo": "Rumore nei luoghi di lavoro",
+        "testo": "Misuriamo il rumore a cui sono esposti i lavoratori, mansione per mansione, e calcoliamo l'esposizione giornaliera.",
+        "esempi": [],
+        "servizi": ["sicurezza-rumore-lavoro-puglia"],
+    },
+    {
+        "id": "concerti-eventi",
+        "titolo": "Concerti ed eventi",
+        "testo": "Per un concerto o una festa con musica all'aperto il Comune può chiedere una valutazione di impatto acustico o un'autorizzazione in deroga. Misuriamo con l'impianto acceso, al volume dell'evento.",
+        "esempi": [
+            ("Concerto all'aperto in centro storico", "Alle abitazioni il livello restava quello della piazza, con un differenziale di 0,5 dB."),
+        ],
+        "servizi": ["deroga-acustica-eventi-puglia", "valutazione-impatto-acustico-puglia"],
+    },
+    {
+        "id": "musica-locali",
+        "titolo": "Musica nei locali",
+        "testo": "Bar e ristoranti con musica, dal vivo o diffusa, devono rispettare i limiti verso le case vicine. Calcoliamo fino a che volume può arrivare l'impianto, di giorno e di sera.",
+        "esempi": [
+            ("Musica davanti a un ristorante", "Cassa da 123 dB(A) e una finestra a 10 metri: il volume a un metro non doveva superare 71 dB(A) prima delle 22 e 65 dopo. Nessuna deroga necessaria."),
+        ],
+        "servizi": ["impatto-acustico-locali-musica-puglia", "verifica-livelli-sonori-locali-puglia"],
+    },
+]
+
+# Vecchi nomi di ancora ancora validi (alias -> id). Vuoto finché nessun id cambia.
+ALIAS = {}
 
 PER_SLUG = {x["slug"]: x for x in LAVORI}
 for _x in LAVORI:
     _x["url"] = f"lavori/{_x['slug']}.html"
+for _r in RACCOLTE:
+    _r["url"] = f"lavori/#{_r['id']}"
+PER_RACCOLTA = {r["id"]: r for r in RACCOLTE}
+PER_RACCOLTA.update({vecchio: PER_RACCOLTA[nuovo] for vecchio, nuovo in ALIAS.items()})
 
 # Lavori mostrati nella home
-IN_HOME = [
-    "autoclave-condominiale-rumore-notturno",
-    "musica-dal-vivo-davanti-al-ristorante",
-    "parete-divisoria-controparete-o-parete-doppia",
-]
+IN_HOME = [x["slug"] for x in LAVORI]

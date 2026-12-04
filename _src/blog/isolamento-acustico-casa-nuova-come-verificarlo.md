@@ -2,8 +2,12 @@ slug: isolamento-acustico-casa-nuova-come-verificarlo
 titolo: Casa nuova: come capire se è isolata bene dai rumori
 title: Isolamento acustico casa nuova | SozziSound
 descrizione: Cosa chiede il DPCM 5/12/97 a un appartamento nuovo, differenza tra progetto e collaudo acustico e cosa chiedere al costruttore prima del rogito.
-sommario: Chi compra un appartamento nuovo di solito guarda classe energetica e finiture, molto meno l'acustica. Eppure i rumori dei vicini e degli impianti sono tra i problemi più difficili da correggere dopo. Ecco cosa prevede la legge e cosa si può verificare.
+sommario: Chi compra casa guarda classe energetica e finiture, quasi mai l'acustica. I rumori dei vicini e degli impianti però sono tra i difetti più difficili da correggere dopo. La legge fissa cinque valori minimi, e c'è un solo modo per sapere se sono rispettati.
 data: 2026-12-18
+immagine: casa-nuova-isolamento.jpg
+immagine_alt: Soggiorno luminoso di un appartamento moderno con grande vetrata e tavolo da pranzo.
+immagine_crediti: Foto: Grovemade su Unsplash
+immagine_fonte: https://unsplash.com/photos/empty-living-room-vfIx29EsLHA
 sintesi:
 - Il DPCM 5/12/97 fissa cinque requisiti acustici per gli edifici: pareti tra appartamenti, facciata, calpestio, impianti a funzionamento continuo e discontinuo.
 - Il progetto acustico dice come l'edificio dovrebbe comportarsi; solo le misure in opera dicono come si comporta davvero.
@@ -11,53 +15,50 @@ sintesi:
 - Le misure si fanno secondo le norme UNI EN ISO 16283 e richiedono un tecnico competente in acustica.
 norme: DPCM 5 dicembre 1997; Legge 26 ottobre 1995 n. 447; UNI EN ISO 16283-1, -2, -3; UNI 11367
 servizi: requisiti-acustici-passivi-puglia; collaudo-acustico-edifici-puglia
-lavori: parete-divisoria-controparete-o-parete-doppia
 fonti: https://www.anit.it/norme/norme-acustica/; https://biblus.acca.it/guida-isolamento-acustico-parte-1/
 ---
 
-## Perché l'acustica conta quando si compra casa
+Alla visita l'appartamento è vuoto e silenzioso. Il problema si presenta mesi dopo il trasloco: la televisione del vicino che si sente in camera, i passi al piano di sopra, lo scarico del bagno che scende di notte lungo la parete. Sono difetti che dipendono da come sono stati costruiti muri, solai e impianti, e a lavori finiti si correggono con fatica e costi alti.
 
-Quando si visita un appartamento nuovo, di solito è vuoto e silenzioso. I problemi arrivano dopo: la televisione del vicino, i passi al piano di sopra, lo scarico del bagno che si sente in camera da letto, l'ascensore di notte. Sono difetti che si correggono con difficoltà a lavori finiti, perché dipendono da come sono stati costruiti muri, solai e impianti.
+Per questo una legge del 1997 fissa i valori minimi che ogni edificio deve rispettare. È poco conosciuta da chi compra, ed è la prima cosa da guardare.
 
-Per questo la legge fissa dei valori minimi che ogni edificio deve rispettare.
+## I cinque numeri del DPCM 5/12/97
 
-## I cinque requisiti del DPCM 5/12/97
+Il decreto si chiama "Determinazione dei requisiti acustici passivi degli edifici". Divide gli edifici in categorie, dalle abitazioni agli ospedali, e per ognuna stabilisce cinque valori. Per le case sono questi:
 
-Il riferimento è il DPCM 5 dicembre 1997, "Determinazione dei requisiti acustici passivi degli edifici". Divide gli edifici in categorie (residenze, uffici, alberghi, scuole, ospedali, attività commerciali e ricreative) e per ognuna fissa cinque valori. Per le abitazioni sono questi:
+- isolamento tra appartamenti (R'w) di almeno 50 dB, cioè quanto passano voci e televisione attraverso pareti e solai che separano due unità diverse;
+- isolamento della facciata (D2m,nT,w) di almeno 40 dB, che riguarda il rumore della strada e dipende molto dai serramenti;
+- rumore di calpestio (L'n,w) non oltre 63 dB: qui il numero deve essere basso, perché misura quanto si sentono passi e urti dal piano di sopra;
+- impianti a funzionamento discontinuo (LASmax), come scarichi e ascensori, non oltre 35 dB(A);
+- impianti a funzionamento continuo (LAeq), come riscaldamento e ventilazione, non oltre 25 dB(A).
 
-- Isolamento tra appartamenti (R'w): almeno 50 dB. Riguarda pareti e solai che separano due unità immobiliari diverse, cioè quanto si sentono voci e televisione del vicino.
-- Isolamento della facciata (D2m,nT,w): almeno 40 dB. Riguarda il rumore che entra da fuori, per esempio dal traffico, e dipende molto dai serramenti.
-- Rumore di calpestio (L'n,w): al massimo 63 dB. Qui il numero deve essere basso: misura quanto si sentono i passi e gli urti sul solaio di sopra.
-- Impianti a funzionamento discontinuo (LASmax): al massimo 35 dB(A). Sono scarichi, ascensori, rubinetti.
-- Impianti a funzionamento continuo (LAeq): al massimo 25 dB(A). Sono per esempio riscaldamento e ventilazione.
+Sono valori riferiti all'edificio finito, non ai materiali. Un buon laterizio o un buon serramento non bastano se la posa lascia fessure, ponti acustici o tubazioni appoggiate alle pareti.
 
-I valori di isolamento si riferiscono all'edificio finito, non ai singoli materiali. Un buon mattone o un buon serramento non bastano se la posa lascia ponti acustici, fessure o tubazioni a contatto con le pareti.
+## Progetto e collaudo non sono la stessa cosa
 
-## Progetto acustico e collaudo: due cose diverse
+Il progetto acustico si fa prima di costruire: il tecnico sceglie pareti, solai, massetti e serramenti e calcola come si comporterà l'edificio.
 
-Il progetto acustico si fa prima di costruire. Il tecnico sceglie pareti, solai, massetti e serramenti e stima con calcoli come si comporterà l'edificio.
+Il collaudo acustico si fa alla fine, con misure in opera. Si genera un rumore in una stanza e si misura quanto ne arriva in quella accanto, si usa una macchina normalizzata per il calpestio, si registrano gli impianti in funzione. Le procedure sono quelle delle norme UNI EN ISO 16283, e le misure le esegue un tecnico competente in acustica iscritto all'elenco nazionale.
 
-Il collaudo acustico si fa a edificio finito, con misure in opera. Si misura davvero l'isolamento tra due stanze, il calpestio, il rumore degli impianti. Le misure seguono le norme UNI EN ISO 16283 e le esegue un tecnico competente in acustica, iscritto all'elenco nazionale.
+Tra il calcolo e la misura la differenza può essere ampia, quasi sempre per un dettaglio di cantiere. Le misure restano l'unico modo per sapere come è andata davvero.
 
-Tra progetto e risultato finale ci può essere una differenza anche importante, quasi sempre per dettagli di posa. Per questo le misure sono l'unico modo per sapere come è andata.
+Esiste anche una norma tecnica, la UNI 11367, che assegna all'abitazione una classe acustica, come avviene per l'energia. Non è richiesta in tutti i casi, ma descrive in modo chiaro la qualità acustica di un immobile.
 
-Esiste anche una norma tecnica, la UNI 11367, che permette di assegnare all'unità immobiliare una classe acustica, un po' come avviene per l'energia. Non è richiesta in ogni caso, ma è un modo chiaro per descrivere la qualità acustica di un'abitazione.
+## Quattro domande prima del rogito
 
-## Cosa chiedere al costruttore prima del rogito
+Prima di firmare vale la pena chiedere al costruttore:
 
-Prima di firmare può essere utile chiedere:
-
-- se esiste un progetto acustico dell'edificio e chi l'ha redatto;
-- se sono state fatte misure in opera e, in caso, avere copia dei risultati;
+- se esiste un progetto acustico e chi lo ha firmato;
+- se sono state fatte misure in opera e, in caso, avere i risultati;
 - quali soluzioni sono state usate per pareti tra appartamenti, solai e serramenti;
 - come sono stati isolati scarichi e colonne degli impianti.
 
-La documentazione richiesta dai Comuni varia da zona a zona, quindi non sempre questi documenti esistono. Chiederli però aiuta a capire quanta attenzione è stata data all'acustica.
+La documentazione richiesta dai Comuni varia da zona a zona, quindi non sempre questi documenti esistono. La risposta però dice molto sull'attenzione data all'acustica.
 
-## Se l'appartamento è già abitato
+## Se in casa ci abitate già
 
-Se i rumori si sentono già, una misura in opera permette di capire se i valori di legge sono rispettati e dove si trova il punto debole: una parete, un solaio, un impianto. Da lì si può ragionare su un intervento mirato invece di provare soluzioni a caso.
+Quando i rumori si sentono già, una misura in opera dice se i limiti sono rispettati e dove sta il punto debole: una parete, un solaio, un impianto. Da lì si progetta un intervento mirato, invece di procedere per tentativi.
 
 ## Come lavoriamo
 
-SozziSound si occupa di progetto acustico e collaudi in opera per edifici residenziali e non residenziali, in Puglia e in tutta Italia. Se state comprando casa o volete verificare un'abitazione esistente, potete scriverci per un preventivo gratuito.
+SozziSound si occupa di progetto acustico e collaudi in opera, in Puglia e in tutta Italia. Se state comprando casa o volete verificare quella in cui vivete, scriveteci per un preventivo gratuito.
