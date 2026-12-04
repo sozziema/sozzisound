@@ -52,7 +52,7 @@ LAVORI = [
         "luogo": "Provincia di Brindisi",
         "settore": "Sport, eventi e ricettività",
         "servizio": "Valutazione previsionale di impatto acustico",
-        "foto": "",
+        "foto": "polo-schema",
         "cifre": [
             ("455 ÷ 1.115 m", "distanza dei ricettori dai campi di gara"),
             ("6", "famiglie di sorgenti, dalla diffusione sonora ai mezzi agricoli"),
