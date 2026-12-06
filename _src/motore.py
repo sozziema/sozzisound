@@ -410,7 +410,7 @@ def nodo_studio(completo=False):
                 {"@type": "ContactPoint", "telephone": t["numero"], "name": t["nome"],
                  "contactType": "customer service", "areaServed": "IT", "availableLanguage": "Italian"}
                 for t in S.TELEFONI],
-            "sameAs": [u for u in S.SOCIAL.values() if u],
+            "sameAs": [u for u in S.SOCIAL.values() if u] + [S.GOOGLE_BUSINESS],
             "knowsAbout": ["acustica ambientale", "impatto acustico", "clima acustico", "requisiti acustici passivi",
                            "collaudo acustico", "perizie fonometriche", "rumore nei luoghi di lavoro",
                            "bonifica acustica", "acustica previsionale"],

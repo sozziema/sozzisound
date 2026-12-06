@@ -32,6 +32,13 @@ from contenuti import blog as CB                   # noqa: E402
 RADICE = M.RADICE
 FRECCIA = '<span aria-hidden="true">→</span>'
 STUDIO = {"@id": S.DOMINIO + "/#studio"}
+# Autori di guide e articoli: i due tecnici, con i dati completi (le pagine non includono i nodi Person)
+AUTORI = [{"@type": "Person", "@id": f"{S.DOMINIO}/#{x['id']}", "name": x["nome_semplice"],
+           "honorificPrefix": x["prefisso"], "jobTitle": "Tecnico competente in acustica",
+           "url": S.DOMINIO + "/chi-siamo.html", "worksFor": STUDIO,
+           "hasCredential": {"@type": "EducationalOccupationalCredential", "name": f"ENTECA n. {x['enteca']}"}}
+          for x in S.PROFESSIONISTI]
+FIRMA = " e ".join(x["nome"] for x in S.PROFESSIONISTI)
 AREA = {a[0]: a for a in CS.AREE}
 ENTECA = " e ".join(f"n. {x['enteca']}" for x in S.PROFESSIONISTI)
 
@@ -563,7 +570,7 @@ def pagina_servizio(s):
         ("Area", f'<a href="{p.a("servizi/")}#{s["area"]}">{area[1]}</a>'),
         ("Norme", f"<ul>{norme}</ul>"),
         ("Consegna", s["consegna"]),
-        ("Dove", "Tutta Italia" if nazionale else "Puglia e, su incarico, resto d'Italia"),
+        ("Dove", "Puglia e tutta Italia" if nazionale else "Puglia e, su incarico, resto d'Italia"),
         ("Preventivo", "Gratuito"),
     ])
 
@@ -600,8 +607,7 @@ def pagina_servizio(s):
     p.schema = [
         {"@type": "Service", "@id": p.canonico + "#servizio", "name": M.schema_testo(s["h1"]).rstrip("."),
          "serviceType": s["nome"], "description": q(s["descrizione"]), "url": p.canonico, "provider": STUDIO,
-         "areaServed": ([{"@type": "Country", "name": "Italia"}] if nazionale else
-                        [{"@type": "AdministrativeArea", "name": "Puglia"}, {"@type": "Country", "name": "Italia"}])},
+         "areaServed": [{"@type": "AdministrativeArea", "name": "Puglia"}, {"@type": "Country", "name": "Italia"}]},
         M.domande_schema(s["faq"]),
     ]
     return aggiungi(p)
@@ -718,6 +724,17 @@ def pagina_indice_perchi():
 
 # ---------------------------------------------------------------- guide
 
+# Guide legate ai servizi seguiti in tutta Italia: riquadro sulle regole delle altre regioni
+GUIDE_FUORI_PUGLIA = {
+    "impatto-acustico-e-clima-acustico-differenze", "classificazione-acustica-comunale",
+    "legge-regionale-puglia-3-2002-acustica", "requisiti-acustici-passivi-dpcm-5-12-1997",
+    "rumore-impianti-eolici-fotovoltaici",
+}
+FUORI_PUGLIA = """
+<h2>E fuori dalla Puglia?</h2>
+<p>La L. 447/1995 (art. 4) affida a ogni regione una propria legge sull'inquinamento acustico: procedure, contenuti delle relazioni e moduli cambiano da regione a regione e spesso da Comune a Comune. Le regole nazionali citate in questa guida valgono ovunque. Se l'intervento è in un'altra regione, verifichiamo noi la legge regionale e il regolamento comunale che si applicano.</p>"""
+
+
 def pagina_guida(g):
     p = Pagina(
         url=g["url"], title=g["title"], descrizione=g["descrizione"], sezione="guide",
@@ -731,12 +748,13 @@ def pagina_guida(g):
         indice.append((ancora, m.group(1)))
         return f'<h2 id="{ancora}">{m.group(1)}</h2>'
 
-    corpo = re.sub(r"<h2>(.*?)</h2>", con_ancora, g["corpo"])
+    corpo_guida = g["corpo"] + (FUORI_PUGLIA if g["slug"] in GUIDE_FUORI_PUGLIA else "")
+    corpo = re.sub(r"<h2>(.*?)</h2>", con_ancora, corpo_guida)
     sommario = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in indice)
     sintesi = "".join(f"<li>{x}</li>" for x in g["sintesi"])
     norme = "".join(f'<li><span class="norma">{n}</span></li>' for n in g["norme"])
     meta = (f'<p class="guida-meta"><span>Aggiornata il {data_it(g["data"])}</span>'
-            f'<span>Lettura: {g["minuti"]} minuti</span><span>A cura di SozziSound</span></p>')
+            f'<span>Lettura: {g["minuti"]} minuti</span><span>A cura di <a href="{p.a("chi-siamo.html")}">{FIRMA}</a></span></p>')
     servizi_utili = [scheda_servizio(s) for s in (servizio(c, g["url"]) for c in g["servizi"]) if s][:3]
     altre = [scheda_guida(x) for x in (guida(c, g["url"]) for c in g["guide"]) if x][:2]
 
@@ -763,7 +781,7 @@ def pagina_guida(g):
     p.schema = [{
         "@type": "Article", "@id": p.canonico + "#articolo", "headline": q(g["titolo"]),
         "description": q(g["descrizione"]), "datePublished": g["data"], "dateModified": g["data"],
-        "inLanguage": "it-IT", "author": STUDIO, "publisher": STUDIO,
+        "inLanguage": "it-IT", "author": AUTORI, "publisher": STUDIO,
         "mainEntityOfPage": p.canonico, "image": M._immagine_og(p),
     }]
     return aggiungi(p)
@@ -1109,7 +1127,7 @@ def pagina_articolo(a):
         for etichetta, url in ((v.rpartition(" | ")[0].strip(), v.rpartition(" | ")[2].strip()) for v in a["fonti"]))
     aggiornato = (f'<span>Aggiornato il {data_it(a["aggiornato"])}</span>' if a["aggiornato"] != a["data"] else "")
     meta = (f'<p class="guida-meta"><span>Pubblicato il {data_it(a["data"])}</span>{aggiornato}'
-            f'<span>Lettura: {a["minuti"]} minuti</span><span>A cura di SozziSound</span></p>')
+            f'<span>Lettura: {a["minuti"]} minuti</span><span>A cura di <a href="{p.a("chi-siamo.html")}">{FIRMA}</a></span></p>')
     # In fondo all'articolo: servizi, lavori e guide collegati come righe di collegamenti tra filetti,
     # poi due o tre altri articoli già pubblicati (miniatura, titolo, data). Niente riquadri.
     gruppi = [
@@ -1149,7 +1167,7 @@ def pagina_articolo(a):
     p.schema = [{
         "@type": "BlogPosting", "@id": p.canonico + "#articolo", "headline": q(a["titolo"]),
         "description": q(a["descrizione"]), "datePublished": a["data"], "dateModified": a["aggiornato"],
-        "inLanguage": "it-IT", "author": STUDIO, "publisher": STUDIO,
+        "inLanguage": "it-IT", "author": AUTORI, "publisher": STUDIO,
         "mainEntityOfPage": p.canonico, "image": M._immagine_og(p),
     }]
     return aggiungi(p)

@@ -24,6 +24,7 @@ SEDE_LAT, SEDE_LON = 40.7297, 17.5777
 PARTITA_IVA = ""
 
 # Profili social. Una voce vuota non viene mostrata.
+GOOGLE_BUSINESS = "https://maps.app.goo.gl/4iKGq6TQcghq3bgF6"
 SOCIAL = {
     "instagram": "https://www.instagram.com/sozzisound/",
     "linkedin": "https://www.linkedin.com/company/sozzisound/",

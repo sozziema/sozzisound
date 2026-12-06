@@ -8,7 +8,7 @@ PERCHI = [
         "area": "edilizia",
         "h1": "Per <em>architetti, ingegneri e geometri</em>",
         "title": "Acustica per architetti, ingegneri e geometri | SozziSound",
-        "descrizione": "Un riferimento per la parte acustica delle pratiche edilizie in Puglia: relazione asseverata, requisiti acustici passivi in progetto, collaudo a fine lavori.",
+        "descrizione": "La parte acustica delle pratiche edilizie in Puglia e in tutta Italia: relazione acustica, requisiti passivi in progetto, collaudo a fine lavori.",
         "sommario": "La parte acustica delle vostre pratiche, seguita da tecnici competenti: relazione per il permesso di costruire, requisiti passivi in progetto, collaudo a fine lavori. Un solo interlocutore, tempi concordati pratica per pratica.",
         "chiavi": "architetto ingegnere geometra progettista studio tecnico pratica edilizia collaborazione",
         "situazioni": [
