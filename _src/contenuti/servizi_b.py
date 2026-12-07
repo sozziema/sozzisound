@@ -398,24 +398,27 @@ SERVIZI_B = [
         "area": "pratiche",
         "nome": "Impianti energetici e ambientali",
         "h1": "Impatto acustico <em>di impianti energetici e ambientali</em><br>in tutta Italia.",
-        "title": "Impatto acustico di impianti eolici e fotovoltaici | SozziSound",
-        "descrizione": "Valutazioni previsionali e monitoraggi acustici per impianti eolici, fotovoltaici, biogas e di trattamento, nei procedimenti autorizzativi. In tutta Italia.",
-        "sommario": "Parchi eolici, impianti fotovoltaici con cabine e inverter, biogas e biometano, impianti di trattamento: opere in aree spesso silenziose, dove anche un rumore modesto si nota. La valutazione acustica entra nel procedimento autorizzativo. Per questi incarichi lavoriamo in tutta Italia, misure sul posto comprese.",
-        "breve": "Eolico, fotovoltaico, biogas, impianti di trattamento: studi previsionali e monitoraggi.",
-        "chiavi": "eolico fotovoltaico biogas biometano impianto trattamento rifiuti depuratore rinnovabili aerogeneratore inverter cabina via monitoraggio",
-        "norme": ["L. 447/1995, art. 8", "DPCM 14/11/1997", "DM 16/03/1998"],
+        "title": "Impatto acustico di eolico, fotovoltaico e accumuli | SozziSound",
+        "descrizione": "Studi previsionali e monitoraggi acustici per impianti eolici, fotovoltaici, accumuli a batterie, sottostazioni e biogas, per VIA e autorizzazioni. In tutta Italia.",
+        "sommario": "Parchi eolici, impianti fotovoltaici e agrivoltaici, sistemi di accumulo a batterie, sottostazioni elettriche, biogas e biometano: opere in aree spesso silenziose, dove anche un rumore modesto si nota. Lo studio acustico entra nel procedimento autorizzativo e torna dopo l'avvio, con il monitoraggio. Per questi incarichi lavoriamo in tutta Italia, misure sul posto comprese.",
+        "breve": "Eolico, fotovoltaico, accumuli a batterie, sottostazioni, biogas: studi previsionali e monitoraggi.",
+        "chiavi": "eolico fotovoltaico biogas biometano impianto trattamento rifiuti depuratore rinnovabili aerogeneratore inverter cabina via monitoraggio agrivoltaico accumulo batterie bess sottostazione trasformatore paur autorizzazione unica",
+        "norme": ["L. 447/1995, art. 8", "DPCM 14/11/1997", "DM 16/03/1998", "DM 1/06/2022 (eolico)", "D.Lgs 152/2006 (VIA)"],
         "consegna": "Studio previsionale di impatto acustico e piano di monitoraggio",
         "a_chi": """<p>A chi sviluppa, autorizza o gestisce impianti in aree agricole e periurbane.</p>
 <ul>
-<li>Società di sviluppo e progettazione di impianti da fonti rinnovabili.</li>
+<li>Società di sviluppo e progettazione di impianti da fonti rinnovabili e di sistemi di accumulo.</li>
+<li>Studi di ingegneria e imprese che costruiscono impianti e sottostazioni.</li>
 <li>Gestori di impianti di biogas, biometano e trattamento.</li>
-<li>Studi che coordinano la documentazione ambientale.</li>
+<li>Studi che coordinano la documentazione ambientale per VIA e autorizzazioni.</li>
 </ul>""",
         "quando": """<p>Per i progetti sottoposti a valutazione di impatto ambientale la L. 447/1995 (art. 8, c. 1) chiede che siano redatti tenendo conto della tutela delle popolazioni dall'inquinamento acustico; per gli impianti produttivi vale comunque la documentazione di previsione di impatto acustico (c. 4). Gli enti chiedono di norma uno studio previsionale e, a impianto avviato, un monitoraggio di verifica.</p>
-<p>La difficoltà tecnica è il contesto. In campagna il rumore di fondo notturno è basso e anche un contributo modesto modifica il clima acustico: la verifica presso i ricettori isolati, come cascine, masserie, case sparse e strutture ricettive, è spesso il punto più delicato dello studio.</p>""",
+<p>La difficoltà tecnica è il contesto. In campagna il rumore di fondo notturno è basso e anche un contributo modesto modifica il clima acustico: la verifica presso i ricettori isolati, come cascine, masserie, case sparse e strutture ricettive, è spesso il punto più delicato dello studio.</p>
+<p>Ogni tipo di impianto ha le sue sorgenti. Nell'eolico conta il rumore degli aerogeneratori al variare del vento, con i criteri di misura e di calcolo del DM 1 giugno 2022. Nel fotovoltaico e nell'agrivoltaico contano inverter, trasformatori e ventilazione delle cabine. Nei sistemi di accumulo a batterie si aggiungono il condizionamento dei contenitori e i convertitori, che possono funzionare anche di notte. Nelle sottostazioni pesano i trasformatori di potenza, il cui ronzio ha una componente tonale a 100 Hz e alle sue armoniche: il DM 16/03/1998 prevede una correzione di 3 dB quando nel rumore si riconoscono componenti tonali.</p>""",
         "consegniamo": [
             "Misure del clima acustico esistente presso i ricettori, di giorno e di notte.",
-            "Modello previsionale della propagazione, con i dati di emissione di aerogeneratori, inverter, trasformatori, motori, ventilatori.",
+            "Modello previsionale della propagazione, con i dati di emissione di aerogeneratori, inverter, trasformatori, sistemi di raffreddamento, motori, ventilatori.",
+            "Verifica delle componenti tonali e in bassa frequenza, tipiche di trasformatori e impianti di raffreddamento.",
             "Mappe e livelli ai ricettori nei diversi scenari di funzionamento.",
             "Confronto con i limiti di zona e con il criterio differenziale.",
             "Proposta di mitigazioni e piano di monitoraggio.",
@@ -433,6 +436,10 @@ SERVIZI_B = [
              "I pannelli no. Lo fanno inverter, trasformatori e sistemi di raffreddamento delle cabine, soprattutto nelle ore di maggiore produzione. Sono sorgenti contenute, ma in aree molto silenziose vanno valutate."),
             ("Servono misure lunghe?",
              "In aree rurali il rumore di fondo cambia con il vento, le stagioni e i lavori agricoli. Il piano di misura va costruito per rappresentare queste condizioni, in accordo con quanto chiede l'ente che autorizza."),
+            ("Un sistema di accumulo a batterie fa rumore?",
+             "Le batterie no. Fanno rumore il condizionamento dei contenitori, i convertitori e i trasformatori, che possono restare in funzione anche di notte, quando il rumore di fondo è più basso. Per questo il periodo notturno va valutato con attenzione."),
+            ("Che cosa serve per il preventivo?",
+             "La planimetria con il layout dell'impianto, il tipo e il numero di macchine (aerogeneratori, inverter, trasformatori, contenitori di accumulo), la posizione dei ricettori se già nota e il procedimento autorizzativo previsto. Con questi dati stimiamo misure, modellazione e tempi."),
             ("Seguite anche il monitoraggio dopo l'avvio?",
              "Sì. Le misure a impianto in funzione verificano la previsione e, se emergono differenze, indicano su che cosa intervenire."),
         ],
