@@ -121,3 +121,11 @@ Fonte: testo su Normattiva e copia della Regione Abruzzo, letti il 4 dicembre 20
 - art. 13: sportello unico digitale (S.U.D.) ZES.
 - art. 15: autorizzazione unica, con conferenza di servizi semplificata convocata dalla Struttura di missione.
 - L. 18 novembre 2025, n. 171, art. 1 c. 1: dal 20/11/2025 la ZES unica comprende anche Marche e Umbria.
+
+## Requisiti acustici passivi tra privati (verificato il 4/12/2026)
+
+- L. 88/2009, art. 11, c. 5: la disciplina dei requisiti acustici passivi non si applica nei rapporti tra privati per gli alloggi sorti dopo l'entrata in vigore della legge (29/7/2009).
+- La L. 96/2010, art. 15, c. 1, lett. c) l'aveva sostituito con una norma interpretativa; la Corte costituzionale (sent. 103/2013) l'ha dichiarata illegittima, quindi rivive il testo originale. La lettura dei tribunali non è uniforme.
+- Il DPCM 5/12/1997 resta in vigore verso la PA; la Cassazione lo usa come riferimento per la regola d'arte e i gravi difetti (art. 1669 c.c.).
+- Non citare la L. 97/2013: nessuna fonte conferma che abbia riscritto l'art. 11 c. 5.
+- Misure in opera: UNI EN ISO 16283-1/2/3 (aereo, calpestio, facciata); impianti: UNI EN ISO 16032.
