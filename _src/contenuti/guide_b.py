@@ -43,7 +43,7 @@ GUIDE_B = [
 <p>Con questi dati una previsione stima i livelli in facciata e nelle case, e indica se il progetto sta in piedi così com'è o va modificato.</p>
 
 <h2>Se i campi esistono già</h2>
-<p>Si parte dalle misure, nelle abitazioni e al confine, durante il gioco. Poi si interviene dove serve: barriere fonoassorbenti verso le case, chiusura dei lati esposti, sostituzione delle griglie più rumorose, orari. A lavori fatti una nuova misura dimostra il risultato, ai vicini e all'ente.</p>
+<p>Si parte dalle misure, nelle abitazioni e al confine, durante il gioco. Poi si interviene dove serve, con una <a href="../servizi/bonifica-acustica-puglia.html">bonifica acustica</a> su misura: barriere fonoassorbenti verso le case, chiusura dei lati esposti, sostituzione delle griglie più rumorose, orari. A lavori fatti una nuova misura dimostra il risultato, ai vicini e all'ente.</p>
 
 <h2>Tre domande ricorrenti</h2>
 <h3>Una copertura risolve il problema?</h3>
@@ -61,7 +61,7 @@ GUIDE_B = [
         "titolo": "Musica nei locali: limiti, DPCM 215/1999 e deroghe per eventi",
         "h1": "<em>Musica nei locali</em>: limiti, DPCM 215/1999 e deroghe per eventi",
         "title": "Musica nei locali: decibel ammessi, orari e deroghe | SozziSound",
-        "descrizione": "Quanti decibel sono ammessi nei locali: 95 e 102 dB(A) all'interno (DPCM 215/1999), limiti verso i vicini, orari e deroghe per gli eventi in Puglia, sanzioni.",
+        "descrizione": "Quanti decibel in discoteca e nei locali: 102 dB(A) massimi e 95 medi (DPCM 215/1999). Musica all'aperto ed eventi in Puglia: orari, limiti in facciata, deroghe.",
         "sommario": "Per un locale la musica è lavoro. Le regole da rispettare sono tre e riguardano tre cose diverse: chi sta dentro, chi abita fuori, e le serate fuori dall'ordinario.",
         "data": "2026-11-10",
         "chiavi": "musica locale volume limite decibel dpcm 215 1999 limitatore deroga evento serata dj live discoteca sanzione multa vicini",
@@ -309,8 +309,8 @@ GUIDE_B = [
         "slug": "rilievo-fonometrico-come-si-svolge",
         "titolo": "Come si svolge un rilievo fonometrico: che cosa aspettarsi il giorno della misura",
         "h1": "Come si svolge un <em>rilievo fonometrico</em>: che cosa aspettarsi il giorno della misura",
-        "title": "Rilievo fonometrico: come si svolge e cosa contiene | SozziSound",
-        "descrizione": "Il rilievo fonometrico secondo il DM 16/03/1998: strumenti, condizioni meteo, posizione del microfono, tempi di misura e che cosa contiene il rapporto.",
+        "title": "Rilievo fonometrico: come si svolge la misura | SozziSound",
+        "descrizione": "Il rilievo fonometrico (DM 16/03/1998): fonometro di classe 1, meteo, posizione del microfono, quanto dura, cosa fare in casa, che cosa contiene il rapporto.",
         "sommario": "Una misura del rumore non è puntare uno strumento e leggere un numero. Il decreto del 1998 stabilisce come si fa, con che cosa e in quali condizioni. Sapere che cosa succede aiuta a prepararsi.",
         "data": "2026-11-10",
         "chiavi": "rilievo fonometrico misura rumore fonometro classe 1 taratura calibrazione dm 16 marzo 1998 come si misura microfono rapporto",
