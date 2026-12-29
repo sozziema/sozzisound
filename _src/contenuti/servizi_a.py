@@ -202,26 +202,30 @@ SERVIZI_A = [
         "nome": "Requisiti acustici passivi",
         "h1": "<em>Requisiti acustici passivi</em><br>in Puglia e in Italia.",
         "title": "Requisiti acustici passivi degli edifici in Puglia | SozziSound",
-        "descrizione": "Requisiti acustici passivi secondo il DPCM 5/12/1997: calcolo di facciate, pareti, solai e impianti per la pratica edilizia. In Puglia e in tutta Italia.",
+        "descrizione": "Requisiti acustici passivi (DPCM 5/12/1997 e CAM edilizia): calcolo in progetto, controllo dei nodi in cantiere, collaudo in opera. In Puglia e in tutta Italia.",
         "sommario": "Quanto devono isolare facciate, pareti e solai di un edificio, e quanto rumore possono fare i suoi impianti: lo stabilisce il DPCM 5 dicembre 1997. Lo verifichiamo sul progetto, prima che diventi un problema in cantiere.",
         "breve": "Isolamento di facciate, pareti e solai e rumore degli impianti, verificati sul progetto secondo il DPCM 5/12/1997.",
-        "chiavi": "requisiti acustici passivi isolamento facciata parete solaio calpestio dpcm 1997 edificio appartamento costruzione",
-        "norme": ["DPCM 5/12/1997", "L.R. Puglia 3/2002, art. 15"],
+        "chiavi": "requisiti acustici passivi progettazione acustica edificio isolamento facciata parete solaio calpestio dpcm 1997 cam edilizia classe acustica uni 11367 appalti pubblici collaudo",
+        "norme": ["DPCM 5/12/1997", "DM 24/11/2025 (CAM edilizia), criterio 2.3.10", "UNI 11367", "L.R. Puglia 3/2002, art. 15"],
         "consegna": "Relazione sui requisiti acustici passivi con calcolo previsionale",
         "a_chi": """<p>A chi progetta e costruisce edifici in cui il silenzio fa parte della qualità.</p>
 <ul>
 <li>Progettisti e direttori dei lavori.</li>
 <li>Imprese di costruzione e committenti di nuove costruzioni e ristrutturazioni importanti.</li>
+<li>Stazioni appaltanti, progettisti e imprese di opere pubbliche soggette ai CAM edilizia.</li>
 <li>Residenze, uffici, alberghi, scuole, strutture sanitarie, edifici commerciali.</li>
 </ul>""",
         "quando": """<p>Il DPCM 5/12/1997 fissa i requisiti acustici passivi degli edifici in opera, distinti per destinazione d'uso: residenze, uffici, alberghi, ospedali, scuole, edifici per attività ricreative o di culto, edifici commerciali. Le grandezze sono cinque: l'isolamento tra unità immobiliari, l'isolamento di facciata, il rumore di calpestio e il rumore degli impianti a funzionamento discontinuo e continuo.</p>
-<p>In Puglia la L.R. 3/2002 (art. 15) chiede che il progetto dei nuovi edifici sia corredato da una relazione asseverata da un tecnico competente, da presentare al Comune con la domanda di permesso di costruire. Per ristrutturazioni e interventi minori l'obbligo dipende dal tipo di intervento e dal regolamento comunale.</p>""",
+<p>In Puglia la L.R. 3/2002 (art. 15) chiede che il progetto dei nuovi edifici sia corredato da una relazione asseverata da un tecnico competente, da presentare al Comune con la domanda di permesso di costruire. Per ristrutturazioni e interventi minori l'obbligo dipende dal tipo di intervento e dal regolamento comunale.</p>
+<p>Negli appalti pubblici si aggiungono i Criteri Ambientali Minimi per l'edilizia (DM 24 novembre 2025, obbligatori dal 2 febbraio 2026). Il criterio sul comfort acustico chiede almeno la classe II della UNI 11367, più severa dei minimi del DPCM, e la conformità va dimostrata a fine lavori con un collaudo basato su misure in opera. Ne abbiamo scritto nell'articolo sui <a href="../blog/cam-edilizia-2026-requisiti-acustici.html">nuovi CAM edilizia</a>.</p>
+<p>Per questo conviene coinvolgerci fin dal progetto: spesso i risultati deludenti al collaudo nascono da dettagli di posa, come un giunto non sigillato, una traccia d'impianto in una parete divisoria o un massetto galleggiante che tocca il muro.</p>""",
         "consegniamo": [
             "Calcolo previsionale delle prestazioni di facciate, partizioni e solai.",
             "Controllo dei dettagli da cui dipende il risultato: giunti, tracce degli impianti, serramenti, cassonetti.",
             "Indicazioni correttive su stratigrafie e nodi costruttivi.",
+            "Per le opere con CAM edilizia: verifica della classe acustica UNI 11367 richiesta dal bando.",
             "Relazione sui requisiti acustici passivi per la pratica edilizia.",
-            "Su richiesta, assistenza in cantiere e collaudo finale.",
+            "Su richiesta, assistenza in cantiere e collaudo finale con misure in opera.",
         ],
         "passi": [
             ("Analisi del progetto", "Leggiamo piante, sezioni e stratigrafie e individuiamo gli elementi da verificare."),
@@ -237,6 +241,12 @@ SERVIZI_A = [
              "I limiti del decreto si riferiscono all'edificio realizzato, quindi contano le prestazioni in opera. Il calcolo in fase di progetto serve a non arrivare al collaudo con sorprese."),
             ("Vale anche per le ristrutturazioni?",
              "Dipende da che cosa si ristruttura e da che cosa prevede il regolamento del Comune. In genere l'obbligo scatta quando si interviene sugli elementi che determinano l'isolamento. Lo verifichiamo caso per caso con il progettista."),
+            ("Che cosa cambia con i CAM edilizia?",
+             "Per gli edifici pubblici il criterio 2.3.10 chiede almeno la classe II della UNI 11367. Per un edificio residenziale vuol dire, per esempio, un isolamento tra appartamenti R′<sub>w</sub> di almeno 53 dB invece di 50 e un calpestio L′<sub>n,w</sub> non oltre 58 dB invece di 63. Dove CAM e DPCM fissano valori diversi vale il più restrittivo, e il risultato va misurato sull'edificio finito."),
+            ("Lavorate anche fuori dalla Puglia?",
+             "Sì. Il calcolo e la relazione si fanno sui disegni del progetto, quindi il luogo del cantiere conta poco; sopralluoghi e misure di collaudo li concordiamo con il calendario dei lavori."),
+            ("Che cosa serve per un preventivo?",
+             "Piante, sezioni e stratigrafie previste, la destinazione d'uso e, per un appalto pubblico, il capitolato con i requisiti CAM. Il preventivo è gratuito."),
         ],
         "correlati": ["relazione-acustica-permesso-costruire-puglia", "collaudo-acustico-edifici-puglia", "clima-acustico-puglia"],
         "guide": ["requisiti-acustici-passivi-dpcm-5-12-1997", "legge-regionale-puglia-3-2002-acustica"],
