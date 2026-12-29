@@ -5,8 +5,8 @@ GUIDE_A = [
         "slug": "tecnico-competente-in-acustica-enteca",
         "titolo": "Chi è il tecnico competente in acustica e che cos'è l'elenco ENTECA",
         "h1": "Chi è il <em>tecnico competente in acustica</em> e che cos'è l'elenco ENTECA",
-        "title": "ENTECA, l'elenco dei tecnici competenti in acustica | SozziSound",
-        "descrizione": "Che cos'è l'elenco nazionale ENTECA dei tecnici competenti in acustica, come cercare un nominativo e verificarne l'iscrizione, che cosa la legge affida al tecnico.",
+        "title": "Elenco ENTECA: come cercare un tecnico competente | SozziSound",
+        "descrizione": "L'elenco nazionale ENTECA dei tecnici competenti in acustica: come cercare un nome e verificare il numero di iscrizione, chi può iscriversi, cosa firma il tecnico.",
         "sommario": "È la figura a cui la legge affida le misure del rumore ambientale. Dal 2017 esiste un elenco nazionale: chiunque può consultarlo, e ogni iscritto ha un numero. Che cosa significa, e come verificarlo.",
         "data": "2026-11-10",
         "chiavi": "tecnico competente acustica enteca elenco nazionale iscrizione abilitazione requisiti numero ispra",
@@ -81,6 +81,7 @@ GUIDE_A = [
 <p>La legge quadro lo prevede in due modi. Al comma 4 dell'art. 8 chiede una documentazione di previsione di impatto acustico nelle domande di titolo edilizio per nuovi impianti e infrastrutture adibiti ad attività produttive, sportive e ricreative e a postazioni di servizi commerciali polifunzionali, nei provvedimenti che ne abilitano l'uso e nelle domande di licenza o autorizzazione all'esercizio di attività produttive.</p>
 <p>Al comma 2 elenca alcune opere per le quali la documentazione va predisposta nelle procedure di valutazione ambientale o su richiesta del Comune: aeroporti, strade, discoteche, circoli privati e pubblici esercizi con macchinari o impianti rumorosi, impianti sportivi e ricreativi, ferrovie.</p>
 <p>Se si prevede che i limiti saranno superati, la domanda deve indicare le misure previste per ridurre o eliminare le emissioni (comma 6).</p>
+<p>Un caso sempre più frequente sono gli impianti che producono o accumulano energia, come parchi eolici, campi fotovoltaici e sistemi di accumulo: la valutazione accompagna di norma l'autorizzazione o la valutazione ambientale. Ne parliamo nella pagina sull'<a href="../servizi/impatto-acustico-impianti-energetici-puglia.html">impatto acustico degli impianti energetici</a>.</p>
 
 <h2>Quando serve il clima acustico</h2>
 <p>Il comma 3 chiede una valutazione previsionale del clima acustico per le aree interessate dalla realizzazione di:</p>
@@ -94,10 +95,10 @@ GUIDE_A = [
 <p>Prima di portare in un luogo persone fragili, o persone che ci dormiranno, si verifica quanto rumore c'è.</p>
 
 <h2>Perché si chiamano «previsionali»</h2>
-<p>Perché si fanno prima. Si misura il rumore esistente, si raccolgono i dati del progetto e si stima che cosa accadrà a opera realizzata. A cose fatte, una misura di verifica conferma la previsione o indica che cosa correggere.</p>
+<p>Perché si fanno prima. Si misura il rumore esistente, si raccolgono i dati del progetto e si stima che cosa accadrà a opera realizzata. A cose fatte, una misura di verifica conferma la previsione o indica che cosa correggere. Come lavoriamo su queste stime è spiegato nella pagina sull'<a href="../servizi/acustica-previsionale-puglia.html">acustica previsionale</a>.</p>
 
 <h2>Quando servono entrambe</h2>
-<p>Pensa a un edificio residenziale con un supermercato al piano terra, costruito accanto a una strada trafficata. Per le abitazioni serve il clima acustico. Per il supermercato, con i suoi gruppi frigo e lo scarico delle merci, serve l'impatto acustico. L'edificio stesso, poi, deve rispettare i requisiti acustici passivi. Sono tre valutazioni diverse, che conviene affidare alla stessa mano perché i dati dell'una servono all'altra.</p>
+<p>Pensa a un edificio residenziale con un supermercato al piano terra, costruito accanto a una strada trafficata. Per le abitazioni serve il clima acustico. Per il supermercato, con i suoi gruppi frigo e lo scarico delle merci, serve l'impatto acustico. L'edificio stesso, poi, deve rispettare i <a href="../servizi/requisiti-acustici-passivi-puglia.html">requisiti acustici passivi</a>. Sono tre valutazioni diverse, che conviene affidare alla stessa mano perché i dati dell'una servono all'altra.</p>
 
 <h2>Le semplificazioni per le piccole e medie imprese</h2>
 <p>Il DPR 227/2011 (art. 4) alleggerisce gli adempimenti in tre casi: esclude dall'obbligo le attività a bassa rumorosità del suo Allegato B; per le altre ammette una dichiarazione sostitutiva se le emissioni restano entro i limiti; conferma la documentazione predisposta da un tecnico competente quando i limiti sono superati.</p>
@@ -176,8 +177,8 @@ GUIDE_A = [
         "slug": "legge-regionale-puglia-3-2002-acustica",
         "titolo": "La L.R. Puglia 3/2002 spiegata: pratiche edilizie, imprese ed eventi",
         "h1": "La <em>L.R. Puglia 3/2002</em> spiegata: pratiche edilizie, imprese ed eventi",
-        "title": "L.R. Puglia 3/2002: orari e limiti per il rumore | SozziSound",
-        "descrizione": "La legge regionale pugliese 3/2002 sull'inquinamento acustico: orari e limiti per musica, eventi, sport all'aperto e cantieri, pratiche edilizie e nuove attività.",
+        "title": "L.R. Puglia 3/2002: orari, limiti e deroghe | SozziSound",
+        "descrizione": "Legge regionale Puglia 3/2002 sul rumore: orari e livelli per musica, eventi e cantieri, deroghe, relazione per nuovi edifici (art. 15) e attività (art. 12).",
         "sommario": "La legge regionale pugliese sul rumore ha più di vent'anni ed è ancora il riferimento per pratiche edilizie, nuove attività ed eventi. Che cosa chiede, articolo per articolo.",
         "data": "2026-11-10",
         "chiavi": "legge regionale puglia 3 2002 inquinamento acustico articolo 15 articolo 17 articolo 12 cantieri orari deroga",
@@ -196,7 +197,7 @@ GUIDE_A = [
 <p>Il comma 2 è quello operativo: il progetto deve essere corredato da una relazione asseverata da un tecnico competente, da presentare al Comune insieme alla domanda di permesso di costruire. Il comma 3 prevede che, al rilascio dell'agibilità, sia verificata la conformità delle opere a quella relazione.</p>
 
 <h2>Per chi avvia un'attività: l'articolo 12</h2>
-<p>L'art. 12 si rivolge alle imprese. Per le nuove attività, e per gli ampliamenti o le modifiche di attività esistenti, che producono un rumore ambientale superiore alle soglie indicate dall'articolo, l'impresa deve presentare alla Provincia una relazione tecnica asseverata da un tecnico competente.</p>
+<p>L'art. 12 si rivolge alle imprese. Per le nuove attività, e per gli ampliamenti o le modifiche di attività esistenti, che producono un rumore ambientale superiore alle soglie indicate dall'articolo, l'impresa deve presentare alla Provincia una <a href="../servizi/relazione-acustica-attivita-produttive-puglia.html">relazione tecnica asseverata</a> da un tecnico competente.</p>
 <p>Questo adempimento si aggiunge alla documentazione di previsione di impatto acustico prevista dalla legge nazionale per i titoli edilizi e le autorizzazioni.</p>
 
 <h2>Per sport, eventi e cantieri: gli articoli 16 e 17</h2>
@@ -280,7 +281,7 @@ GUIDE_A = [
 <p>Il decreto parla di componenti «in opera». Una parete che in laboratorio isola 55 dB, montata in un edificio reale, isola meno: il suono aggira l'ostacolo passando per solai, pilastri, tracce degli impianti, giunti. La differenza tra i due valori dipende dal progetto dei nodi e dalla cura della posa.</p>
 
 <h2>Come si verifica</h2>
-<p>In due tempi. Sul progetto, con un calcolo previsionale che stima le prestazioni in opera di ogni elemento e segnala dove correggere. A lavori finiti, con le misure di collaudo su un campione rappresentativo di unità.</p>
+<p>In due tempi. Sul progetto, con un calcolo previsionale che stima le prestazioni in opera di ogni elemento e segnala dove correggere. A lavori finiti, con le misure di <a href="../servizi/collaudo-acustico-edifici-puglia.html">collaudo acustico</a> su un campione rappresentativo di unità.</p>
 <p>In Puglia la L.R. 3/2002 (art. 15) chiede che il progetto dei nuovi edifici sia corredato da una relazione asseverata da un tecnico competente, e che al rilascio dell'agibilità sia verificata la conformità delle opere.</p>
 
 <h2>Gli errori che si ripetono</h2>
@@ -304,8 +305,8 @@ GUIDE_A = [
         "slug": "rumore-del-vicino-normale-tollerabilita",
         "titolo": "Rumore del vicino: normale tollerabilità, criterio differenziale e perizia fonometrica",
         "h1": "<em>Rumore del vicino</em>: normale tollerabilità, criterio differenziale e perizia fonometrica",
-        "title": "Rumore del vicino: tollerabilità e perizia | SozziSound",
-        "descrizione": "Rumore del vicino, di un locale o di un impianto: quando vale il criterio differenziale, quando la normale tollerabilità, a che cosa serve la perizia.",
+        "title": "Rumori dei vicini: cosa dice la legge e cosa fare | SozziSound",
+        "descrizione": "Vicino rumoroso, locale o impianto: quando vale l'art. 844 del codice civile, quando il criterio differenziale (5 dB di giorno, 3 di notte), a cosa serve la perizia.",
         "sommario": "Quando un rumore entra in casa, le strade sono due: quella del Comune e quella del giudice. Hanno regole diverse, e sapere quale si applica al tuo caso fa risparmiare tempo.",
         "data": "2026-11-10",
         "chiavi": "rumore vicino vicini condominio normale tollerabilita 844 criterio differenziale 3 db 5 db perizia fonometrica esposto disturbo quiete",
